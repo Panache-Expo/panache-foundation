@@ -172,7 +172,7 @@ export const RegisterPage = () => {
                 variant="outline"
                 className="h-12 rounded-full border-black/12 bg-white/70 px-6 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
               >
-                <Link to="/cyes/register">Register for CYES</Link>
+                <Link to="/cyes/tickets">2027 Summit tickets</Link>
               </Button>
               <Button
                 asChild

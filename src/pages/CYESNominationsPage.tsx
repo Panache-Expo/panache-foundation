@@ -71,19 +71,19 @@ const statusCards = [
 const nextSteps = [
   {
     icon: Calendar,
-    title: "Register for the summit",
+    title: "2027 Summit tickets",
     description:
-      "Secure your place for the summit and awards experience, including networking, sessions, and the recognition night.",
-    to: "/cyes/register",
-    cta: "Register now",
+      "Compare Regular and VIP passes for the workshops and main summit.",
+    to: "/cyes/tickets",
+    cta: "Compare passes",
   },
   {
     icon: Trophy,
-    title: "Review the awards platform",
+    title: "2026 awards standings",
     description:
-      "See the award categories, honorary recognitions, and jury structure behind the CYECD Awards programme.",
-    to: "/cyes/awards",
-    cta: "View awards",
+      "Browse the 2026 award categories and nominees.",
+    to: "/cyes/leaderboard",
+    cta: "2026 standings",
   },
   {
     icon: CheckCircle2,
@@ -113,16 +113,16 @@ const CYESNominationsPage = () => {
           description="Sir Walters has closed public nominations for the CYECD Awards. The submission deadline has been reached, but the wider CYES experience is still active for registration, attendance, and direct enquiries."
           actions={
             <>
-              <Link to="/cyes/register">
+              <Link to="/cyes/tickets">
                 <Button className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92">
-                  Register for CYES
+                  2027 Summit tickets
                 </Button>
               </Link>
               <Link
-                to="/cyes/awards"
+                to="/cyes/leaderboard"
                 className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
               >
-                View awards
+                2026 standings
               </Link>
             </>
           }
@@ -246,10 +246,10 @@ const CYESNominationsPage = () => {
                     </Button>
                   </Link>
                   <Link
-                    to="/cyes/register"
+                    to="/cyes/tickets"
                     className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white px-7 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-[#f5f7f3]"
                   >
-                    Register for CYES
+                    2027 Summit tickets
                   </Link>
                 </div>
 

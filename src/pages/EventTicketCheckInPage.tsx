@@ -318,13 +318,13 @@ const TicketStaffCard = ({
               : "bg-[#f8f2e8] text-[#171411]/60"
           }`}
         >
-          {remaining > 0 ? `${remaining} remaining` : "Fully checked in"}
+          {ticket.days ? (ticket.day ? `Day ${ticket.day} · ${remaining ? "Ready" : "Already admitted"}` : "Outside Summit dates") : remaining > 0 ? `${remaining} remaining` : "Fully checked in"}
         </span>
       </div>
 
       <div className="mt-5 grid gap-3 font-sans text-sm text-[#171411]/70 sm:grid-cols-2">
         <p>Admits: {ticket.admit_count}</p>
-        <p>Checked in: {ticket.checked_in_count}</p>
+        <p>Checked in: {ticket.days ? ticket.days.map(d => "Day "+d).join(", ") || "None" : ticket.checked_in_count}</p>
         <p>Email: {ticket.buyer_email}</p>
         <p>WhatsApp: {ticket.buyer_whatsapp || "N/A"}</p>
       </div>

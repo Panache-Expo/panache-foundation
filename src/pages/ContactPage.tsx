@@ -134,10 +134,10 @@ export const ContactPage = () => {
                   Email the team
                 </a>
                 <Link
-                  to="/cyes/register"
+                  to="/cyes/tickets"
                   className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
                 >
-                  Register for CYES
+                  2027 Summit tickets
                 </Link>
               </>
             }

@@ -93,18 +93,16 @@ const getHeaderConfig = (pathname: string): HeaderConfig => {
       accentLabel: "Summit",
       primaryLinks: [
         { label: "Overview", to: "/cyes" },
-        { label: "Awards", to: "/cyes/awards" },
         { label: "Voting Closed", to: "/cyes/vote" },
         { label: "Leaderboard", to: "/cyes/leaderboard" },
         { label: "Nominations", to: "/cyes/nominations" },
         { label: "Pitch Competition", to: "/cyes/pitch-competition" },
-        { label: "Tickets", to: "/cyes/tickets" },
       ],
       contactTo: "/cyes/contact",
       showGatewayLink: false,
 
-      registerTo: "/cyes/register",
-      registerLabel: "Register",
+      registerTo: "/cyes/tickets",
+      registerLabel: "Summit tickets",
     };
   }
 

@@ -84,7 +84,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
   const glowBackgroundClassName = isCyesVariant
     ? "bg-[radial-gradient(circle_at_18%_76%,rgba(21,109,59,0.1),transparent_24%),radial-gradient(circle_at_50%_56%,rgba(255,178,0,0.12),transparent_24%),radial-gradient(circle_at_82%_20%,rgba(24,117,210,0.12),transparent_24%)]"
     : "bg-[radial-gradient(circle_at_18%_78%,rgba(255,210,61,0.16),transparent_24%),radial-gradient(circle_at_50%_55%,rgba(130,65,182,0.12),transparent_26%),radial-gradient(circle_at_82%_22%,rgba(24,117,210,0.1),transparent_24%)]";
-  const primaryRegisterTo = isCyesVariant ? "/cyes/register" : "/panache-expo/register";
+  const primaryRegisterTo = isCyesVariant ? "/cyes/tickets" : "/panache-expo/register";
 
   return (
     <footer className={`relative px-0 pb-4 pt-14 md:px-4 md:pt-16 ${outerBackgroundClassName}`}>
@@ -133,7 +133,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
 
             <Link to={primaryRegisterTo} className="mt-8 inline-flex">
               <Button className="h-14 rounded-full bg-black px-8 font-sans text-lg font-semibold text-white hover:bg-black/90">
-                Register
+                {isCyesVariant ? "Summit tickets" : "Register"}
               </Button>
             </Link>
 
