@@ -30,7 +30,7 @@ export async function manage(db, req, body) {
         typeof venue === "string",
       "Invalid settings",
     );
-    if (["early", "late"].includes(phase) || event_date || day4)
+    if (event_date || day4)
       requireValid(
         /^2027-\d\d-\d\d$/.test(event_date) &&
           /^2027-\d\d-\d\d$/.test(day4) &&
@@ -64,15 +64,13 @@ export async function staff(db, ticket, entry) {
   const day = dayOf(ticket.event);
   if (entry) {
     requireValid(day, "Outside Summit dates");
-    const { error } = await db
-      .from("event_ticket_checkins")
-      .insert({
-        ...entry,
-        event_id: ticket.event_id,
-        ticket_id: ticket.id,
-        checked_in_count: 1,
-        summit_day: day,
-      });
+    const { error } = await db.from("event_ticket_checkins").insert({
+      ...entry,
+      event_id: ticket.event_id,
+      ticket_id: ticket.id,
+      checked_in_count: 1,
+      summit_day: day,
+    });
     if (error?.code === "23505") requireValid(false, "Already admitted today");
     if (error) throw error;
   }
@@ -101,9 +99,13 @@ export async function documentFor(
     title,
     ticket.buyer_name,
     ticket.ticket_code,
-    event.venue,
-    (fr ? "Jour 3 · Ateliers" : "Day 3 · Workshops") + "   " + event.event_date,
-    (fr ? "Jour 4 · Sommet" : "Day 4 · Summit") + "   " + event.day4,
+    event.venue || (fr ? "Lieu à confirmer" : "Venue to be confirmed"),
+    (fr ? "Jour 3 · Ateliers" : "Day 3 · Workshops") +
+      "   " +
+      (event.event_date || (fr ? "Date à confirmer" : "Date to be confirmed")),
+    (fr ? "Jour 4 · Sommet" : "Day 4 · Summit") +
+      "   " +
+      (event.day4 || (fr ? "Date à confirmer" : "Date to be confirmed")),
     order.amount_xaf + " FCFA",
     fr
       ? "Présentez ce code une fois par jour."

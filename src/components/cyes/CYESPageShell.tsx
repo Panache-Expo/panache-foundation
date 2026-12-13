@@ -109,9 +109,9 @@ export const CYESInnerHero = ({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="relative w-full overflow-hidden px-6 pb-14 pt-28 md:px-24 md:pb-18 md:pt-36">
+    <section className="relative w-full overflow-hidden px-6 pb-14 pt-10 md:px-24 md:pb-18 md:pt-16">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_12%_20%,rgba(21,109,59,0.12),transparent_26%),radial-gradient(circle_at_84%_24%,rgba(24,117,210,0.14),transparent_28%),radial-gradient(circle_at_56%_90%,rgba(255,178,0,0.12),transparent_24%),linear-gradient(180deg,#f8f9f3_0%,#f7f8f3_100%)]" />
-      <CYESFloatingLogo />
+
 
       <div className="relative grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <div className="max-w-[35rem]">

@@ -3,7 +3,7 @@ import { useMemo, useRef } from "react";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { SponsorsMarquee } from "@/components/SponsorsMarquee";
-import { CYESMinjecLogoLockup } from "@/components/cyes/CYESPageShell";
+
 import { Button } from "@/components/ui/button";
 import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
 import cyesEvent from "@/assets/CYES.jpeg";
@@ -350,10 +350,7 @@ const CYESPage = () => {
     <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
       <Header />
 
-      <main className="pb-20 pt-28 md:pb-24 md:pt-36">
-        <div className="absolute left-0 top-0 z-30 px-6 py-4 md:px-24 md:py-6">
-          <CYESMinjecLogoLockup />
-        </div>
+      <main className="pb-20 pt-2 md:pb-24">
         <section
           ref={heroSectionRef}
           className="relative w-full overflow-visible px-6 md:px-24"

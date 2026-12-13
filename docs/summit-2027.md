@@ -9,7 +9,7 @@
 
 ## Manager instructions
 
-Open /admin/ciyes-tickets and enter the manager key. Load the settings. Confirm both dates in Cameroon time and the venue with Panache before selecting early and saving. Do not change dates or venue after sales without contacting all delegates and reissuing updated information. Select late when the early period ends. Use the individual checkboxes to close or reopen either tier. Select closed to stop all new orders. Refresh before making decisions and reload after a concurrent change.
+Open /admin/ciyes-tickets and enter the manager key. Load the settings. Early registration is enabled with dates and venue pending. Enter both confirmed dates in Cameroon time and the venue together before check-in. Notify existing buyers and provide updated passes. Do not change dates or venue after sales without contacting all delegates and reissuing updated information. Select late when the early period ends. Use the individual checkboxes to close or reopen either tier. Select closed to stop all new orders. Refresh before making decisions and reload after a concurrent change.
 
 Counts reflect orders, including abandoned pending links. Existing links may still be paid at their original price. Leave room for those delegates when closing a tier. This is manual inventory control. Review pending orders with the payment provider before releasing seats.
 

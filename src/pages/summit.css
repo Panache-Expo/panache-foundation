@@ -5,13 +5,13 @@
   font-family: Matter, sans-serif;
 }
 .summit main,
-.summit header {
+.ciyes-nav {
   width: min(1120px, 90%);
   margin: auto;
   padding: 24px 0;
 }
-.summit header,
-.summit nav,
+.ciyes-nav,
+.ciyes-nav nav,
 .summit .bar,
 .summit .rates {
   display: flex;
@@ -20,10 +20,10 @@
   gap: 16px;
   flex-wrap: wrap;
 }
-.summit header {
+.ciyes-nav {
   border-bottom: 1px solid #d8dcd5;
 }
-.summit nav {
+.ciyes-nav nav {
   gap: 30px;
 }
 .summit a:hover,
@@ -146,11 +146,11 @@
   border-radius: 8px;
   scroll-margin-top: 110px;
 }
-.summit details {
+.summit main details {
   border-bottom: 1px solid #d8dcd5;
   padding: 18px 0;
 }
-.summit summary {
+.summit main summary {
   cursor: pointer;
   font-weight: 600;
 }
@@ -162,7 +162,7 @@
   .summit .intro {
     grid-template-columns: 1fr;
   }
-  .summit nav {
+  .ciyes-nav nav {
     order: 3;
     gap: 10px;
     font-size: 14px;
@@ -182,5 +182,24 @@
   }
   .summit .rates {
     font-size: 12px;
+  }
+}
+.ciyes-nav {
+  position: relative;
+  z-index: 40;
+  color: #171411;
+  background: #f7f8f3;
+  font-family: Matter, sans-serif;
+}
+.ciyes-nav a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
+  .ciyes-nav nav {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .ciyes-nav summary {
+    list-style: none;
   }
 }

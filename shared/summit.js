@@ -6,9 +6,11 @@ export const prices = {
 export const tiers = Object.keys(prices);
 export function available(settings, tier) {
   return tiers.includes(tier) &&
-    settings?.event_date &&
-    settings.day4 > settings.event_date &&
-    settings.venue?.trim() &&
+    settings &&
+    ((!settings.event_date && !settings.day4) ||
+      (settings.event_date &&
+        settings.day4 > settings.event_date &&
+        settings.venue?.trim())) &&
     !settings.closed_tiers?.includes(tier) &&
     ["early", "late"].includes(settings.phase)
     ? prices[tier][settings.phase]
