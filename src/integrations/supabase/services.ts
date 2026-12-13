@@ -518,6 +518,7 @@ export type EventTicketContestantBasePassResponse = {
 };
 
 export type EventTicketStaffTicket = {
+  day?: number; days?: number[];
   id: string;
   ticket_code: string;
   buyer_name: string;

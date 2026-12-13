@@ -21,6 +21,7 @@ export const DeveloperContactCta = () => {
   const [isSendingRankings, setIsSendingRankings] = useState(false);
   const [rankingsMessage, setRankingsMessage] = useState("");
   const isRevenueDashboard = location.pathname === "/admin/panache-dor-revenue";
+  if (["/cyes/tickets", "/cyes/tickets/summit/verify", "/admin/ciyes-tickets", "/cyes/awards-night/2026"].includes(location.pathname)) return null;
 
   const emailRankings = async () => {
     const accessKey = window.sessionStorage.getItem(DASHBOARD_ACCESS_KEY_STORAGE) || "";

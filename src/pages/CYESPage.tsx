@@ -409,15 +409,15 @@ const CYESPage = () => {
                 </p>
 
                 <div className="mt-7 flex flex-wrap gap-3">
-                  <Link to="/cyes/register" className="inline-flex">
+                  <Link to="/cyes/tickets" className="inline-flex">
                     <Button className="h-11 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/90">
-                      Register now
+                      2027 Summit tickets
                     </Button>
                   </Link>
 
-                  <Link to="/cyes/tickets" className="inline-flex">
+                  <Link to="/cyes/awards-night/2026" className="inline-flex">
                     <Button className="h-11 rounded-full bg-[#156D3B] px-6 font-sans text-sm font-semibold text-white hover:bg-[#156D3B]/90">
-                      Buy awards tickets
+                      2026 Awards Night
                     </Button>
                   </Link>
 
@@ -610,9 +610,9 @@ const CYESPage = () => {
               </p>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                <Link to="/cyes/register">
+                <Link to="/cyes/tickets">
                   <Button className="h-11 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/90">
-                    Register now
+                    2027 Summit tickets
                   </Button>
                 </Link>
 

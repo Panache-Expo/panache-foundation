@@ -10,7 +10,8 @@ import DonatePage from "./pages/DonatePage";
 import DonateThankYouPage from "./pages/DonateThankYouPage";
 import PanacheExpoPage from "./pages/PanacheExpoPage";
 import CYESPage from "./pages/CYESPage";
-import CYESAwardsPage from "./pages/CYESAwardsPage";
+import { Summit, Manager } from "./pages/Summit";
+import { Navigate } from "react-router-dom";
 import CYESNominationsPage from "./pages/CYESNominationsPage";
 import CYESVotingPage from "./pages/CYESVotingPage";
 import CYESLeaderboardPage from "./pages/CYESLeaderboardPage";
@@ -183,7 +184,7 @@ const App = () => (
               <Route path="/panache-expo/contact" element={<ContactPage />} />
               <Route path="/panache-expo/register" element={<RegisterPage />} />
               <Route path="/cyes" element={<CYESPage />} />
-              <Route path="/cyes/awards" element={<CYESAwardsPage />} />
+              <Route path="/cyes/awards" element={<Navigate replace to="/cyes/tickets" />} />
               <Route path="/cyes/nominations" element={<CYESNominationsPage />} />
               <Route path="/cyes/vote" element={<CYESVotingPage />} />
               <Route path="/cyes/leaderboard" element={<CYESLeaderboardPage />} />
@@ -197,7 +198,11 @@ const App = () => (
               <Route path="/cyes/contestants/:slug/access-pass/*" element={<CYESContestantVotesPage />} />
               <Route path="/cyes/register" element={<CYESRegisterPage />} />
               <Route path="/cyes/pitch-competition" element={<CYESPitchCompetitionPage />} />
-              <Route path="/cyes/tickets" element={<EventTicketsPage eventSlug="cyes-awards-night" />} />
+              <Route path="/cyes/tickets" element={<Summit />} />
+              <Route path="/cyes/tickets/summit/verify" element={<Summit verify />} />
+              <Route path="/admin/ciyes-tickets" element={<Manager />} />
+              <Route path="/cyes/awards-night/2026" element={<Summit archive />} />
+              {/* Historical payment links remain valid. */}
               <Route path="/cyes/tickets/payment/verify" element={<EventTicketPaymentVerifyPage brand="cyes" />} />
               <Route path="/cyes/contact" element={<ContactPage />} />
               <Route path="/tickets/check-in" element={<EventTicketCheckInPage />} />

@@ -16,7 +16,7 @@ type EventTicketPaymentVerifyPageProps = {
 const brandConfig = {
   cyes: {
     title: "CYES & Awards ticket confirmation",
-    backHref: "/cyes/tickets",
+    backHref: "/cyes/awards-night/2026",
     backLabel: "Back to CYES & Awards tickets",
     accent: "text-[#156D3B]",
     button: "bg-[#156D3B] hover:bg-[#156D3B]/92",
@@ -341,7 +341,7 @@ export const EventTicketPaymentVerifyPage = ({
                 >
                   <Link to={config.backHref}>
                     <Ticket className="mr-2 h-4 w-4" />
-                    Buy another ticket
+                    {brand === "cyes" ? "2026 Awards Night" : "Buy another ticket"}
                   </Link>
                 </Button>
               </div>

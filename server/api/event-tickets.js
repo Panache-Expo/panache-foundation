@@ -1,3 +1,5 @@
+import {summit,available} from '../../shared/summit.js';
+import {staff,manage,requireValid,documentFor,checked} from './summit.js';
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -95,7 +97,7 @@ const createVerifiedTransporter = async () => {
 };
 
 const EVENT_COLUMNS =
-  "id, slug, title, short_title, event_date, event_date_label, venue, brand, status, sort_order, created_at, updated_at";
+  "id, slug, title, short_title, phase, closed_tiers, day4, event_date, event_date_label, venue, brand, status, sort_order, created_at, updated_at";
 const PACKAGE_COLUMNS =
   "id, event_id, slug, name, description, price_xaf, admit_count, benefits, status, sort_order, style_key, created_at, updated_at";
 const ORDER_COLUMNS =
@@ -106,10 +108,12 @@ const TICKET_COLUMNS =
 const completedProviderStatuses = new Set(["SUCCESSFUL", "SUCCESS"]);
 const failedProviderStatuses = new Set(["FAILED", "CANCELLED", "CANCELED"]);
 const eventVerifyPaths = {
+  [summit]: "/cyes/tickets/summit/verify",
   "cyes-awards-night": "/cyes/tickets/payment/verify",
   "panache-dor-awards-night": "/panache-expo/panache-dor/tickets/payment/verify",
 };
 const eventPrefixes = {
+  [summit]: "CIYES27",
   "cyes-awards-night": "CYES",
   "panache-dor-awards-night": "PDOR",
 };
@@ -610,6 +614,7 @@ const serializeEvent = (event) => {
     title: displayEvent.title,
     short_title: displayEvent.short_title,
     event_date: displayEvent.event_date,
+    day4: displayEvent.day4, phase: displayEvent.phase, closed_tiers: displayEvent.closed_tiers,
     event_date_label: displayEvent.event_date_label,
     venue: displayEvent.venue,
     brand: displayEvent.brand,
@@ -692,6 +697,8 @@ const createOrLoadTicket = async (supabase, order, event, ticketPackage) => {
     .select(TICKET_COLUMNS)
     .single();
 
+  if (error?.code === '23505' && event.slug === summit)
+    return checked(await supabase.from('event_tickets').select(TICKET_COLUMNS).eq('order_id',order.id).single());
   if (error) {
     throw error;
   }
@@ -1020,6 +1027,7 @@ const formatCompactXaf = (amount) => {
 const buildTicketPdfBuffer = async ({ req, ticket, order, event, ticketPackage }) => {
   event = applyTicketEventDisplayOverrides(event);
   ticketPackage = getDisplayTicketPackage(order, ticketPackage);
+  if(event.slug===summit) return (await documentFor({ticket,event,order,ticketPackage},buildCheckInUrl(req,ticket))).pdf;
   const width = 420;
   const height = 760;
   const theme = getTicketVisualTheme(event, ticketPackage);
@@ -1211,6 +1219,12 @@ const sendTicketEmail = async ({ req, ticket, order, event, ticketPackage }) => 
     };
   }
 
+  if(event.slug===summit){
+    const {pdf,lines}=await documentFor({ticket,event,order,ticketPackage},buildCheckInUrl(req,ticket));
+    const transporter=await createVerifiedTransporter();
+    await transporter.sendMail({from:SMTP_FROM,to:order.buyer_email,subject:event.title+' · '+lines[1],text:lines.join('\n')+'\n'+buildDownloadUrl(req,ticket),attachments:[{filename:ticket.ticket_code+'.pdf',content:pdf}]});
+    return {attempted:true,ok:true};
+  }
   const pdfBuffer = await buildTicketPdfBuffer({
     req,
     ticket,
@@ -1281,6 +1295,10 @@ Please present the QR code at the entrance.
 };
 
 const maybeSendTicketEmail = async (supabase, args) => {
+  if(args.event.slug===summit){
+    const claim=checked(await supabase.from('event_ticket_orders').update({email_claim:new Date().toISOString(),updated_at:new Date().toISOString()}).eq('id',args.order.id).is('ticket_email_sent_at',null).or('email_claim.is.null,email_claim.lt.'+new Date(Date.now()-300000).toISOString()).select('id').maybeSingle());
+    if(!claim)return {attempted:false,ok:!!args.order.ticket_email_sent_at};
+  }
   try {
     const result = await sendTicketEmail(args);
     if (result.attempted) {
@@ -1328,12 +1346,18 @@ const initializeTicketPayment = async (req, supabase, body) => {
     throw createHttpError("This ticket package is not available.", 404);
   }
 
+  requireValid(eventSlug!=='cyes-awards-night','2026 sales closed');
+  if(eventSlug===summit){
+    requireValid(available(event,packageSlug)&&body.phase===event.phase,'Registration changed. Reload before paying.');
+    ticketPackage.price_xaf=available(event,packageSlug);
+    requireValid(CURRENCY==='XAF' && buyerName.length<=90 && !/[\r\n]/.test(buyerName),'Check delegate details');
+  }
   const amount = resolveChargeAmount(ticketPackage);
   const txRef = `ticket-${event.slug}-${Date.now()}-${crypto
     .randomBytes(5)
     .toString("hex")}`;
   const verifyPath = eventVerifyPaths[event.slug] || "/tickets/payment/verify";
-  const redirectUrl = `${resolveBaseUrl(req)}${verifyPath}?tx_ref=${encodeURIComponent(txRef)}`;
+  const redirectUrl = `${resolveBaseUrl(req)}${verifyPath}?tx_ref=${encodeURIComponent(txRef)}` + (eventSlug===summit ? (body.lang==="fr" ? "&lang=fr" : "&lang=en") : "");
   const description = `${event.short_title} ${ticketPackage.name} ticket`;
   const paymentLinkRequest = {
     amount: String(amount),
@@ -1346,9 +1370,11 @@ const initializeTicketPayment = async (req, supabase, body) => {
     email: buyerEmail,
   };
 
-  const campayPayment = await campayRequest("/api/get_payment_link/", {
-    method: "POST",
-    body: JSON.stringify(paymentLinkRequest),
+  const sendLink=()=>campayRequest('/api/get_payment_link/',{method:'POST',body:JSON.stringify(paymentLinkRequest)});
+  const campayPayment=await sendLink().catch(error=>{
+    if(eventSlug!==summit||![400,422].includes(error.statusCode)||!CAMPAY_PAYMENT_OPTIONS.includes('CARD')||!CAMPAY_PAYMENT_OPTIONS.includes('MOMO'))throw error;
+    paymentLinkRequest.payment_options='MOMO';
+    return sendLink();
   });
   const paymentLink = normalizeUrl(
     campayPayment.link || campayPayment.payment_link || campayPayment.url
@@ -1384,6 +1410,7 @@ const initializeTicketPayment = async (req, supabase, body) => {
       amount_xaf: amount,
       currency: CURRENCY,
       provider_payload: {
+        ...(eventSlug===summit?{phase:event.phase,lang:body.lang==='fr'?'fr':'en'}:{}),
         display_price_xaf: ticketPackage.price_xaf,
         demo_payment_mode: CAMPAY_DEMO_MODE,
         payment_link_request: paymentLinkRequest,
@@ -1772,7 +1799,7 @@ const verifyTicketPayment = async (req, supabase, body) => {
     transaction.external_reference || transaction.externalReference;
   const successful = completedProviderStatuses.has(providerStatus);
   const sameReference = externalReference === order.tx_ref;
-  const enoughPaid = paidAmount >= Number(order.amount_xaf);
+  const enoughPaid = event.slug===summit ? paidAmount===Number(order.amount_xaf)&&transaction.currency==='XAF' : paidAmount >= Number(order.amount_xaf);
   const sameCurrency =
     String(transaction.currency || order.currency).toUpperCase() === order.currency;
   const now = new Date().toISOString();
@@ -1847,7 +1874,7 @@ const verifyTicketPayment = async (req, supabase, body) => {
       failure_reason: nextStatus === "failed" ? failureReason : null,
       updated_at: now,
     })
-    .eq("id", order.id);
+    .neq("status","completed").eq("id", order.id);
 
   return {
     status: nextStatus,
@@ -1949,7 +1976,7 @@ const lookupTicket = async (req, supabase, body) => {
     : await searchTickets(supabase, search);
 
   return {
-    tickets: tickets.map(serializeStaffTicket),
+    tickets: await Promise.all(tickets.map(async t=>({...serializeStaffTicket(t),...(t.event.slug===summit?await staff(supabase,t):{})}))),
   };
 };
 
@@ -1965,6 +1992,11 @@ const checkInTicket = async (req, supabase, body) => {
   const ticket = await loadTicketByCode(supabase, ticketCode, token);
   if (ticket.status !== "active" || ticket.order?.status !== "completed") {
     throw createHttpError("This ticket is not valid for check-in.", 409);
+  }
+  if(ticket.event.slug===summit){
+    requireValid(count===1,'One delegate only');
+    const status=await staff(supabase,ticket,{checked_in_by:checkedInBy,notes,method});
+    return {ticket:{...serializeStaffTicket(ticket),...status},checked_in_count:1};
   }
   const remaining = ticket.admit_count - ticket.checked_in_count;
   if (remaining <= 0) {
@@ -2017,6 +2049,16 @@ export default async function handler(req, res) {
   try {
     const supabase = getSupabase();
 
+    res.setHeader('Cache-Control','no-store');
+    if(req.method==='GET' && req.query.action==='reconcileSummit'){
+      requireValid(process.env.CRON_SECRET&&req.headers.authorization==='Bearer '+process.env.CRON_SECRET,'Unauthorized',403);
+      const orders=checked(await supabase.from('event_ticket_orders').select('tx_ref,event_ticket_events!inner(slug)').eq('event_ticket_events.slug',summit).in('status',['pending','completed']).is('ticket_email_sent_at',null).order('updated_at').limit(10));
+      const results=await Promise.allSettled(orders.map(async row=>{
+        const result=await verifyTicketPayment(req,supabase,row);
+        if(result.email?.ok===false)throw new Error('Delivery incomplete');
+      }));
+      return sendJson(res,200,{checked:orders.length,errors:results.filter(r=>r.status==='rejected').length});
+    }
     if (req.method === "GET") {
       const action = normalizeText(req.query.action);
       if (action === "downloadTicket") {
@@ -2062,6 +2104,7 @@ export default async function handler(req, res) {
     const action = normalizeText(body.action);
     let result;
 
+    if(action==='manageSummit') return sendJson(res,200,await manage(supabase,req,body));
     if (action === "initializeTicketPayment") {
       result = await initializeTicketPayment(req, supabase, body);
     } else if (
