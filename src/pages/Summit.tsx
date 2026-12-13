@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Check, ArrowRight } from "lucide-react";
-import { detectCiyesLang, saveCiyesLang } from "@/lib/ciyes-home-content";
-import mark from "@/assets/ciyes-mark.svg";
+import { detectCiyesLang } from "@/lib/ciyes-home-content";
+import { SummitNav } from "@/components/cyes/SummitNav";
 import photo from "@/assets/CYES.jpeg";
 import { tiers, prices, summit, available } from "../../shared/summit";
 import "./summit.css";
@@ -120,35 +120,7 @@ export function Summit({ archive = false, verify = false }) {
   );
   return (
     <div className="summit" lang={lang}>
-      <header>
-        <Link
-          to="/cyes"
-          className="flex items-center gap-2 text-xl font-semibold"
-        >
-          <img width="36" alt="" src={mark} />
-          CIYES
-        </Link>
-        <nav>
-          <Link to="/cyes">{t("Summit overview", "Sommet")}</Link>
-          <Link to="/cyes/tickets">{t("Tickets", "Billets")}</Link>
-          <Link to="/cyes/leaderboard">
-            {t("2026 results", "Résultats 2026")}
-          </Link>
-          <Link to="/cyes/contact">Contact</Link>
-        </nav>
-        <button
-          onClick={() => {
-            const next = fr ? "en" : "fr";
-            saveCiyesLang(next);
-            set(next);
-            const url = new URL(location.href);
-            url.searchParams.set("lang", next);
-            history.replaceState(null, "", url);
-          }}
-        >
-          {fr ? "English" : "Français"}
-        </button>
-      </header>
+      <SummitNav onChange={set} />
       <main>
         {archive ? (
           <>
@@ -186,7 +158,12 @@ export function Summit({ archive = false, verify = false }) {
                   {ticket.buyer_name} · {price(ticket.order.amount_xaf)}
                 </p>
                 <p>
-                  {ticket.event.event_date_label} · {ticket.event.venue}
+                  {ticket.event.event_date
+                    ? ticket.event.event_date_label + " · " + ticket.event.venue
+                    : t(
+                        "Dates and venue to be confirmed",
+                        "Dates et lieu à confirmer",
+                      )}
                 </p>
                 <img width="210" alt="QR" src={ticket.qr_image_data_url} />
                 {ticket.ticket_code}
@@ -410,6 +387,7 @@ export function Summit({ archive = false, verify = false }) {
                 }}
               >
                 <h2>{title(selected)}</h2>
+                <strong>{dates}</strong>
                 <label>
                   {t("Full name for your pass", "Nom complet sur votre pass")}
                   <input

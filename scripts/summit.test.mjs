@@ -9,6 +9,13 @@ const event = {
   day4: "2027-01-02",
   phase: "early",
 };
+test("pending dates allow early registration but no admission", () => {
+  const pending = { phase: "early", event_date: null, day4: null, venue: "" };
+  assert.equal(available(pending, "regular"), 10000);
+  assert.equal(available(pending, "vip"), 25000);
+  assert.equal(dayOf(pending), null);
+  assert.equal(available({ ...pending, phase: "closed" }, "vip"), 0);
+});
 test("rates, missing venue, closure", () => {
   for (const [phase, r, v] of [
     ["early", 10000, 25000],

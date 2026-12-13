@@ -128,7 +128,9 @@ const linkClasses = (isActive: boolean) =>
     isActive ? "text-primary font-medium" : "text-foreground hover:text-primary",
   ].join(" ");
 
-export const Header = () => {
+import { SummitNav } from "./cyes/SummitNav";
+export const Header = () => isCYESRoute(useLocation().pathname) ? <SummitNav /> : <SiteHeader />;
+const SiteHeader = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [showcaseNavCenterShift, setShowcaseNavCenterShift] = useState(0);
   const [showcaseNavScrollProgress, setShowcaseNavScrollProgress] = useState(0);
