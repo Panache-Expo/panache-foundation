@@ -226,9 +226,17 @@ export function Summit({ archive = false, verify = false }) {
                   CIYES <em>Summit</em> 2027
                 </h1>
                 <p>
+                  <strong>
+                    {t(
+                      "Be part of 1,000+ young leaders, professionals, entrepreneurs and innovators.",
+                      "Rejoignez plus de 1 000 jeunes leaders, professionnels, entrepreneurs et innovateurs.",
+                    )}
+                  </strong>
+                </p>
+                <p>
                   {t(
-                    "Join the entrepreneurship workshops on Day 3 and the keynote talks and panel discussions on Day 4.",
-                    "Participez aux ateliers d’entrepreneuriat du jour 3, puis aux conférences et tables rondes du jour 4.",
+                    "Connect with people shaping leadership, technology, agriculture, entrepreneurship and sustainable development across Cameroon and Africa.",
+                    "Rencontrez celles et ceux qui font avancer le leadership, la technologie, l’agriculture, l’entrepreneuriat et le développement durable au Cameroun et en Afrique.",
                   )}
                 </p>
                 <strong>{dates}</strong>
@@ -293,6 +301,10 @@ export function Summit({ archive = false, verify = false }) {
                         ),
                         ...(vip
                           ? [
+                              t(
+                                "Access to the Cultural & Awards Night",
+                                "Accès à la soirée culturelle et de remise des prix",
+                              ),
                               t(
                                 "Priority check-in and fast entry",
                                 "Accueil et entrée prioritaires",
