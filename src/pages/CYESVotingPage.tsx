@@ -93,7 +93,7 @@ const getNomineeClassification = (
   if (rank === 1) {
     return {
       label: "Leading",
-      className: "bg-[#EEF9F2] text-[#156D3B]",
+      className: "bg-[#EEF9F2] text-cyes-green",
     };
   }
 
@@ -157,7 +157,7 @@ const CYESVotingPage = () => {
   const closedMessage = voting?.closed_message || FALLBACK_CLOSED_MESSAGE;
 
   return (
-    <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
       <main className="pb-20 md:pb-24">
@@ -167,7 +167,7 @@ const CYESVotingPage = () => {
             <>
               Voting has
               <br />
-              <span className="font-display text-[#156D3B]">officially ended</span>
+              <span className="font-display text-cyes-green">officially ended</span>
               <br />
               for the CYECD Awards.
             </>
@@ -190,7 +190,7 @@ const CYESVotingPage = () => {
               </a>
               <Link
                 to="/cyes/leaderboard"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#156D3B]/20 bg-[#f3fbf6] px-7 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-cyes-green/20 bg-[#f3fbf6] px-7 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
               >
                 View Leaderboard
               </Link>
@@ -205,7 +205,7 @@ const CYESVotingPage = () => {
             {
               label: "Closed",
               value: CYES_VOTING_CLOSED_LABEL,
-              accentClassName: "text-[#156D3B]",
+              accentClassName: "text-cyes-green",
             },
             {
               label: "Counts",
@@ -244,21 +244,21 @@ const CYESVotingPage = () => {
                   <CheckCircle2 className="h-4 w-4" />
                   Voting ended on {CYES_VOTING_CLOSED_LABEL}
                 </div>
-                <h2 className="mt-5 font-sans text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[0.94] tracking-[-0.065em] text-[#171411]">
+                <h2 className="mt-5 font-sans text-[clamp(2rem,4vw,3.1rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   No new votes can be submitted.
                 </h2>
-                <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#171411]/68">
+                <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/68">
                   The voting flow, WhatsApp vote links, and OTP actions are closed. The
                   announcements channel is now the official next step for CYES updates.
                 </p>
               </div>
 
-              <div className="rounded-[1.5rem] border border-[#25D366]/20 bg-[#f3fbf6] px-5 py-5">
+              <div className="rounded-[20px] border border-[#25D366]/20 bg-[#f3fbf6] px-5 py-5">
                 <MessageCircle className="h-8 w-8 text-[#25D366]" />
-                <p className="mt-4 font-sans text-lg font-semibold leading-tight text-[#171411]">
+                <p className="mt-4 font-sans text-lg font-semibold leading-tight text-ink">
                   Follow the CYES announcements channel
                 </p>
-                <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                   Get event notices, finalist updates, and summit announcements directly on WhatsApp.
                 </p>
                 <a
@@ -275,8 +275,8 @@ const CYESVotingPage = () => {
 
           {isLoading ? (
             <div className={cyesSurfaceClasses + " mt-10 flex items-center gap-3 px-6 py-7"}>
-              <Loader2 className="h-5 w-5 animate-spin text-[#156D3B]" />
-              <p className="font-sans text-sm text-[#171411]/72">Loading results...</p>
+              <Loader2 className="h-5 w-5 animate-spin text-cyes-green" />
+              <p className="font-sans text-sm text-ink/72">Loading results...</p>
             </div>
           ) : error ? (
             <div className={cyesSurfaceClasses + " mt-10 px-6 py-7"}>
@@ -285,7 +285,7 @@ const CYESVotingPage = () => {
               </p>
               <Button
                 type="button"
-                className="mt-5 rounded-full bg-[#171411] text-white hover:bg-[#171411]/92"
+                className="mt-5 rounded-[14px] bg-primary text-white hover:bg-primary/92"
                 onClick={() => void refetch()}
               >
                 <RefreshCw className="mr-2 h-4 w-4" />
@@ -301,14 +301,14 @@ const CYESVotingPage = () => {
                   <section key={category.id} className={cyesSurfaceClasses + " px-5 py-6 md:px-7"}>
                     <div className="flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-[#156D3B]">
+                        <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-cyes-green">
                           {blindVoting ? "Category nominees" : "Final category results"}
                         </p>
-                        <h2 className="mt-2 font-sans text-[1.8rem] font-semibold leading-[0.98] tracking-[-0.05em] text-[#171411]">
+                        <h2 className="mt-2 font-sans text-[1.8rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                           {category.name}
                         </h2>
                         {category.description ? (
-                          <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/66">
+                          <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-ink/66">
                             {category.description}
                           </p>
                         ) : null}
@@ -334,7 +334,7 @@ const CYESVotingPage = () => {
                               key={nominee.id}
                               className="grid gap-4 rounded-[1.4rem] border border-black/8 bg-white/74 p-4 md:grid-cols-[86px_1fr_auto] md:items-center"
                             >
-                              <div className="h-20 w-20 overflow-hidden rounded-[1.1rem] bg-[#eef2f6]">
+                              <div className="h-20 w-20 overflow-hidden rounded-[1.1rem] bg-canvas">
                                 {nominee.photo_url ? (
                                   <img
                                     src={getOptimizedSupabaseImageUrl(nominee.photo_url)}
@@ -345,32 +345,32 @@ const CYESVotingPage = () => {
                                   />
                                 ) : (
                                   <div className="flex h-full w-full items-center justify-center">
-                                    <Award className="h-8 w-8 text-[#171411]/34" />
+                                    <Award className="h-8 w-8 text-ink/34" />
                                   </div>
                                 )}
                               </div>
                               <div>
                                 <div className="flex flex-wrap items-center gap-2">
-                                  <p className="font-sans text-[1.15rem] font-semibold leading-tight text-[#171411]">
+                                  <p className="font-sans text-[1.15rem] font-semibold leading-tight text-ink">
                                     {nominee.name}
                                   </p>
-                                  <span className="inline-flex items-center rounded-full bg-[#171411]/6 px-2.5 py-1 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-[#171411]/72">
+                                  <span className="inline-flex items-center rounded-full bg-ink/6 px-2.5 py-1 font-sans text-xs font-semibold uppercase tracking-[0.08em] text-ink/72">
                                     {blindVoting ? "A-Z" : `#${index + 1}`}
                                   </span>
                                 </div>
                                 {nominee.organization ? (
-                                  <p className="mt-1 font-sans text-sm text-[#156D3B]">
+                                  <p className="mt-1 font-sans text-sm text-cyes-green">
                                     {nominee.organization}
                                   </p>
                                 ) : null}
                                 {nominee.bio ? (
-                                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                                     {nominee.bio}
                                   </p>
                                 ) : null}
                               </div>
                               <div className="flex flex-col items-start gap-2 md:items-end">
-                                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 font-sans text-sm font-semibold text-[#171411] shadow-[0_8px_22px_rgba(17,16,14,0.06)]">
+                                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white px-4 py-2 font-sans text-sm font-semibold text-ink shadow-soft">
                                   {blindVoting ? "Alphabetical listing" : `Final position #${index + 1}`}
                                 </span>
                                 <span
@@ -383,7 +383,7 @@ const CYESVotingPage = () => {
                           );
                         })
                       ) : (
-                        <p className="rounded-[1.4rem] border border-dashed border-black/10 bg-white/70 px-5 py-6 font-sans text-sm text-[#171411]/64">
+                        <p className="rounded-[1.4rem] border border-dashed border-black/10 bg-white/70 px-5 py-6 font-sans text-sm text-ink/64">
                           No active nominees are available for this category.
                         </p>
                       )}
@@ -394,7 +394,7 @@ const CYESVotingPage = () => {
             </div>
           ) : (
             <div className={cyesSurfaceClasses + " mt-10 px-6 py-7"}>
-              <p className="font-sans text-sm text-[#171411]/72">
+              <p className="font-sans text-sm text-ink/72">
                 No public voting results are available yet.
               </p>
             </div>
@@ -402,7 +402,7 @@ const CYESVotingPage = () => {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/cyes/leaderboard">
-              <Button className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92">
+              <Button className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92">
                 <Trophy className="mr-2 h-4 w-4" />
                 View full leaderboard
               </Button>
@@ -411,7 +411,7 @@ const CYESVotingPage = () => {
               href={channelUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-white px-7 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-[#f3fbf6]"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-white px-7 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-[#f3fbf6]"
             >
               <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
               Join announcements channel

@@ -214,7 +214,7 @@ export const CYESRegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
       <main className="pb-20 md:pb-24">
@@ -224,7 +224,7 @@ export const CYESRegisterPage = () => {
             <>
               Reserve your place
               <br />
-              <span className="font-display text-[#156D3B]">
+              <span className="font-display text-cyes-green">
                 inside the summit
               </span>
             </>
@@ -234,13 +234,13 @@ export const CYESRegisterPage = () => {
             <>
               <a
                 href="#cyes-registration-form"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/92"
+                className="inline-flex h-12 items-center justify-center rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92"
               >
                 Start registration
               </a>
               <Link
                 to="/cyes/contact"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
                 Contact the team
               </Link>
@@ -248,7 +248,7 @@ export const CYESRegisterPage = () => {
                 href={registrationSettings.postSubmitHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-7 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-7 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
               >
                 <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
                 Join announcements channel
@@ -259,7 +259,7 @@ export const CYESRegisterPage = () => {
             {
               label: "Date",
               value: "9-11 July 2026",
-              accentClassName: "text-[#156D3B]",
+              accentClassName: "text-cyes-green",
             },
             {
               label: "Venue",
@@ -296,11 +296,11 @@ export const CYESRegisterPage = () => {
 
               return (
                 <article key={card.title} className={cyesSurfaceClasses + " px-6 py-7"}>
-                  <Icon className="h-9 w-9 text-[#156D3B]" />
-                  <h3 className="mt-6 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#171411]">
+                  <Icon className="h-9 w-9 text-cyes-green" />
+                  <h3 className="mt-6 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink">
                     {card.title}
                   </h3>
-                  <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-[#171411]/72">
+                  <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-ink/72">
                     {card.description}
                   </p>
                 </article>
@@ -315,13 +315,13 @@ export const CYESRegisterPage = () => {
         >
           <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
             <div className={cyesSurfaceClasses + " px-6 py-7 md:px-7 md:py-8"}>
-              <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+              <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                 Before you submit
               </p>
-              <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+              <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                 Enter with clarity.
               </h2>
-              <p className="mt-4 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+              <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/72">
                 Choose the topic that best matches your interests. We use this to
                 understand how people are entering the summit and what kind of
                 value they are looking for.
@@ -333,10 +333,10 @@ export const CYESRegisterPage = () => {
                     key={topic}
                     className="rounded-[1.3rem] border border-black/8 bg-white/80 px-4 py-4"
                   >
-                    <p className="font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-[#171411]/42">
+                    <p className="font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink/42">
                       Track {index + 1}
                     </p>
-                    <p className="mt-2 font-sans text-[1rem] font-semibold leading-[1.2] tracking-[-0.03em] text-[#171411]">
+                    <p className="mt-2 font-sans text-[1rem] font-semibold leading-[1.2] tracking-[-0.03em] text-ink">
                       {topic}
                     </p>
                   </div>
@@ -346,8 +346,8 @@ export const CYESRegisterPage = () => {
               <div className="mt-8 grid gap-3 sm:grid-cols-3 lg:grid-cols-1">
                 <div className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <Calendar className="h-4 w-4 text-[#156D3B]" />
-                    <span className="font-sans text-sm text-[#171411]/76">
+                    <Calendar className="h-4 w-4 text-cyes-green" />
+                    <span className="font-sans text-sm text-ink/76">
                       9-11 July 2026
                     </span>
                   </div>
@@ -355,7 +355,7 @@ export const CYESRegisterPage = () => {
                 <div className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3">
                   <div className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-[#1875D2]" />
-                    <span className="font-sans text-sm text-[#171411]/76">
+                    <span className="font-sans text-sm text-ink/76">
                       Buea, Cameroon
                     </span>
                   </div>
@@ -363,7 +363,7 @@ export const CYESRegisterPage = () => {
                 <div className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3">
                   <div className="flex items-center gap-3">
                     <CheckCircle2 className="h-4 w-4 text-[#CC2129]" />
-                    <span className="font-sans text-sm text-[#171411]/76">
+                    <span className="font-sans text-sm text-ink/76">
                       Summit and awards
                     </span>
                   </div>
@@ -392,7 +392,7 @@ export const CYESRegisterPage = () => {
                   href={registrationSettings.postSubmitHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-6 py-3 text-center font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-6 py-3 text-center font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
                 >
                   <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
                   Join the CYES announcements channel
@@ -401,10 +401,10 @@ export const CYESRegisterPage = () => {
             ) : (
               <div className={cyesSurfaceClasses + " px-6 py-7 md:px-8 md:py-8"}>
                 <div>
-                  <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+                  <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                     Registration form
                   </p>
-                  <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+                  <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                     Confirm your details and join the room.
                   </h2>
                 </div>
@@ -414,7 +414,7 @@ export const CYESRegisterPage = () => {
                   <div>
                     <Label
                       htmlFor="firstName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       First Name
                     </Label>
@@ -429,7 +429,7 @@ export const CYESRegisterPage = () => {
                   <div>
                     <Label
                       htmlFor="lastName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Last Name
                     </Label>
@@ -447,7 +447,7 @@ export const CYESRegisterPage = () => {
                   <div>
                     <Label
                       htmlFor="email"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Email Address
                     </Label>
@@ -463,7 +463,7 @@ export const CYESRegisterPage = () => {
                   <div>
                     <Label
                       htmlFor="phone"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       WhatsApp Number
                     </Label>
@@ -479,7 +479,7 @@ export const CYESRegisterPage = () => {
                 </div>
 
                 <div>
-                  <Label className="font-sans text-sm font-semibold text-[#171411]">
+                  <Label className="font-sans text-sm font-semibold text-ink">
                     What are you registering for?
                   </Label>
                   <Select value={selectedTopic} onValueChange={setSelectedTopic}>
@@ -499,7 +499,7 @@ export const CYESRegisterPage = () => {
                 <div>
                   <Label
                     htmlFor="details"
-                    className="font-sans text-sm font-semibold text-[#171411]"
+                    className="font-sans text-sm font-semibold text-ink"
                   >
                     Additional details
                   </Label>
@@ -523,7 +523,7 @@ export const CYESRegisterPage = () => {
                     />
                     <Label
                       htmlFor="terms"
-                      className="font-sans text-sm leading-relaxed text-[#171411]/72"
+                      className="font-sans text-sm leading-relaxed text-ink/72"
                     >
                       I agree to the terms and conditions and understand this
                       registration will be saved before I continue to the CYES
@@ -542,7 +542,7 @@ export const CYESRegisterPage = () => {
                     />
                     <Label
                       htmlFor="newsletter"
-                      className="font-sans text-sm leading-relaxed text-[#171411]/72"
+                      className="font-sans text-sm leading-relaxed text-ink/72"
                     >
                       Keep me updated with future CYES announcements and summit
                       communication.
@@ -553,7 +553,7 @@ export const CYESRegisterPage = () => {
                 <Button
                   type="submit"
                   disabled={isFinalizingSubmission}
-                  className="h-12 w-full rounded-full bg-[#171411] font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                  className="h-12 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white hover:bg-primary/92"
                 >
                   {isFinalizingSubmission ? (
                     <>

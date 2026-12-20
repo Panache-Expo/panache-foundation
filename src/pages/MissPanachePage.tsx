@@ -68,7 +68,7 @@ const crownBenefits = [
 
 const MissPanachePage = () => {
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -107,7 +107,7 @@ const MissPanachePage = () => {
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Button
                   asChild
-                  className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                  className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                 >
                   <Link to="/panache-expo/miss-panache/vote">
                     Vote now
@@ -117,7 +117,7 @@ const MissPanachePage = () => {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 rounded-full border-black/12 bg-white/72 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                  className="h-12 rounded-full border-black/12 bg-white/72 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                 >
                   <Link to={competitionRegistrationLinks.missPanache.path}>
                     Register
@@ -128,10 +128,10 @@ const MissPanachePage = () => {
           />
 
           <ExpoSurface className="overflow-hidden">
-            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               The pageant journey
             </p>
-            <h2 className="mt-3 font-sans text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+            <h2 className="mt-3 font-sans text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Four moments shape the final stage.
             </h2>
 
@@ -139,15 +139,15 @@ const MissPanachePage = () => {
               {stages.map((stage) => (
                 <div
                   key={stage.number}
-                  className="rounded-[1.6rem] border border-black/8 bg-white/74 px-5 py-5"
+                  className="rounded-[20px] border border-black/8 bg-white/74 px-5 py-5"
                 >
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]/78">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary/78">
                     {stage.number}
                   </p>
-                  <h3 className="mt-3 font-sans text-[1.2rem] font-semibold leading-[1.14] tracking-[-0.04em] text-[#171411]">
+                  <h3 className="mt-3 font-sans text-[1.2rem] font-semibold leading-[1.14] tracking-[-0.04em] text-ink">
                     {stage.title}
                   </h3>
-                  <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-[#171411]/66">
+                  <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-ink/66">
                     {stage.description}
                   </p>
                 </div>
@@ -158,19 +158,19 @@ const MissPanachePage = () => {
 
         <section className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-2">
           <ExpoSurface>
-            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               Eligibility
             </p>
-            <h2 className="mt-3 font-sans text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+            <h2 className="mt-3 font-sans text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Who should apply?
             </h2>
             <div className="mt-7 grid gap-3">
               {eligibility.map((item) => (
                 <div
                   key={item}
-                  className="rounded-[1.3rem] border border-black/8 bg-[#f8f2e8] px-4 py-4"
+                  className="rounded-[1.3rem] border border-black/8 bg-raised px-4 py-4"
                 >
-                  <p className="font-sans text-sm leading-relaxed text-[#171411]/72">
+                  <p className="font-sans text-sm leading-relaxed text-ink/72">
                     {item}
                   </p>
                 </div>
@@ -179,10 +179,10 @@ const MissPanachePage = () => {
           </ExpoSurface>
 
           <ExpoSurface>
-            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               What the winner receives
             </p>
-            <h2 className="mt-3 font-sans text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+            <h2 className="mt-3 font-sans text-[clamp(2rem,3.2vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               The title carries more than one moment.
             </h2>
 
@@ -193,13 +193,13 @@ const MissPanachePage = () => {
                 return (
                   <div
                     key={item.title}
-                    className="rounded-[1.6rem] border border-black/8 bg-white/74 px-5 py-5"
+                    className="rounded-[20px] border border-black/8 bg-white/74 px-5 py-5"
                   >
-                    <Icon className="h-8 w-8 text-[#8241B6]" />
-                    <h3 className="mt-5 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.04em] text-[#171411]">
+                    <Icon className="h-8 w-8 text-primary" />
+                    <h3 className="mt-5 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-[#171411]/66">
+                    <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-ink/66">
                       {item.description}
                     </p>
                   </div>
@@ -213,16 +213,16 @@ const MissPanachePage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.9fr,1.1fr] lg:items-end">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Finale night
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   The stage brings everything into focus.
                 </h2>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                   >
                     <Link to="/panache-expo/miss-panache/vote">
                       Open voting
@@ -232,7 +232,7 @@ const MissPanachePage = () => {
                   <Button
                     asChild
                     variant="outline"
-                    className="h-12 rounded-full border-black/12 bg-white/72 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                    className="h-12 rounded-full border-black/12 bg-white/72 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                   >
                     <Link to="/panache-expo/miss-panache/leaderboard">
                       Results countdown
@@ -243,20 +243,20 @@ const MissPanachePage = () => {
 
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="rounded-[1.45rem] border border-black/8 bg-white/74 px-4 py-5">
-                  <Users className="h-8 w-8 text-[#8241B6]" />
-                  <p className="mt-4 font-sans text-sm font-semibold text-[#171411]">
+                  <Users className="h-8 w-8 text-primary" />
+                  <p className="mt-4 font-sans text-sm font-semibold text-ink">
                     Introduction round
                   </p>
                 </div>
                 <div className="rounded-[1.45rem] border border-black/8 bg-white/74 px-4 py-5">
-                  <Camera className="h-8 w-8 text-[#8241B6]" />
-                  <p className="mt-4 font-sans text-sm font-semibold text-[#171411]">
+                  <Camera className="h-8 w-8 text-primary" />
+                  <p className="mt-4 font-sans text-sm font-semibold text-ink">
                     Runway presentation
                   </p>
                 </div>
                 <div className="rounded-[1.45rem] border border-black/8 bg-white/74 px-4 py-5">
-                  <Mic className="h-8 w-8 text-[#8241B6]" />
-                  <p className="mt-4 font-sans text-sm font-semibold text-[#171411]">
+                  <Mic className="h-8 w-8 text-primary" />
+                  <p className="mt-4 font-sans text-sm font-semibold text-ink">
                     Final Q&amp;A
                   </p>
                 </div>

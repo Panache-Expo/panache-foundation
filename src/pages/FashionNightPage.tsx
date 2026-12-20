@@ -62,7 +62,7 @@ const runwayFlow = [
 
 const FashionNightPage = () => {
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -100,7 +100,7 @@ const FashionNightPage = () => {
             footer={
               <Button
                 asChild
-                className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
               >
                 <Link to={competitionRegistrationLinks.fashionNight.path}>
                   Apply as a designer
@@ -116,11 +116,11 @@ const FashionNightPage = () => {
 
               return (
                 <ExpoSurface key={item.title} className="h-full">
-                  <Icon className="h-9 w-9 text-[#8241B6]" />
-                  <h2 className="mt-6 font-sans text-[1.45rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#171411]">
+                  <Icon className="h-9 w-9 text-primary" />
+                  <h2 className="mt-6 font-sans text-[1.45rem] font-semibold leading-[1.02] tracking-[-0.025em] text-ink">
                     {item.title}
                   </h2>
-                  <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-[#171411]/68">
+                  <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-ink/68">
                     {item.description}
                   </p>
                 </ExpoSurface>
@@ -133,10 +133,10 @@ const FashionNightPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.86fr,1.14fr] lg:items-start">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Runway format
                 </p>
-                <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   A cleaner route from application to final walk.
                 </h2>
               </div>
@@ -145,15 +145,15 @@ const FashionNightPage = () => {
                 {runwayFlow.map((item) => (
                   <div
                     key={item.step}
-                    className="rounded-[1.6rem] border border-black/8 bg-white/74 px-5 py-5"
+                    className="rounded-[20px] border border-black/8 bg-white/74 px-5 py-5"
                   >
-                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]/78">
+                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary/78">
                       {item.step}
                     </p>
-                    <h3 className="mt-3 font-sans text-[1.18rem] font-semibold leading-[1.14] tracking-[-0.04em] text-[#171411]">
+                    <h3 className="mt-3 font-sans text-[1.18rem] font-semibold leading-[1.14] tracking-[-0.04em] text-ink">
                       {item.title}
                     </h3>
-                    <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-[#171411]/66">
+                    <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-ink/66">
                       {item.description}
                     </p>
                   </div>
@@ -167,24 +167,24 @@ const FashionNightPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-center">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Official runway partner
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Yulem supports the runway journey.
                 </h2>
-                <p className="mt-4 max-w-[34ch] font-sans text-[1rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-4 max-w-[34ch] font-sans text-[1rem] leading-relaxed text-ink/68">
                   Yulem is the featured sponsor for Panache Runway Show, helping
                   spotlight emerging design talent and production quality.
                 </p>
-                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/68">
                   Prize detail: finalists are also entered for support and a top
                   winner receives an industrial sewing machine.
                 </p>
               </div>
 
-              <div className="h-40 w-full rounded-[1.6rem] border border-black/8 bg-white p-4 lg:h-56">
-                <div className="flex h-full w-full items-center justify-center rounded-[1.25rem] bg-[#f4f3ef] p-6">
+              <div className="h-40 w-full rounded-[20px] border border-black/8 bg-white p-4 lg:h-56">
+                <div className="flex h-full w-full items-center justify-center rounded-[1.25rem] bg-canvas p-6">
                   <img
                     src={yulemLogo}
                     alt="Yulem logo"
@@ -200,16 +200,16 @@ const FashionNightPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.92fr,1.08fr] lg:items-end">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Final call
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   If the collection is ready, the stage is ready too.
                 </h2>
               </div>
 
               <div className="lg:ml-auto lg:max-w-[38rem]">
-                <p className="font-sans text-[1rem] leading-relaxed text-[#171411]/68">
+                <p className="font-sans text-[1rem] leading-relaxed text-ink/68">
                   Panache Runway Show is where your collection meets an audience,
                   a judging room, and the kind of visibility that can push a brand
                   into its next phase.
@@ -218,7 +218,7 @@ const FashionNightPage = () => {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                   >
                     <Link to={competitionRegistrationLinks.fashionNight.path}>
                       Start application
@@ -229,7 +229,7 @@ const FashionNightPage = () => {
                   <Button
                     asChild
                     variant="outline"
-                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                   >
                     <Link to="/panache-expo/contact">Talk to the team</Link>
                   </Button>

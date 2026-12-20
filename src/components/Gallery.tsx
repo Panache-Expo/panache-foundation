@@ -91,13 +91,13 @@ const galleryMoments: GalleryMoment[] = [
 
 export const Gallery = () => {
   return (
-    <section className="relative z-20 bg-[#f4f3ef] py-24 md:py-28 lg:py-32">
+    <section className="relative z-20 bg-canvas py-24 md:py-28 lg:py-32">
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-5 md:auto-rows-[15rem] md:grid-cols-3">
           {galleryMoments.map((moment) => (
             <article
               key={`${moment.label}-${moment.title}`}
-              className={`group relative isolate overflow-hidden rounded-[1.9rem] border border-black/8 bg-[#e8e4dc] shadow-[0_18px_44px_rgba(17,16,14,0.08)] ${moment.className}`}
+              className={`group relative isolate overflow-hidden rounded-[1.9rem] border border-black/8 bg-[#e8e4dc] shadow-soft ${moment.className}`}
             >
               <img
                 src={moment.src}
@@ -111,7 +111,7 @@ export const Gallery = () => {
                 <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-white">
                   {moment.label}
                 </p>
-                <h3 className="mt-3 max-w-[24rem] font-sans text-[1.2rem] font-semibold leading-[1.02] tracking-[-0.05em] text-white md:text-[1.35rem]">
+                <h3 className="mt-3 max-w-[24rem] font-sans text-[1.2rem] font-semibold leading-[1.02] tracking-[-0.025em] text-white md:text-[1.35rem]">
                   {moment.title}
                 </h3>
                 <p className="mt-3 max-w-[28rem] font-sans text-sm leading-relaxed text-white">

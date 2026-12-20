@@ -18,17 +18,17 @@ const brandConfig = {
     title: "CYES & Awards ticket confirmation",
     backHref: "/cyes/awards-night/2026",
     backLabel: "Back to CYES & Awards tickets",
-    accent: "text-[#156D3B]",
-    button: "bg-[#156D3B] hover:bg-[#156D3B]/92",
-    bg: "bg-[#f7f8f3]",
+    accent: "text-cyes-green",
+    button: "bg-cyes-green hover:bg-cyes-green/92",
+    bg: "bg-canvas",
   },
   "panache-dor": {
     title: "Panache D'or ticket confirmation",
     backHref: "/panache-expo/panache-dor/tickets",
     backLabel: "Back to Panache D'or tickets",
-    accent: "text-[#8241B6]",
-    button: "bg-[#171411] hover:bg-[#171411]/92",
-    bg: "bg-[#f4f3ef]",
+    accent: "text-primary",
+    button: "bg-ink hover:bg-ink/92",
+    bg: "bg-canvas",
   },
 };
 
@@ -145,48 +145,48 @@ const buildPreviewTicket = (brand: EventTicketPaymentVerifyPageProps["brand"]) =
 
 const TicketSummary = ({ ticket }: { ticket: EventTicketIssued }) => (
   <div className="mx-auto mt-7 grid max-w-4xl gap-5 lg:grid-cols-[1fr_16rem]">
-    <div className="rounded-[1.6rem] border border-black/8 bg-white p-6 text-left shadow-[0_18px_50px_rgba(17,16,14,0.08)]">
-      <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#8241B6]">
+    <div className="rounded-[20px] border border-black/8 bg-white p-6 text-left shadow-soft">
+      <p className="font-sans text-xs font-semibold uppercase tracking-[0.2em] text-primary">
         Official QR ticket
       </p>
-      <h2 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.05em] text-[#171411]">
+      <h2 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-ink">
         {ticket.event.title}
       </h2>
-      <div className="mt-5 grid gap-3 font-sans text-sm text-[#171411]/70 sm:grid-cols-2">
+      <div className="mt-5 grid gap-3 font-sans text-sm text-ink/70 sm:grid-cols-2">
         <p>
-          <span className="font-semibold text-[#171411]">Ticket:</span>{" "}
+          <span className="font-semibold text-ink">Ticket:</span>{" "}
           {ticket.ticket_code}
         </p>
         <p>
-          <span className="font-semibold text-[#171411]">Package:</span>{" "}
+          <span className="font-semibold text-ink">Package:</span>{" "}
           {ticket.package.name}
         </p>
         <p>
-          <span className="font-semibold text-[#171411]">Buyer:</span>{" "}
+          <span className="font-semibold text-ink">Buyer:</span>{" "}
           {ticket.buyer_name}
         </p>
         <p>
-          <span className="font-semibold text-[#171411]">Admits:</span>{" "}
+          <span className="font-semibold text-ink">Admits:</span>{" "}
           {ticket.admit_count}
         </p>
         <p>
-          <span className="font-semibold text-[#171411]">Date:</span>{" "}
+          <span className="font-semibold text-ink">Date:</span>{" "}
           {ticket.event.event_date_label}
         </p>
         <p>
-          <span className="font-semibold text-[#171411]">Venue:</span>{" "}
+          <span className="font-semibold text-ink">Venue:</span>{" "}
           {ticket.event.venue}
         </p>
       </div>
-      <div className="mt-5 rounded-2xl bg-[#f8f2e8] p-4">
-        <p className="font-sans text-sm font-semibold text-[#171411]">
+      <div className="mt-5 rounded-2xl bg-raised p-4">
+        <p className="font-sans text-sm font-semibold text-ink">
           Package includes
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           {ticket.package.benefits.map((benefit) => (
             <span
               key={benefit}
-              className="rounded-full bg-white px-3 py-1 font-sans text-xs font-semibold text-[#171411]/72"
+              className="rounded-full bg-white px-3 py-1 font-sans text-xs font-semibold text-ink/72"
             >
               {benefit}
             </span>
@@ -195,16 +195,16 @@ const TicketSummary = ({ ticket }: { ticket: EventTicketIssued }) => (
       </div>
     </div>
 
-    <div className="rounded-[1.6rem] border border-black/8 bg-white p-5 text-center shadow-[0_18px_50px_rgba(17,16,14,0.08)]">
+    <div className="rounded-[20px] border border-black/8 bg-white p-5 text-center shadow-soft">
       <img
         src={ticket.qr_image_data_url}
         alt={`QR code for ${ticket.ticket_code}`}
         className="mx-auto h-44 w-44"
       />
-      <p className="mt-3 font-sans text-sm font-semibold text-[#171411]">
+      <p className="mt-3 font-sans text-sm font-semibold text-ink">
         {ticket.ticket_code}
       </p>
-      <p className="mt-1 font-sans text-xs text-[#171411]/58">
+      <p className="mt-1 font-sans text-xs text-ink/58">
         Present this QR code at the entrance.
       </p>
     </div>
@@ -286,7 +286,7 @@ export const EventTicketPaymentVerifyPage = ({
     "Ticket was created, but the email was not sent.";
 
   return (
-    <div className={`min-h-screen ${config.bg} text-[#171411]`}>
+    <div className={`min-h-screen ${config.bg} text-ink`}>
       <Header />
 
       <main className="px-6 pb-20 pt-28 md:pb-24 md:pt-32">
@@ -296,19 +296,19 @@ export const EventTicketPaymentVerifyPage = ({
           </p>
 
           {isLoading ? (
-            <div className="mt-10 rounded-[1.6rem] border border-black/8 bg-white p-8">
-              <Loader2 className="mx-auto h-8 w-8 animate-spin text-[#171411]" />
-              <h1 className="mt-5 font-sans text-3xl font-semibold tracking-[-0.05em]">
+            <div className="mt-10 rounded-[20px] border border-black/8 bg-white p-8">
+              <Loader2 className="mx-auto h-8 w-8 animate-spin text-ink" />
+              <h1 className="mt-5 font-sans text-3xl font-semibold tracking-[-0.025em]">
                 Verifying your payment
               </h1>
-              <p className="mt-3 font-sans text-sm text-[#171411]/62">
+              <p className="mt-3 font-sans text-sm text-ink/62">
                 Please keep this page open.
               </p>
             </div>
           ) : isSuccess && ticket ? (
             <>
               <CheckCircle2 className="mx-auto mt-8 h-12 w-12 text-[#18a058]" />
-              <h1 className="mt-5 font-sans text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[0.9] tracking-[-0.07em]">
+              <h1 className="mt-5 font-sans text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                 Your ticket is ready.
               </h1>
               {emailFailed ? (
@@ -316,7 +316,7 @@ export const EventTicketPaymentVerifyPage = ({
                   Email was not sent: {emailFailureMessage}
                 </p>
               ) : (
-                <p className="mx-auto mt-4 max-w-2xl font-sans text-lg text-[#171411]/66">
+                <p className="mx-auto mt-4 max-w-2xl font-sans text-lg text-ink/66">
                   We have emailed the ticket to {ticket.buyer_email}. You can also
                   download it here.
                 </p>
@@ -349,20 +349,20 @@ export const EventTicketPaymentVerifyPage = ({
           ) : isPending ? (
             <>
               <RefreshCw className="mx-auto mt-8 h-12 w-12 text-[#FDBA11]" />
-              <h1 className="mt-5 font-sans text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[0.9] tracking-[-0.07em]">
+              <h1 className="mt-5 font-sans text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                 Payment is still pending.
               </h1>
-              <p className="mx-auto mt-4 max-w-2xl font-sans text-lg text-[#171411]/66">
+              <p className="mx-auto mt-4 max-w-2xl font-sans text-lg text-ink/66">
                 If you completed payment, refresh this page shortly.
               </p>
             </>
           ) : (
             <>
               <XCircle className="mx-auto mt-8 h-12 w-12 text-destructive" />
-              <h1 className="mt-5 font-sans text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[0.9] tracking-[-0.07em]">
+              <h1 className="mt-5 font-sans text-[clamp(2.2rem,5vw,4.6rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                 Ticket not verified.
               </h1>
-              <p className="mx-auto mt-4 max-w-2xl font-sans text-lg text-[#171411]/66">
+              <p className="mx-auto mt-4 max-w-2xl font-sans text-lg text-ink/66">
                 {error || result?.message || "We could not verify this payment."}
               </p>
             </>

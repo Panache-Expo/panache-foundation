@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { PeopleSpreadShowcase, type SpreadShowcaseMember } from "@/components/PeopleSpreadShowcase";
@@ -90,6 +91,7 @@ const teamMembers = [
 const teamShowcaseMembers: SpreadShowcaseMember[] = [
   {
     ...teamMembers[5],
+    ctaContent: <Link className="underline text-white" to="/panache-expo/blog/yannick-cabrel">Read Yannick’s story →</Link>,
     targetX: -520,
     targetY: 146,
     targetRotate: -24,
@@ -133,7 +135,7 @@ const teamShowcaseMembers: SpreadShowcaseMember[] = [
         target="_blank"
         rel="noopener noreferrer"
       >
-        <Button className="h-11 rounded-full bg-white px-6 font-sans text-sm font-semibold text-[#171411] hover:bg-white/90">
+        <Button className="h-11 rounded-full bg-white px-6 font-sans text-sm font-semibold text-ink hover:bg-white/90">
           <Instagram className="mr-2 h-5 w-5" />
           Follow on Instagram
         </Button>
@@ -235,10 +237,10 @@ export const Founder = () => {
             <span className="font-sans text-sm font-semibold uppercase tracking-[0.28em] text-[#8b7f78]">
               Meet Our Team
             </span>
-            <p className="mt-4 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-[#171411]/68">
+            <p className="mt-4 font-sans text-sm font-semibold uppercase tracking-[0.16em] text-ink/68">
               {founderRoleLabel}
             </p>
-            <h2 className="mt-3 font-display text-[clamp(3.25rem,18vw,6rem)] font-bold leading-[0.84] tracking-[-0.08em] text-[#13110f]">
+            <h2 className="mt-3 font-display text-[clamp(3.25rem,18vw,6rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#13110f]">
               {founderNameParts[1]} {founderNameParts[0]}
             </h2>
             <div className="relative mx-auto mt-8 aspect-[5/6] w-full max-w-[24rem]">
@@ -260,7 +262,7 @@ export const Founder = () => {
               rel="noopener noreferrer"
               className="mt-8 inline-flex"
             >
-              <Button className="h-11 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/88">
+              <Button className="h-11 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/88">
                 <Instagram className="mr-2 h-5 w-5" />
                 Follow on Instagram
               </Button>
@@ -280,7 +282,7 @@ export const Founder = () => {
               transition={founderRevealTransition}
             >
               <div className="mt-3 inline-flex px-4 ">
-                <p className="font-sans text-[1.05rem] font-semibold leading-[1.15] tracking-[-0.03em] text-[#171411]">
+                <p className="font-sans text-[1.05rem] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">
                   {founderRoleLabel}
                   <br />
                   Panache Expo
@@ -296,7 +298,7 @@ export const Founder = () => {
               viewport={{ once: true, amount: 0.18 }}
               transition={{ ...founderRevealTransition, delay: 0.06 }}
             >
-              <h2 className="font-display text-[clamp(8rem,17vw,14rem)] font-bold leading-[0.82] tracking-[-0.09em] text-[#13110f]">
+              <h2 className="font-display text-[clamp(8rem,17vw,14rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#13110f]">
                 {founderNameParts[0]}
               </h2>
             </motion.div>
@@ -308,7 +310,7 @@ export const Founder = () => {
               viewport={{ once: true, amount: 0.18 }}
               transition={{ ...founderRevealTransition, delay: 0.14 }}
             >
-              <h2 className="font-display text-[clamp(8rem,17vw,14rem)] font-bold leading-[0.82] tracking-[-0.09em] text-[#13110f]">
+              <h2 className="font-display text-[clamp(8rem,17vw,14rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#13110f]">
                 {founderNameParts[1]}
               </h2>
             </motion.div>
@@ -330,7 +332,7 @@ export const Founder = () => {
               viewport={{ once: true, amount: 0.2 }}
               transition={{ ...founderRevealTransition, delay: 0.22 }}
             >
-              <p className="font-sans text-[1.45rem] font-semibold leading-[1.05] tracking-[-0.04em] text-[#171411]/86">
+              <p className="font-sans text-[1.45rem] font-semibold leading-[1.05] tracking-[-0.04em] text-ink/86">
                 Ekie Walters founded Panache Expo with a vision to elevate
                 beauty standards and empower professionals across Cameroon and
                 beyond.
@@ -363,7 +365,7 @@ export const Founder = () => {
                 rel="noopener noreferrer"
                 className="mt-7 inline-flex"
               >
-                <Button className="h-11 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white shadow-[0_16px_30px_rgba(15,11,8,0.15)] hover:bg-[#171411]/88">
+                <Button className="h-11 rounded-full bg-ink px-6 font-sans text-sm font-semibold text-white shadow-[0_16px_30px_rgba(15,11,8,0.15)] hover:bg-ink/88">
                   <Instagram className="mr-2 h-5 w-5" />
                   Follow on Instagram
                 </Button>
@@ -375,16 +377,16 @@ export const Founder = () => {
         </div>
 
         {/* Team Section */}
-        <div>
+        <div id="team" className="scroll-mt-28">
           <div className="text-center">
             <span className="font-sans text-sm font-semibold uppercase tracking-[0.28em] text-[#8b7f78]">
               Our Leadership
             </span>
             <h2 className="mt-4 text-[#13110f]">
-              <span className="block font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.05em]">
+              <span className="block font-display text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                 The Team
               </span>
-              <span className="mt-1 block font-sans text-[clamp(2rem,4.2vw,3.45rem)] font-semibold leading-[0.96] tracking-[-0.05em]">
+              <span className="mt-1 block font-sans text-[clamp(2rem,4.2vw,3.45rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                 Behind Panache
               </span>
             </h2>
@@ -394,10 +396,10 @@ export const Founder = () => {
             {teamMembers.map((member) => (
               <article
                 key={member.name}
-                className="rounded-[2rem] border border-black/8 bg-white/74 p-5 shadow-[0_16px_40px_rgba(17,16,14,0.06)]"
+                className="rounded-[20px] border border-black/8 bg-white/74 p-5 shadow-soft"
               >
                 <div className="flex items-start gap-4">
-                  <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-[1.4rem] bg-[#eef2f6]">
+                  <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-[1.4rem] bg-canvas">
                     <img
                       src={member.photo}
                       alt={member.name}
@@ -406,15 +408,16 @@ export const Founder = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#171411]">
+                    <h3 className="font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink">
                       {member.name}
                     </h3>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                       {member.title}
                     </p>
-                    <p className="mt-1 font-sans text-xs uppercase tracking-[0.08em] text-[#171411]/46">
+                    <p className="mt-1 font-sans text-xs uppercase tracking-[0.08em] text-ink/46">
                       {member.organization}
                     </p>
+                    {member.photo === yannick && <Link className="underline text-primary" to="/panache-expo/blog/yannick-cabrel">Read Yannick’s story →</Link>}
                   </div>
                 </div>
               </article>

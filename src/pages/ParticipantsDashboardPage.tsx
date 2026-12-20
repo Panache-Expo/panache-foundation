@@ -1,3 +1,4 @@
+import { Nominations } from "@/components/admin/Nominations";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { CYESVotingDashboard } from "@/components/admin/CYESVotingDashboard";
@@ -516,6 +517,7 @@ const ParticipantsDashboardPage = () => {
                 >
                   Applications
                 </TabsTrigger>
+                <TabsTrigger value="ciyes-nominations" className="rounded-full border px-4 py-2">CIYES 2027</TabsTrigger>
                 <TabsTrigger
                   value="cyes-voting"
                   className="rounded-full border border-border/60 bg-card px-4 py-2 data-[state=active]:border-primary data-[state=active]:text-primary"
@@ -824,6 +826,7 @@ const ParticipantsDashboardPage = () => {
                 </Tabs>
               </TabsContent>
 
+              <TabsContent value="ciyes-nominations"><Nominations accessKey={dashboardAccessKey} /></TabsContent>
               <TabsContent value="cyes-voting" className="space-y-6">
                 <CYESVotingDashboard accessKey={dashboardAccessKey} />
               </TabsContent>

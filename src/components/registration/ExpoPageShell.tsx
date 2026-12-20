@@ -9,16 +9,16 @@ const revealTransition = {
 };
 
 export const expoInputClasses =
-  "mt-2 h-12 rounded-[1.35rem] border border-black/10 bg-white/88 px-4 text-[15px] text-[#171411] shadow-none placeholder:text-[#171411]/42 focus-visible:ring-2 focus-visible:ring-[#8241B6]/25 focus-visible:ring-offset-0";
+  "mt-2 h-12 rounded-[1.35rem] border border-black/10 bg-white/88 px-4 text-[15px] text-ink shadow-none placeholder:text-ink/42 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
 
 export const expoTextareaClasses =
-  "mt-2 min-h-[120px] rounded-[1.35rem] border border-black/10 bg-white/88 px-4 py-3 text-[15px] text-[#171411] shadow-none placeholder:text-[#171411]/42 focus-visible:ring-2 focus-visible:ring-[#8241B6]/25 focus-visible:ring-offset-0";
+  "mt-2 min-h-[120px] rounded-[1.35rem] border border-black/10 bg-white/88 px-4 py-3 text-[15px] text-ink shadow-none placeholder:text-ink/42 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
 
 export const expoSelectTriggerClasses =
-  "mt-2 h-12 rounded-[1.35rem] border border-black/10 bg-white/88 px-4 text-left text-[15px] text-[#171411] shadow-none focus:ring-2 focus:ring-[#8241B6]/25 focus:ring-offset-0";
+  "mt-2 h-12 rounded-[1.35rem] border border-black/10 bg-white/88 px-4 text-left text-[15px] text-ink shadow-none focus:ring-2 focus:ring-primary/25 focus:ring-offset-0";
 
 export const expoCheckboxClasses =
-  "mt-1 h-5 w-5 rounded-md border-black/20 data-[state=checked]:border-[#171411] data-[state=checked]:bg-[#171411] data-[state=checked]:text-white";
+  "mt-1 h-5 w-5 rounded-md border-black/20 data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-white";
 
 interface ExpoPageHeroProps {
   eyebrow: string;
@@ -53,7 +53,7 @@ export const ExpoPageHero = ({
       ) : null}
 
       <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/66 to-[#271a18]/88" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(244,233,63,0.22),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(130,65,182,0.22),transparent_30%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(244,233,63,0.22),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(21,109,59,0.22),transparent_30%)]" />
 
       <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-28 sm:pb-16 sm:pt-32 lg:grid lg:grid-cols-[1.12fr,0.88fr] lg:gap-10 lg:pb-20">
         <motion.div
@@ -65,7 +65,7 @@ export const ExpoPageHero = ({
           <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.28em] text-[#f4e93f]/90">
             {eyebrow}
           </p>
-          <h1 className="mt-5 font-sans text-[clamp(3rem,7vw,6.3rem)] font-bold leading-[0.9] tracking-[-0.055em] text-white">
+          <h1 className="mt-5 font-sans text-[clamp(3rem,7vw,6.3rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white">
             {title}
           </h1>
           <p className="mt-5 max-w-2xl font-sans text-[clamp(1rem,1.8vw,1.3rem)] leading-[1.45] text-white/80">
@@ -79,7 +79,7 @@ export const ExpoPageHero = ({
           transition={{ ...revealTransition, delay: 0.08 }}
           className="mt-10 lg:mt-0 lg:self-end"
         >
-          <div className="rounded-[2rem] border border-white/14 bg-white/10 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl">
+          <div className="rounded-[20px] border border-white/14 bg-white/10 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl">
             <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-white/62">
               {panelLabel}
             </p>
@@ -133,24 +133,24 @@ export const ExpoSidebarCard = ({
       viewport={{ once: true, amount: 0.3 }}
       transition={revealTransition}
       className={cn(
-        "rounded-[2rem] border border-black/10 bg-white/82 p-6 shadow-[0_30px_80px_rgba(25,17,12,0.08)] backdrop-blur-sm md:p-7 lg:sticky lg:top-28",
+        "rounded-[20px] border border-black/10 bg-white/82 p-6 shadow-soft backdrop-blur-sm md:p-7 lg:sticky lg:top-28",
         className,
       )}
     >
-      <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.26em] text-[#8241B6]">
+      <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.26em] text-primary">
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+      <h2 className="mt-4 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
         {title}
       </h2>
-      <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-[#171411]/70">
+      <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-ink/70">
         {description}
       </p>
       <div className="mt-7 space-y-3">
         {points.map((point) => (
-          <div key={point} className="flex items-start gap-3 rounded-[1.15rem] bg-[#f8f2e8] px-4 py-3">
-            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8241B6]" />
-            <p className="font-sans text-sm leading-relaxed text-[#171411]/78">{point}</p>
+          <div key={point} className="flex items-start gap-3 rounded-[1.15rem] bg-raised px-4 py-3">
+            <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+            <p className="font-sans text-sm leading-relaxed text-ink/78">{point}</p>
           </div>
         ))}
       </div>
@@ -172,7 +172,7 @@ export const ExpoSurface = ({ children, className }: ExpoSurfaceProps) => {
       viewport={{ once: true, amount: 0.15 }}
       transition={revealTransition}
       className={cn(
-        "relative rounded-[2rem] border border-black/10 bg-white/84 p-6 shadow-[0_30px_80px_rgba(25,17,12,0.08)] backdrop-blur-sm md:p-8",
+        "relative rounded-[20px] border border-black/10 bg-white/84 p-6 shadow-soft backdrop-blur-sm md:p-8",
         className,
       )}
     >

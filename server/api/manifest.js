@@ -1,3 +1,4 @@
+import nominations from "./ciyes-nominations.js";
 import ciyesDonations from "./ciyes-donations.js";
 import ciyesWaitlist from "./ciyes-waitlist.js";
 import competitionApplications from "./competition-applications.js";
@@ -21,6 +22,7 @@ import panacheRevenue from "./panache-revenue-account-ledger.js";
 import sendRegistrationEmail from "./send-registration-email.js";
 
 export const apiHandlers = Object.freeze({
+  "ciyes-nominations": nominations,
   "ciyes-donations": ciyesDonations,
   "ciyes-waitlist": ciyesWaitlist,
   "competition-applications": competitionApplications,

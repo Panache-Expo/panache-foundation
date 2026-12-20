@@ -39,7 +39,7 @@ export const Hero = () => {
             </div>
 
             <div className="mt-auto max-w-3xl pt-20 md:pt-28">
-              <h1 className=" font-sans text-5xl font-bold leading-[0.92] tracking-[-0.03em] text-white md:text-7xl lg:text-[5.4rem]">
+              <h1 className=" font-sans text-5xl font-bold leading-[1.06] tracking-[-0.03em] text-white md:text-7xl lg:text-[5.4rem]">
                 Celebrating <span className="font-display text-[#f4e93f]">Beauty,</span>
                 <br />
                 <span className=" font-display text-[#f4e93f]">Fashion &amp; Entrepreneurship</span>

@@ -149,7 +149,7 @@ type RevenueSummary = {
 const REVENUE_API_URL =
   import.meta.env.VITE_PANACHE_REVENUE_API_URL || "/api/panache-revenue";
 
-const chartColors = ["#8241B6", "#0F8A5F", "#1F76D2", "#E4B94A", "#E83E8C"];
+const chartColors = ["#156D3B", "#A16A08", "#1F76D2", "#E4B94A", "#E83E8C"];
 
 const formatNumber = (value: number) =>
   new Intl.NumberFormat(undefined, { maximumFractionDigits: 0 }).format(
@@ -352,7 +352,7 @@ const PanacheDorRevenueDashboardPage = () => {
       <main className="mx-auto max-w-7xl px-6 py-24 md:px-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <Badge className="rounded-full bg-[#8241B6] text-white hover:bg-[#8241B6]">
+            <Badge className="rounded-[14px] bg-primary text-white hover:bg-primary">
               Panache admin
             </Badge>
             <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-primary md:text-6xl">
@@ -521,8 +521,8 @@ const PanacheDorRevenueDashboardPage = () => {
                         <AreaChart data={revenue.daily_revenue}>
                           <defs>
                             <linearGradient id="dorRevenue" x1="0" y1="0" x2="0" y2="1">
-                              <stop offset="5%" stopColor="#8241B6" stopOpacity={0.35} />
-                              <stop offset="95%" stopColor="#8241B6" stopOpacity={0} />
+                              <stop offset="5%" stopColor="#156D3B" stopOpacity={0.35} />
+                              <stop offset="95%" stopColor="#156D3B" stopOpacity={0} />
                             </linearGradient>
                           </defs>
                           <CartesianGrid strokeDasharray="3 3" vertical={false} />
@@ -534,7 +534,7 @@ const PanacheDorRevenueDashboardPage = () => {
                             type="monotone"
                             dataKey="panache_dor_xaf"
                             name="D'or"
-                            stroke="#8241B6"
+                            stroke="#156D3B"
                             fill="url(#dorRevenue)"
                             strokeWidth={2}
                           />
@@ -542,8 +542,8 @@ const PanacheDorRevenueDashboardPage = () => {
                             type="monotone"
                             dataKey="panache_360_xaf"
                             name="360"
-                            stroke="#0F8A5F"
-                            fill="#0F8A5F"
+                            stroke="#A16A08"
+                            fill="#A16A08"
                             fillOpacity={0.08}
                             strokeWidth={2}
                           />
@@ -723,10 +723,10 @@ const PanacheDorRevenueDashboardPage = () => {
                               name="Revenue"
                               fill={
                                 String(title).includes("360")
-                                  ? "#0F8A5F"
+                                  ? "#A16A08"
                                   : String(title).includes("Miss")
                                   ? "#E83E8C"
-                                  : "#8241B6"
+                                  : "#156D3B"
                               }
                               radius={[6, 6, 0, 0]}
                             />

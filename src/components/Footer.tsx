@@ -60,7 +60,7 @@ const cyesSocials = [
 ];
 
 const socialLinkClasses =
-  "inline-flex h-12 w-12 items-center justify-center rounded-full text-[#11100e] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-65";
+  "inline-flex h-12 w-12 items-center justify-center rounded-full text-ink transition-all duration-200 hover:-translate-y-0.5 hover:opacity-65";
 
 const GLEN_WEBSITE_URL = "https://glenmue.dev";
 const GLEN_WHATSAPP_NUMBER = "+237657560828";
@@ -76,14 +76,14 @@ type FooterProps = {
 export const Footer = ({ variant = "panache" }: FooterProps) => {
   const isCyesVariant = variant === "cyes";
   const outerBackgroundClassName = isCyesVariant
-    ? "bg-[#f7f8f3]"
+    ? "bg-canvas"
     : "bg-accent";
   const innerBackgroundClassName = isCyesVariant
     ? "bg-[linear-gradient(180deg,#f8faf5_0%,#f7f8f3_54%,#eef5fb_100%)]"
     : "bg-[linear-gradient(180deg,#f6f8f5_0%,#f5f5f2_52%,#f4f7fd_100%)]";
   const glowBackgroundClassName = isCyesVariant
     ? "bg-[radial-gradient(circle_at_18%_76%,rgba(21,109,59,0.1),transparent_24%),radial-gradient(circle_at_50%_56%,rgba(255,178,0,0.12),transparent_24%),radial-gradient(circle_at_82%_20%,rgba(24,117,210,0.12),transparent_24%)]"
-    : "bg-[radial-gradient(circle_at_18%_78%,rgba(255,210,61,0.16),transparent_24%),radial-gradient(circle_at_50%_55%,rgba(130,65,182,0.12),transparent_26%),radial-gradient(circle_at_82%_22%,rgba(24,117,210,0.1),transparent_24%)]";
+    : "bg-[radial-gradient(circle_at_18%_78%,rgba(255,210,61,0.16),transparent_24%),radial-gradient(circle_at_50%_55%,rgba(21,109,59,0.12),transparent_26%),radial-gradient(circle_at_82%_22%,rgba(24,117,210,0.1),transparent_24%)]";
   const primaryRegisterTo = isCyesVariant ? "/cyes/tickets" : "/panache-expo/register";
 
   return (
@@ -93,7 +93,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
 
         <div className="relative grid gap-8 text-center lg:grid-cols-[0.95fr_1.1fr_0.95fr] lg:items-start lg:text-left">
           <div className="flex items-center justify-center lg:justify-start">
-            <h2 className="font-sans text-[clamp(2rem,4.3vw,3.5rem)] font-semibold leading-[0.94] tracking-[-0.06em] text-[#11100e]">
+            <h2 className="font-sans text-[clamp(2rem,4.3vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               PANACHE FOUNDATION
             </h2>
           </div>
@@ -106,7 +106,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
             />
           </div>
 
-          <p className="mx-auto max-w-[32rem] font-sans text-[clamp(1.2rem,2vw,1.8rem)] font-medium leading-[1.18] tracking-[-0.03em] text-[#11100e]/92 lg:mx-0 lg:text-right">
+          <p className="mx-auto max-w-[32rem] font-sans text-[clamp(1.2rem,2vw,1.8rem)] font-medium leading-[1.18] tracking-[-0.03em] text-ink/92 lg:mx-0 lg:text-right">
             Empowering communities through excellence in beauty, fashion, and
             youth entrepreneurship. Choose your path to discover our impactful
             initiatives.
@@ -115,7 +115,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
 
         <div className="relative mt-10 grid gap-10 lg:grid-cols-[0.95fr_1.1fr_0.95fr] lg:items-start">
           <div className="order-2 text-center lg:order-1 lg:text-left">
-            <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-[#11100e]/60">
+            <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-ink/60">
               Quick Links
             </p>
 
@@ -124,7 +124,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="font-sans text-[clamp(1.55rem,3.8vw,2.3rem)] font-semibold leading-[1.02] tracking-[-0.05em] text-[#11100e] transition-opacity hover:opacity-60"
+                  className="font-sans text-[clamp(1.55rem,3.8vw,2.3rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink transition-opacity hover:opacity-60"
                 >
                   {link.label}
                 </Link>
@@ -143,7 +143,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                   href={CYES_WHATSAPP_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-5 py-3 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-5 py-3 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
                 >
                   <MessageCircle className="h-4 w-4 text-[#25D366]" />
                   Join CYES WhatsApp Channel
@@ -153,14 +153,14 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                 href={PANACHE_SUPPORT_WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/78 px-5 py-3 font-sans text-sm font-semibold text-[#11100e] transition-colors hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/78 px-5 py-3 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
                 Register via WhatsApp
               </a>
-              <p className=" font-sans text-sm leading-relaxed text-[#11100e]/62">
+              <p className=" font-sans text-sm leading-relaxed text-ink/62">
                 WhatsApp bot for Panache and CYES registration and support:
-                <span className="block font-semibold text-[#11100e]">
+                <span className="block font-semibold text-ink">
                   {PANACHE_SUPPORT_WHATSAPP_NUMBER}
                 </span>
               </p>
@@ -169,7 +169,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
 
           <div className="order-1 flex justify-center lg:order-2">
             <div className="relative flex min-h-[23rem] w-full items-end justify-center md:min-h-[30rem] lg:min-h-[44rem]">
-              <div className="pointer-events-none absolute inset-x-10 bottom-8 h-[14rem] rounded-full bg-[radial-gradient(circle,rgba(255,210,61,0.24),rgba(130,65,182,0.14)_42%,transparent_76%)] blur-3xl md:inset-x-12 md:h-[18rem]" />
+              <div className="pointer-events-none absolute inset-x-10 bottom-8 h-[14rem] rounded-full bg-[radial-gradient(circle,rgba(255,210,61,0.24),rgba(21,109,59,0.14)_42%,transparent_76%)] blur-3xl md:inset-x-12 md:h-[18rem]" />
               <img
                 src={footerMuse}
                 alt="Panache Foundation muse"
@@ -180,7 +180,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
 
           <div className="order-3 text-center lg:text-right">
             <div>
-              <p className="font-sans text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.04em] text-[#11100e]">
+              <p className="font-sans text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.04em] text-ink">
                 Follow Us - Panache Expo
               </p>
 
@@ -205,7 +205,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
             </div>
 
             <div className="mt-10">
-              <p className="font-sans text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.04em] text-[#11100e]">
+              <p className="font-sans text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.04em] text-ink">
                 Follow Us - CYES
               </p>
 
@@ -229,21 +229,21 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
               </div>
             </div>
 
-            <p className="mx-auto mt-12 max-w-[18rem] font-sans text-[clamp(1.2rem,2vw,1.7rem)] font-medium leading-[1.18] tracking-[-0.03em] text-[#11100e]/92 lg:mr-0">
+            <p className="mx-auto mt-12 max-w-[18rem] font-sans text-[clamp(1.2rem,2vw,1.7rem)] font-medium leading-[1.18] tracking-[-0.03em] text-ink/92 lg:mr-0">
               Stay updated with our latest events and workshops
             </p>
 {/* right here replae hits and just add the name of the gilr to the footer muse image parent */}
             {/* {!isCyesVariant ? (
-              <div className="mx-auto mt-7 w-full max-w-[21rem] overflow-hidden rounded-[2rem] border border-black/8 bg-white/56 px-4 py-5 text-left shadow-[0_18px_38px_rgba(17,16,14,0.08)] lg:ml-auto">
-                <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#11100e]/48">
+              <div className="mx-auto mt-7 w-full max-w-[21rem] overflow-hidden rounded-[20px] border border-black/8 bg-white/56 px-4 py-5 text-left shadow-soft lg:ml-auto">
+                <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-ink/48">
                   Current titleholder
                 </p>
 
                 <div className="relative mt-5 h-[20rem]">
-                  <p className="pointer-events-none absolute left-0 top-0 z-0 font-display text-[clamp(3.8rem,11vw,6rem)] font-bold leading-[0.82] tracking-[-0.09em] text-[#11100e]/10">
+                  <p className="pointer-events-none absolute left-0 top-0 z-0 font-display text-[clamp(3.8rem,11vw,6rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink/10">
                     SOULE
                   </p>
-                  <p className="pointer-events-none absolute right-0 top-[5.1rem] z-0 font-display text-[clamp(2.4rem,8vw,4.2rem)] font-bold leading-[0.84] tracking-[-0.08em] text-[#11100e]/8">
+                  <p className="pointer-events-none absolute right-0 top-[5.1rem] z-0 font-display text-[clamp(2.4rem,8vw,4.2rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink/8">
                     DJOULHIDA
                   </p>
 
@@ -256,14 +256,14 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                   </div>
 
                   <div className="absolute bottom-0 left-0 z-20 max-w-[10.75rem]">
-                    <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-[#8241B6]">
+                    <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-primary">
                       Miss Panache D&apos;or
                     </p>
-                    <p className="mt-2 font-sans text-[1.45rem] font-semibold leading-[0.96] tracking-[-0.05em] text-[#11100e]">
+                    <p className="mt-2 font-sans text-[1.45rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                       Djoulhida
                       <span className="block font-display text-[1.08em]">Soule</span>
                     </p>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#11100e]/62">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/62">
                       Carrying the crown with beauty visibility, brand presence,
                       and ambassadorial poise.
                     </p>
@@ -275,16 +275,16 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-2 pt-4 text-sm font-medium text-[#11100e]/80 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-2 pt-4 text-sm font-medium text-ink/80 md:flex-row md:items-center md:justify-between">
         <div className="space-y-1">
           <p>&copy; 2026 Panache Expo. All rights reserved.</p>
-          <p className="flex flex-wrap items-center gap-1.5 text-xs text-[#11100e]/58">
+          <p className="flex flex-wrap items-center gap-1.5 text-xs text-ink/58">
             Website crafted by
             <a
               href={GLEN_WEBSITE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#11100e] underline-offset-4 transition-opacity hover:opacity-70 hover:underline"
+              className="font-semibold text-ink underline-offset-4 transition-opacity hover:opacity-70 hover:underline"
             >
               Glen Mue
             </a>

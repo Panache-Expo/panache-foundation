@@ -89,18 +89,18 @@ export const Panache360VoteForm = ({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-[1.6rem] border border-black/8 bg-[#f8f2e8] p-5"
+      className="rounded-[20px] border border-black/8 bg-raised p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="font-sans text-sm font-semibold text-[#171411]">
+          <p className="font-sans text-sm font-semibold text-ink">
             Vote for {contestant.name}
           </p>
-          <p className="mt-1 font-sans text-sm text-[#171411]/62">
+          <p className="mt-1 font-sans text-sm text-ink/62">
             {category.name}
           </p>
         </div>
-        <Badge className="rounded-full bg-white text-[#171411] hover:bg-white">
+        <Badge className="rounded-full bg-white text-ink hover:bg-white">
           {amountPerVote.toLocaleString()} {currency} / vote
         </Badge>
       </div>
@@ -108,7 +108,7 @@ export const Panache360VoteForm = ({
       <div className="mt-5 grid gap-4">
         <div>
           <Label htmlFor={`panache360Votes-${contestant.id}`}>Number of votes</Label>
-          <p className="mt-1 rounded-full bg-white px-3 py-2 font-sans text-xs font-semibold text-[#8241B6]">
+          <p className="mt-1 rounded-full bg-white px-3 py-2 font-sans text-xs font-semibold text-primary">
             You can vote more than once.
           </p>
           <Input
@@ -121,7 +121,7 @@ export const Panache360VoteForm = ({
             className="mt-2 h-12 rounded-full border-black/10 bg-white"
           />
           <div className="mt-3">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-[#171411]/54">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-ink/54">
               Quick boost
             </p>
             <div className="mt-2 grid grid-cols-5 gap-2">
@@ -137,10 +137,10 @@ export const Panache360VoteForm = ({
                     onClick={() => setVoteCount(String(option))}
                     className={`relative h-auto min-h-10 overflow-visible rounded-full border px-2 py-2 font-sans text-sm font-semibold ${
                       isPopular
-                        ? "border-[#8241B6] bg-[#8241B6] text-white shadow-[0_10px_24px_rgba(130,65,182,0.22)] hover:bg-[#8241B6]/92 hover:text-white"
+                        ? "border-primary bg-primary text-white shadow-[0_10px_24px_rgba(21,109,59,0.22)] hover:bg-primary/92 hover:text-white"
                         : isSelected
-                          ? "border-[#171411] bg-[#171411] text-white hover:bg-[#171411]/92 hover:text-white"
-                          : "border-black/10 bg-white text-[#171411] hover:bg-white"
+                          ? "border-ink bg-ink text-white hover:bg-ink/92 hover:text-white"
+                          : "border-black/10 bg-white text-ink hover:bg-white"
                     }`}
                   >
                     {isPopular ? (
@@ -174,13 +174,13 @@ export const Panache360VoteForm = ({
       </div>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="font-sans text-sm font-semibold text-[#171411]">
+        <p className="font-sans text-sm font-semibold text-ink">
           Total: {totalAmount.toLocaleString()} {currency}
         </p>
         <Button
           type="submit"
           disabled={isBusy || !backendPaymentsConfigured}
-          className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+          className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
         >
           {isBusy ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -192,12 +192,12 @@ export const Panache360VoteForm = ({
       </div>
 
       {configurationMessage ? (
-        <p className="mt-4 rounded-2xl bg-white px-4 py-3 font-sans text-sm text-[#171411]/68">
+        <p className="mt-4 rounded-2xl bg-white px-4 py-3 font-sans text-sm text-ink/68">
           {configurationMessage}
         </p>
       ) : null}
       {notice ? (
-        <p className="mt-4 rounded-2xl bg-white px-4 py-3 font-sans text-sm text-[#171411]/68">
+        <p className="mt-4 rounded-2xl bg-white px-4 py-3 font-sans text-sm text-ink/68">
           {notice}
         </p>
       ) : null}

@@ -92,22 +92,22 @@ const CategoryCard = ({
   const voteTotal = getCategoryVoteTotal(category);
 
   return (
-    <article className="flex h-full flex-col rounded-[1.8rem] border border-black/8 bg-white p-5 shadow-[0_18px_44px_rgba(17,16,14,0.07)]">
+    <article className="flex h-full flex-col rounded-[20px] border border-black/8 bg-white p-5 shadow-soft">
       <div>
         <div className="flex items-start justify-between gap-4">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#f8f2e8] text-[#8241B6]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-raised text-primary">
             <Users className="h-5 w-5" />
           </div>
         </div>
-        <h2 className="mt-5 font-sans text-2xl font-semibold leading-tight tracking-[-0.05em] text-[#171411]">
+        <h2 className="mt-5 font-sans text-2xl font-semibold leading-tight tracking-[-0.025em] text-ink">
           {category.name}
         </h2>
         {category.description ? (
-          <p className="mt-3 line-clamp-3 font-sans text-sm leading-relaxed text-[#171411]/62">
+          <p className="mt-3 line-clamp-3 font-sans text-sm leading-relaxed text-ink/62">
             {category.description}
           </p>
         ) : (
-          <p className="mt-3 font-sans text-sm leading-relaxed text-[#171411]/62">
+          <p className="mt-3 font-sans text-sm leading-relaxed text-ink/62">
             Choose this category to see contestants listed alphabetically and support your favorite.
           </p>
         )}
@@ -115,26 +115,26 @@ const CategoryCard = ({
 
       <div className="mt-auto pt-5">
         <div className="grid grid-cols-2 gap-3">
-          <div className="rounded-[1rem] bg-[#f8f2e8] px-4 py-3">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#171411]/48">
+          <div className="rounded-[1rem] bg-raised px-4 py-3">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink/48">
               Contestants
             </p>
-            <p className="mt-1 font-sans text-xl font-semibold text-[#171411]">
+            <p className="mt-1 font-sans text-xl font-semibold text-ink">
               {nomineeCount.toLocaleString()}
             </p>
           </div>
-          <div className="rounded-[1rem] bg-[#f8f2e8] px-4 py-3">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#171411]/48">
+          <div className="rounded-[1rem] bg-raised px-4 py-3">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink/48">
               {blindVoting ? "Mode" : "Votes"}
             </p>
-            <p className="mt-1 font-sans text-xl font-semibold text-[#171411]">
+            <p className="mt-1 font-sans text-xl font-semibold text-ink">
               {blindVoting ? "Blind" : showCounts ? voteTotal.toLocaleString() : "-"}
             </p>
           </div>
         </div>
         <Button
           asChild
-          className="mt-5 h-11 w-full rounded-full bg-[#171411] font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+          className="mt-5 h-11 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white hover:bg-primary/92"
         >
           <Link to={getPanache360CategoryVoteUrl(category.slug)}>
             View category
@@ -187,20 +187,20 @@ const Panache360VotingPage = () => {
   }, [alphabeticalCategoryNominees, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main className="pb-20 pt-24 md:pb-24">
         <section className="mx-auto grid max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-[0.56fr_0.44fr] lg:items-center">
           <div>
-            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               Secure online voting
             </p>
-            <h1 className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[0.86] tracking-[-0.08em] text-[#171411]">
+            <h1 className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Panache 360
-              <span className="block font-display text-[#8241B6]">Voting</span>
+              <span className="block font-display text-primary">Voting</span>
             </h1>
-            <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-[#171411]/70">
+            <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-ink/70">
               Start by choosing a contest category, then open a contestant
               profile to vote securely. Public voting counts for{" "}
               {voting?.competition_weight_percent || 25}% of the final
@@ -210,14 +210,14 @@ const Panache360VotingPage = () => {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
               >
                 <a href="#nominees">Choose a category</a>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
               >
                 <Link to="/panache-expo/panache-360/leaderboard">
                   Results countdown
@@ -227,18 +227,18 @@ const Panache360VotingPage = () => {
             </div>
           </div>
 
-          <div className="relative min-h-[24rem] overflow-hidden rounded-[2rem] border border-black/8 bg-white shadow-[0_24px_64px_rgba(17,16,14,0.10)]">
+          <div className="relative min-h-[24rem] overflow-hidden rounded-[20px] border border-black/8 bg-white shadow-[0_24px_64px_rgba(17,16,14,0.10)]">
             <img
               src={Panache360Hero}
               alt="Panache 360 beauty contest"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171411]/84 via-[#171411]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/84 via-ink/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6">
-              <Badge className="rounded-full bg-white text-[#171411] hover:bg-white">
+              <Badge className="rounded-full bg-white text-ink hover:bg-white">
                 25% public voting
               </Badge>
-              <p className="mt-4 max-w-md font-sans text-2xl font-semibold leading-tight tracking-[-0.05em] text-white">
+              <p className="mt-4 max-w-md font-sans text-2xl font-semibold leading-tight tracking-[-0.025em] text-white">
                 Support your favorite contestant and help their verified votes count.
               </p>
             </div>
@@ -251,20 +251,20 @@ const Panache360VotingPage = () => {
 
         <section id="nominees" className="mx-auto mt-14 max-w-7xl px-6 md:px-10">
           {isLoading ? (
-            <div className="mt-8 flex items-center gap-3 rounded-[2rem] border border-black/8 bg-white px-6 py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-[#8241B6]" />
-              <p className="font-sans text-sm text-[#171411]/68">
+            <div className="mt-8 flex items-center gap-3 rounded-[20px] border border-black/8 bg-white px-6 py-8">
+              <Loader2 className="h-5 w-5 animate-spin text-primary" />
+              <p className="font-sans text-sm text-ink/68">
                 Loading categories...
               </p>
             </div>
           ) : error ? (
-            <div className="mt-8 rounded-[2rem] border border-black/8 bg-white px-6 py-8">
+            <div className="mt-8 rounded-[20px] border border-black/8 bg-white px-6 py-8">
               <p className="font-sans text-sm text-destructive">
                 {error instanceof Error ? error.message : "Could not load contestants."}
               </p>
               <Button
                 type="button"
-                className="mt-4 rounded-full bg-[#171411] text-white hover:bg-[#171411]/92"
+                className="mt-4 rounded-[14px] bg-primary text-white hover:bg-primary/92"
                 onClick={() => void refetch()}
               >
                 Retry
@@ -272,23 +272,23 @@ const Panache360VotingPage = () => {
             </div>
           ) : selectedCategory ? (
             <>
-              <div className="rounded-[2rem] border border-black/8 bg-white p-5 md:p-6">
+              <div className="rounded-[20px] border border-black/8 bg-white p-5 md:p-6">
                 <div className="grid gap-5 lg:grid-cols-[0.5fr_0.5fr] lg:items-center">
                   <div>
                     <Link
                       to="/panache-expo/panache-360/vote"
-                      className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#f8f2e8] px-4 py-2 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
+                      className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-raised px-4 py-2 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
                     >
                       <ArrowLeft className="h-4 w-4" />
                       All categories
                     </Link>
-                    <p className="mt-5 font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]">
+                    <p className="mt-5 font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary">
                       Category contestants
                     </p>
-                    <h2 className="mt-2 font-sans text-[clamp(2.2rem,4vw,3.7rem)] font-semibold leading-[0.92] tracking-[-0.07em] text-[#171411]">
+                    <h2 className="mt-2 font-sans text-[clamp(2.2rem,4vw,3.7rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                       {selectedCategory.name}
                     </h2>
-                    <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/62">
+                    <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-ink/62">
                       {blindVoting
                         ? "Support your favorite contestant. Vote totals and ranking hints stay hidden until results are published."
                         : "Contestants in this category are listed alphabetically. Overall ranking is shown when public results are available."}
@@ -297,19 +297,19 @@ const Panache360VotingPage = () => {
 
                   <div className="grid gap-3">
                     <div className="grid gap-3 sm:grid-cols-3">
-                      <div className="rounded-[1.2rem] bg-[#f8f2e8] px-4 py-3">
-                        <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#171411]/48">
+                      <div className="rounded-[1.2rem] bg-raised px-4 py-3">
+                        <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink/48">
                           Contestants
                         </p>
-                        <p className="mt-1 font-sans text-xl font-semibold text-[#171411]">
+                        <p className="mt-1 font-sans text-xl font-semibold text-ink">
                           {selectedCategory.nominees.length.toLocaleString()}
                         </p>
                       </div>
-                      <div className="rounded-[1.2rem] bg-[#f8f2e8] px-4 py-3">
-                        <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#171411]/48">
+                      <div className="rounded-[1.2rem] bg-raised px-4 py-3">
+                        <p className="font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink/48">
                           {blindVoting ? "Mode" : "Votes"}
                         </p>
-                        <p className="mt-1 font-sans text-xl font-semibold text-[#171411]">
+                        <p className="mt-1 font-sans text-xl font-semibold text-ink">
                           {blindVoting
                             ? "Blind"
                             : showCounts
@@ -330,11 +330,11 @@ const Panache360VotingPage = () => {
 
                     <div className="grid gap-3 md:grid-cols-[1fr_auto]">
                       <div className="relative">
-                        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#171411]/40" />
+                        <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
                         <Input
                           value={searchQuery}
                           onChange={(event) => setSearchQuery(event.target.value)}
-                          className="h-12 rounded-full border-black/10 bg-[#f8f2e8] pl-11"
+                          className="h-12 rounded-full border-black/10 bg-raised pl-11"
                           placeholder={`Search ${selectedCategory.name}`}
                         />
                       </div>
@@ -365,13 +365,13 @@ const Panache360VotingPage = () => {
                     return (
                       <article
                         key={nominee.id}
-                        className="group overflow-hidden rounded-[1.8rem] border border-black/8 bg-white shadow-[0_18px_44px_rgba(17,16,14,0.08)]"
+                        className="group overflow-hidden rounded-[20px] border border-black/8 bg-white shadow-soft"
                       >
                         <Link
                           to={`/panache-expo/panache-360/nominees/${nominee.slug}`}
                           className="block"
                         >
-                          <div className="relative aspect-[4/3] bg-[#f8f2e8]">
+                          <div className="relative aspect-[4/3] bg-raised">
                             {nominee.photo_url ? (
                               <img
                                 src={nominee.photo_url}
@@ -381,15 +381,15 @@ const Panache360VotingPage = () => {
                               />
                             ) : (
                               <div className="flex h-full w-full items-center justify-center">
-                                <Award className="h-12 w-12 text-[#171411]/28" />
+                                <Award className="h-12 w-12 text-ink/28" />
                               </div>
                             )}
                             {blindVoting ? (
-                              <Badge className="absolute left-4 top-4 rounded-full bg-white text-[#171411] hover:bg-white">
+                              <Badge className="absolute left-4 top-4 rounded-full bg-white text-ink hover:bg-white">
                                 Alphabetical listing
                               </Badge>
                             ) : showCounts && overallRank ? (
-                              <Badge className="absolute left-4 top-4 rounded-full bg-white text-[#171411] hover:bg-white">
+                              <Badge className="absolute left-4 top-4 rounded-full bg-white text-ink hover:bg-white">
                                 Overall #{overallRank}
                               </Badge>
                             ) : null}
@@ -397,22 +397,22 @@ const Panache360VotingPage = () => {
                         </Link>
 
                         <div className="p-5">
-                          <h3 className="font-sans text-[1.35rem] font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                          <h3 className="font-sans text-[1.35rem] font-semibold leading-tight tracking-[-0.04em] text-ink">
                             {nominee.name}
                           </h3>
                           {nominee.organization ? (
-                            <p className="mt-1 font-sans text-sm font-medium text-[#8241B6]">
+                            <p className="mt-1 font-sans text-sm font-medium text-primary">
                               {nominee.organization}
                             </p>
                           ) : null}
                           {nominee.bio ? (
-                            <p className="mt-3 line-clamp-3 font-sans text-sm leading-relaxed text-[#171411]/64">
+                            <p className="mt-3 line-clamp-3 font-sans text-sm leading-relaxed text-ink/64">
                               {nominee.bio}
                             </p>
                           ) : null}
 
-                          <div className="mt-4 rounded-[1.15rem] bg-[#f8f2e8] px-4 py-3">
-                            <p className="font-sans text-sm font-semibold text-[#171411]">
+                          <div className="mt-4 rounded-[1.15rem] bg-raised px-4 py-3">
+                            <p className="font-sans text-sm font-semibold text-ink">
                               {showCounts
                                 ? `${getPanache360VoteCount(
                                     nominee
@@ -435,7 +435,7 @@ const Panache360VotingPage = () => {
                             </Button>
                             <Button
                               asChild
-                              className="rounded-full bg-[#171411] text-white hover:bg-[#171411]/92"
+                              className="rounded-[14px] bg-primary text-white hover:bg-primary/92"
                             >
                               <Link
                                 to={`/panache-expo/panache-360/nominees/${nominee.slug}`}
@@ -450,8 +450,8 @@ const Panache360VotingPage = () => {
                   })}
                 </div>
               ) : (
-                <div className="mt-8 rounded-[2rem] border border-dashed border-black/12 bg-white px-6 py-10 text-center">
-                  <p className="font-sans text-sm text-[#171411]/68">
+                <div className="mt-8 rounded-[20px] border border-dashed border-black/12 bg-white px-6 py-10 text-center">
+                  <p className="font-sans text-sm text-ink/68">
                     No contestants in this category match the current search.
                   </p>
                 </div>
@@ -459,16 +459,16 @@ const Panache360VotingPage = () => {
             </>
           ) : (
             <>
-              <div className="rounded-[2rem] border border-black/8 bg-white p-5 md:p-6">
+              <div className="rounded-[20px] border border-black/8 bg-white p-5 md:p-6">
                 <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                   <div>
-                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]">
+                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary">
                       Choose a category
                     </p>
-                    <h2 className="mt-2 font-sans text-[clamp(2.2rem,4vw,3.7rem)] font-semibold leading-[0.92] tracking-[-0.07em] text-[#171411]">
+                    <h2 className="mt-2 font-sans text-[clamp(2.2rem,4vw,3.7rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                       Pick the category you want to enter.
                     </h2>
-                    <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/62">
+                    <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-ink/62">
                       {blindVoting
                         ? "Each category lists contestants alphabetically while voting is blind."
                         : "Each category shows contestants alphabetically with current verified vote counts. Rankings are available on the results page."}
@@ -483,7 +483,7 @@ const Panache360VotingPage = () => {
                   <Button
                     asChild
                     variant="outline"
-                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                   >
                     <Link to="/panache-expo/panache-360/leaderboard">
                       Results countdown
@@ -505,8 +505,8 @@ const Panache360VotingPage = () => {
                   ))}
                 </div>
               ) : (
-                <div className="mt-8 rounded-[2rem] border border-dashed border-black/12 bg-white px-6 py-10 text-center">
-                  <p className="font-sans text-sm text-[#171411]/68">
+                <div className="mt-8 rounded-[20px] border border-dashed border-black/12 bg-white px-6 py-10 text-center">
+                  <p className="font-sans text-sm text-ink/68">
                     No public Panache 360 categories are available yet.
                   </p>
                 </div>

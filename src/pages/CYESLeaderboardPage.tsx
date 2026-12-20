@@ -117,8 +117,8 @@ const RankBadge = ({ rank, blindVoting }: { rank: number; blindVoting: boolean }
     <div
       className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full font-sans text-sm font-semibold ${
         !blindVoting && isTopRank
-          ? "bg-[#171411] text-white"
-          : "border border-black/10 bg-white text-[#171411]"
+          ? "bg-ink text-white"
+          : "border border-black/10 bg-white text-ink"
       }`}
     >
       {blindVoting ? "A-Z" : isTopRank ? <Crown className="h-5 w-5" /> : `#${rank}`}
@@ -129,7 +129,7 @@ const RankBadge = ({ rank, blindVoting }: { rank: number; blindVoting: boolean }
 const NomineeRow = ({ nominee, blindVoting }: { nominee: RankedNominee; blindVoting: boolean }) => (
   <article className="grid gap-4 rounded-[1.35rem] border border-black/8 bg-white/74 p-4 md:grid-cols-[auto_74px_1fr_auto] md:items-center">
     <RankBadge rank={nominee.rank} blindVoting={blindVoting} />
-    <div className="h-[4.6rem] w-[4.6rem] overflow-hidden rounded-[1rem] bg-[#eef2f6]">
+    <div className="h-[4.6rem] w-[4.6rem] overflow-hidden rounded-[1rem] bg-canvas">
       {nominee.photo_url ? (
         <img
           src={nominee.photo_url}
@@ -138,26 +138,26 @@ const NomineeRow = ({ nominee, blindVoting }: { nominee: RankedNominee; blindVot
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
-          <Award className="h-7 w-7 text-[#171411]/34" />
+          <Award className="h-7 w-7 text-ink/34" />
         </div>
       )}
     </div>
     <div className="min-w-0">
-      <p className="font-sans text-[1.08rem] font-semibold leading-tight text-[#171411]">
+      <p className="font-sans text-[1.08rem] font-semibold leading-tight text-ink">
         {nominee.name}
       </p>
       {nominee.organization ? (
-        <p className="mt-1 font-sans text-sm text-[#156D3B]">
+        <p className="mt-1 font-sans text-sm text-cyes-green">
           {nominee.organization}
         </p>
       ) : null}
-      <p className="mt-2 font-sans text-sm text-[#171411]/58">
+      <p className="mt-2 font-sans text-sm text-ink/58">
         {blindVoting
           ? `${nominee.categoryName} alphabetical listing`
           : `${nominee.categoryName} position: ${formatRank(nominee.rank)} of ${nominee.totalNomineesInCategory}`}
       </p>
     </div>
-    <div className="inline-flex w-fit items-center gap-2 rounded-full bg-[#f3fbf6] px-4 py-2 font-sans text-sm font-semibold text-[#156D3B]">
+    <div className="inline-flex w-fit items-center gap-2 rounded-full bg-[#f3fbf6] px-4 py-2 font-sans text-sm font-semibold text-cyes-green">
       {blindVoting ? "Results hidden" : "Final position"}
     </div>
   </article>
@@ -239,7 +239,7 @@ const CYESLeaderboardPage = () => {
   const channelUrl = voting?.announcement_channel_url || CYES_WHATSAPP_CHANNEL_URL;
 
   return (
-    <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
       <main className="pb-20 md:pb-24">
@@ -249,7 +249,7 @@ const CYESLeaderboardPage = () => {
             <>
               Track the
               <br />
-              <span className="font-display text-[#156D3B]">CYECD Awards</span>
+              <span className="font-display text-cyes-green">CYECD Awards</span>
               <br />
               vote standings.
             </>
@@ -262,7 +262,7 @@ const CYESLeaderboardPage = () => {
           actions={
             <>
               <a href="#leaderboard">
-                <Button className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92">
+                <Button className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92">
                   View Standings
                 </Button>
               </a>
@@ -270,7 +270,7 @@ const CYESLeaderboardPage = () => {
                 href={channelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-white/76 px-7 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-white/76 px-7 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
               >
                 <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
                 Join Channel
@@ -281,7 +281,7 @@ const CYESLeaderboardPage = () => {
             {
               label: "Categories",
               value: String(activeCategoryCount),
-              accentClassName: "text-[#156D3B]",
+              accentClassName: "text-cyes-green",
             },
             {
               label: "Nominees",
@@ -326,10 +326,10 @@ const CYESLeaderboardPage = () => {
           <div className="mt-10 rounded-[1.35rem] border border-[#25D366]/20 bg-[#f3fbf6] px-5 py-5">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div>
-                <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-[#156D3B]">
+                <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-cyes-green">
                   Voting closed
                 </p>
-                <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/70">
+                <p className="mt-2 max-w-2xl font-sans text-sm leading-relaxed text-ink/70">
                   {blindVoting
                     ? `No new CYES Awards votes can be submitted. Public counts remain hidden until ${voting?.results_publish_label || "the reveal day"}.`
                     : "No new CYES Awards votes can be submitted. Follow the WhatsApp channel for event announcements, finalist updates, and next steps."}
@@ -351,12 +351,12 @@ const CYESLeaderboardPage = () => {
             <div className={cyesSurfaceClasses + " px-5 py-5"}>
               <label
                 htmlFor="leaderboardSearch"
-                className="font-sans text-sm font-semibold text-[#171411]"
+                className="font-sans text-sm font-semibold text-ink"
               >
                 Search nominee
               </label>
               <div className="relative mt-2">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#171411]/42" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/42" />
                 <Input
                   id="leaderboardSearch"
                   value={searchQuery}
@@ -371,8 +371,8 @@ const CYESLeaderboardPage = () => {
                   type="button"
                   className={`rounded-full px-4 py-2 font-sans text-sm font-semibold transition-colors ${
                     selectedCategoryId === "all"
-                      ? "bg-[#171411] text-white"
-                      : "border border-black/10 bg-white text-[#171411]"
+                      ? "bg-ink text-white"
+                      : "border border-black/10 bg-white text-ink"
                   }`}
                   onClick={() => setSelectedCategoryId("all")}
                 >
@@ -384,8 +384,8 @@ const CYESLeaderboardPage = () => {
                     type="button"
                     className={`rounded-full px-4 py-2 font-sans text-sm font-semibold transition-colors ${
                       selectedCategoryId === category.id
-                        ? "bg-[#156D3B] text-white"
-                        : "border border-black/10 bg-white text-[#171411]"
+                        ? "bg-cyes-green text-white"
+                        : "border border-black/10 bg-white text-ink"
                     }`}
                     onClick={() => setSelectedCategoryId(category.id)}
                   >
@@ -401,7 +401,7 @@ const CYESLeaderboardPage = () => {
                   <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-[#CC2129]">
                     Overall spotlight
                   </p>
-                  <h2 className="mt-2 font-sans text-[1.7rem] font-semibold leading-[0.98] tracking-[-0.05em] text-[#171411]">
+                  <h2 className="mt-2 font-sans text-[1.7rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                     {blindVoting ? "Nominee directory" : "Overall standings"}
                   </h2>
                 </div>
@@ -410,8 +410,8 @@ const CYESLeaderboardPage = () => {
 
               {isLoading ? (
                 <div className="mt-6 flex items-center gap-3 rounded-[1.2rem] bg-white/72 px-4 py-5">
-                  <Loader2 className="h-5 w-5 animate-spin text-[#156D3B]" />
-                  <p className="font-sans text-sm text-[#171411]/68">
+                  <Loader2 className="h-5 w-5 animate-spin text-cyes-green" />
+                  <p className="font-sans text-sm text-ink/68">
                     Loading standings...
                   </p>
                 </div>
@@ -424,7 +424,7 @@ const CYESLeaderboardPage = () => {
                   </p>
                   <Button
                     type="button"
-                    className="mt-4 rounded-full bg-[#171411] text-white hover:bg-[#171411]/92"
+                    className="mt-4 rounded-[14px] bg-primary text-white hover:bg-primary/92"
                     onClick={() => void refetch()}
                   >
                     <RefreshCw className="mr-2 h-4 w-4" />
@@ -446,23 +446,23 @@ const CYESLeaderboardPage = () => {
                         )}
                       </div>
                       <div>
-                        <p className="font-sans text-base font-semibold leading-tight text-[#171411]">
+                        <p className="font-sans text-base font-semibold leading-tight text-ink">
                           {nomineeLabel(nominee)}
                         </p>
-                        <p className="mt-1 font-sans text-sm text-[#171411]/58">
+                        <p className="mt-1 font-sans text-sm text-ink/58">
                           {blindVoting
                             ? `${nominee.categoryName} - alphabetical listing`
                             : `${nominee.categoryName} - ${formatRank(nominee.rank)} in category`}
                         </p>
                       </div>
-                      <p className="font-sans text-sm font-semibold text-[#156D3B]">
+                      <p className="font-sans text-sm font-semibold text-cyes-green">
                         {blindVoting ? "Results hidden" : `Overall #${index + 1}`}
                       </p>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="mt-6 rounded-[1.2rem] bg-white/72 px-4 py-5 font-sans text-sm text-[#171411]/64">
+                <p className="mt-6 rounded-[1.2rem] bg-white/72 px-4 py-5 font-sans text-sm text-ink/64">
                   No leaderboard data is available yet.
                 </p>
               )}
@@ -472,10 +472,10 @@ const CYESLeaderboardPage = () => {
           {normalizedSearch ? (
             <div className={cyesSurfaceClasses + " mt-6 px-5 py-5"}>
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <h2 className="font-sans text-[1.35rem] font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                <h2 className="font-sans text-[1.35rem] font-semibold leading-tight tracking-[-0.04em] text-ink">
                   Search results
                 </h2>
-                <p className="font-sans text-sm text-[#171411]/58">
+                <p className="font-sans text-sm text-ink/58">
                   {searchedNominees.length} matches
                 </p>
               </div>
@@ -489,7 +489,7 @@ const CYESLeaderboardPage = () => {
                     />
                   ))
                 ) : (
-                  <p className="rounded-[1.2rem] bg-white/72 px-4 py-5 font-sans text-sm text-[#171411]/64">
+                  <p className="rounded-[1.2rem] bg-white/72 px-4 py-5 font-sans text-sm text-ink/64">
                     No nominee matched that search.
                   </p>
                 )}
@@ -506,14 +506,14 @@ const CYESLeaderboardPage = () => {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-4">
                     <div>
-                      <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-[#156D3B]">
+                      <p className="font-sans text-sm font-semibold uppercase tracking-[0.12em] text-cyes-green">
                         {blindVoting ? "Category directory" : "Category leaderboard"}
                       </p>
-                      <h2 className="mt-2 font-sans text-[1.7rem] font-semibold leading-[0.98] tracking-[-0.05em] text-[#171411]">
+                      <h2 className="mt-2 font-sans text-[1.7rem] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                         {category.name}
                       </h2>
                       {category.description ? (
-                        <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/66">
+                        <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-ink/66">
                           {category.description}
                         </p>
                       ) : null}
@@ -533,7 +533,7 @@ const CYESLeaderboardPage = () => {
                         />
                       ))
                     ) : (
-                      <p className="rounded-[1.2rem] border border-dashed border-black/10 bg-white/70 px-5 py-6 font-sans text-sm text-[#171411]/64">
+                      <p className="rounded-[1.2rem] border border-dashed border-black/10 bg-white/70 px-5 py-6 font-sans text-sm text-ink/64">
                         No active nominees have been added to this category yet.
                       </p>
                     )}
@@ -542,7 +542,7 @@ const CYESLeaderboardPage = () => {
               ))
             ) : !isLoading ? (
               <div className={cyesSurfaceClasses + " px-5 py-6"}>
-                <p className="font-sans text-sm text-[#171411]/68">
+                <p className="font-sans text-sm text-ink/68">
                   No leaderboard categories are open yet.
                 </p>
               </div>

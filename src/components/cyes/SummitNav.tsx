@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import {
   detectCiyesLang,
   saveCiyesLang,
@@ -25,21 +25,21 @@ export function SummitNav({
         CIYES
       </Link>
       <nav>
-        <Link to="/cyes">{t("Summit overview", "Sommet")}</Link>
-        <Link to="/cyes/tickets">{t("Tickets", "Billets")}</Link>
-        <Link to="/cyes/leaderboard">
+        <NavLink end to="/cyes">{t("Summit overview", "Sommet")}</NavLink>
+        <NavLink end to="/cyes/tickets">{t("Tickets", "Billets")}</NavLink>
+        <NavLink end to="/cyes/leaderboard">
           {t("2026 results", "Résultats 2026")}
-        </Link>
-        <Link to="/cyes/contact">Contact</Link>
+        </NavLink>
+        <NavLink end to="/cyes/contact">Contact</NavLink>
         <details className="relative">
           <summary className="cursor-pointer">{t("More", "Plus")}</summary>
           <div className="absolute right-0 top-full z-50 grid min-w-48 gap-4 rounded-xl border bg-white p-5 shadow-lg">
-            <Link to="/cyes/vote">{t("2026 voting", "Votes 2026")}</Link>
-            <Link to="/cyes/nominations">Nominations</Link>
-            <Link to="/cyes/pitch-competition">
+            <NavLink end to="/cyes/vote">{t("2026 voting", "Votes 2026")}</NavLink>
+            <NavLink end to="/cyes/nominations">{t("Nominations", "Candidatures")}</NavLink>
+            <NavLink end to="/cyes/pitch-competition">
               {t("Pitch competition", "Concours de pitch")}
-            </Link>
-            <Link to="/">{t("CIYES app", "Appli CIYES")}</Link>
+            </NavLink>
+            <NavLink end to="/">{t("CIYES app", "Appli CIYES")}</NavLink>
           </div>
         </details>
       </nav>

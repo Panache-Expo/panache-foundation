@@ -281,7 +281,7 @@ const CYESPitchCompetitionPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
       <main className="pb-20 md:pb-24">
@@ -291,7 +291,7 @@ const CYESPitchCompetitionPage = () => {
             <>
               Pitch your business.
               <br />
-              <span className="font-display text-[#156D3B]">
+              <span className="font-display text-cyes-green">
                 Win visibility and funding.
               </span>
             </>
@@ -301,13 +301,13 @@ const CYESPitchCompetitionPage = () => {
             <>
               <a
                 href="#cyes-pitch-application"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/92"
+                className="inline-flex h-12 items-center justify-center rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92"
               >
                 Start application
               </a>
               <Link
                 to="/cyes/contact"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
                 Ask a question
               </Link>
@@ -327,7 +327,7 @@ const CYESPitchCompetitionPage = () => {
             {
               label: "Pitch date",
               value: "9-11 July 2026",
-              accentClassName: "text-[#156D3B]",
+              accentClassName: "text-cyes-green",
             },
           ]}
           cards={pitchHeroCards}
@@ -354,11 +354,11 @@ const CYESPitchCompetitionPage = () => {
 
               return (
                 <article key={card.title} className={cyesSurfaceClasses + " px-6 py-7"}>
-                  <Icon className="h-9 w-9 text-[#156D3B]" />
-                  <h3 className="mt-6 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#171411]">
+                  <Icon className="h-9 w-9 text-cyes-green" />
+                  <h3 className="mt-6 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink">
                     {card.title}
                   </h3>
-                  <p className="mt-4 font-sans text-[0.96rem] leading-relaxed text-[#171411]/72">
+                  <p className="mt-4 font-sans text-[0.96rem] leading-relaxed text-ink/72">
                     {card.description}
                   </p>
                 </article>
@@ -370,13 +370,13 @@ const CYESPitchCompetitionPage = () => {
         <section className="mx-auto mt-20 max-w-6xl px-6 md:px-24">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
             <div className={cyesSurfaceClasses + " px-6 py-7 md:px-7 md:py-8"}>
-              <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+              <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                 Who this is for
               </p>
-              <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+              <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                 Early traction. Clear ambition. Real pitch readiness.
               </h2>
-              <p className="mt-4 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+              <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/72">
                 We are looking for entrepreneurs, startup founders, and small
                 business owners building something with visible potential and the
                 discipline to present it clearly.
@@ -393,7 +393,7 @@ const CYESPitchCompetitionPage = () => {
                     key={item}
                     className="rounded-[1.3rem] border border-black/8 bg-white/80 px-4 py-4"
                   >
-                    <p className="font-sans text-[1rem] leading-[1.35] text-[#171411]/78">
+                    <p className="font-sans text-[1rem] leading-[1.35] text-ink/78">
                       {item}
                     </p>
                   </div>
@@ -402,10 +402,10 @@ const CYESPitchCompetitionPage = () => {
             </div>
 
             <div className={cyesSurfaceClasses + " px-6 py-7 md:px-8 md:py-8"}>
-              <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+              <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                 How it works
               </p>
-              <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+              <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                 The route from application to live pitch.
               </h2>
 
@@ -415,10 +415,10 @@ const CYESPitchCompetitionPage = () => {
                     key={step}
                     className="flex items-start gap-4 rounded-[1.35rem] border border-black/8 bg-white/80 px-4 py-4"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171411] font-sans text-sm font-semibold text-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ink font-sans text-sm font-semibold text-white">
                       {index + 1}
                     </div>
-                    <p className="pt-1 font-sans text-[0.98rem] leading-relaxed text-[#171411]/76">
+                    <p className="pt-1 font-sans text-[0.98rem] leading-relaxed text-ink/76">
                       {step}
                     </p>
                   </div>
@@ -429,15 +429,15 @@ const CYESPitchCompetitionPage = () => {
                 <div className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3">
                   <div className="flex items-center gap-3">
                     <AlertTriangle className="h-4 w-4 text-[#CC2129]" />
-                    <span className="font-sans text-sm text-[#171411]/76">
+                    <span className="font-sans text-sm text-ink/76">
                       20 slots only
                     </span>
                   </div>
                 </div>
                 <div className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <Calendar className="h-4 w-4 text-[#156D3B]" />
-                    <span className="font-sans text-sm text-[#171411]/76">
+                    <Calendar className="h-4 w-4 text-cyes-green" />
+                    <span className="font-sans text-sm text-ink/76">
                       Deadline 10 June
                     </span>
                   </div>
@@ -445,7 +445,7 @@ const CYESPitchCompetitionPage = () => {
                 <div className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3">
                   <div className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-[#1875D2]" />
-                    <span className="font-sans text-sm text-[#171411]/76">
+                    <span className="font-sans text-sm text-ink/76">
                       Live in Buea
                     </span>
                   </div>
@@ -474,13 +474,13 @@ const CYESPitchCompetitionPage = () => {
           ) : (
             <div className="grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start">
               <div className={cyesSurfaceClasses + " px-6 py-7 md:px-7 md:py-8"}>
-                <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+                <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                   Before you submit
                 </p>
-                <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+                <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Strong applications are clear, grounded, and pitch-ready.
                 </h2>
-                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/72">
                   We want to understand the business, the problem, the model, and
                   why your idea deserves one of the final live spots. Fill the
                   form carefully. After submission, you will continue to Ayati
@@ -498,7 +498,7 @@ const CYESPitchCompetitionPage = () => {
                       key={item}
                       className="rounded-[1.3rem] border border-black/8 bg-white/80 px-4 py-4"
                     >
-                      <p className="font-sans text-[1rem] leading-[1.35] text-[#171411]/78">
+                      <p className="font-sans text-[1rem] leading-[1.35] text-ink/78">
                         {item}
                       </p>
                     </div>
@@ -508,24 +508,24 @@ const CYESPitchCompetitionPage = () => {
 
               <div className={cyesSurfaceClasses + " px-6 py-7 md:px-8 md:py-8"}>
                 <div>
-                  <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+                  <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                     Application form
                   </p>
-                  <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+                  <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                     Save your application.
                   </h2>
                 </div>
 
                 <form ref={formRef} className="mt-8 space-y-8" onSubmit={handleSubmit}>
                   <div>
-                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-ink">
                       Personal information
                     </h3>
                     <div className="mt-5 space-y-5">
                       <div>
                         <Label
                           htmlFor="fullName"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           Full Name
                         </Label>
@@ -541,7 +541,7 @@ const CYESPitchCompetitionPage = () => {
                         <div>
                           <Label
                             htmlFor="phone"
-                            className="font-sans text-sm font-semibold text-[#171411]"
+                            className="font-sans text-sm font-semibold text-ink"
                           >
                             WhatsApp Number
                           </Label>
@@ -557,7 +557,7 @@ const CYESPitchCompetitionPage = () => {
                         <div>
                           <Label
                             htmlFor="email"
-                            className="font-sans text-sm font-semibold text-[#171411]"
+                            className="font-sans text-sm font-semibold text-ink"
                           >
                             Email Address
                           </Label>
@@ -574,7 +574,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="city"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           City / Location
                         </Label>
@@ -590,14 +590,14 @@ const CYESPitchCompetitionPage = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-ink">
                       Business information
                     </h3>
                     <div className="mt-5 space-y-5">
                       <div>
                         <Label
                           htmlFor="businessName"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           Business Name
                         </Label>
@@ -610,7 +610,7 @@ const CYESPitchCompetitionPage = () => {
                         />
                       </div>
                       <div>
-                        <Label className="font-sans text-sm font-semibold text-[#171411]">
+                        <Label className="font-sans text-sm font-semibold text-ink">
                           Industry / Sector
                         </Label>
                         <Select value={industry} onValueChange={setIndustry}>
@@ -628,7 +628,7 @@ const CYESPitchCompetitionPage = () => {
                       </div>
                       <div className="grid gap-5 md:grid-cols-2">
                         <div>
-                          <Label className="font-sans text-sm font-semibold text-[#171411]">
+                          <Label className="font-sans text-sm font-semibold text-ink">
                             Currently operating?
                           </Label>
                           <Select value={isOperating} onValueChange={setIsOperating}>
@@ -645,7 +645,7 @@ const CYESPitchCompetitionPage = () => {
                           </Select>
                         </div>
                         <div>
-                          <Label className="font-sans text-sm font-semibold text-[#171411]">
+                          <Label className="font-sans text-sm font-semibold text-ink">
                             How long have you been running?
                           </Label>
                           <Select
@@ -669,14 +669,14 @@ const CYESPitchCompetitionPage = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-ink">
                       Business details
                     </h3>
                     <div className="mt-5 space-y-5">
                       <div>
                         <Label
                           htmlFor="oneSentence"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           Describe your business in one sentence
                         </Label>
@@ -691,7 +691,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="problemSolved"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           What problem does your business solve?
                         </Label>
@@ -706,7 +706,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="uniqueness"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           What makes your business unique?
                         </Label>
@@ -721,7 +721,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="targetCustomers"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           Who are your target customers?
                         </Label>
@@ -736,7 +736,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="revenueModel"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           How do you make money?
                         </Label>
@@ -752,14 +752,14 @@ const CYESPitchCompetitionPage = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                    <h3 className="font-sans text-[1.25rem] font-semibold leading-tight tracking-[-0.04em] text-ink">
                       Impact and pitch readiness
                     </h3>
                     <div className="mt-5 space-y-5">
                       <div>
                         <Label
                           htmlFor="impact"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           What impact are you creating?
                         </Label>
@@ -774,7 +774,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="vision"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           Where do you see the business in 1-3 years?
                         </Label>
@@ -789,7 +789,7 @@ const CYESPitchCompetitionPage = () => {
                       <div>
                         <Label
                           htmlFor="whySelected"
-                          className="font-sans text-sm font-semibold text-[#171411]"
+                          className="font-sans text-sm font-semibold text-ink"
                         >
                           Why should you be selected?
                         </Label>
@@ -802,7 +802,7 @@ const CYESPitchCompetitionPage = () => {
                         />
                       </div>
                       <div>
-                        <Label className="font-sans text-sm font-semibold text-[#171411]">
+                        <Label className="font-sans text-sm font-semibold text-ink">
                           Are you available to pitch physically in Buea during 9-11 July 2026?
                         </Label>
                         <Select
@@ -833,7 +833,7 @@ const CYESPitchCompetitionPage = () => {
                       />
                       <Label
                         htmlFor="declaration"
-                        className="font-sans text-sm leading-relaxed text-[#171411]/72"
+                        className="font-sans text-sm leading-relaxed text-ink/72"
                       >
                         I confirm that all information provided is accurate and I
                         understand that payment is required on Ayati after this
@@ -843,13 +843,13 @@ const CYESPitchCompetitionPage = () => {
                   </div>
 
                   <div className="rounded-[1.4rem] border border-black/8 bg-[linear-gradient(180deg,rgba(255,255,255,0.86),rgba(238,245,251,0.9))] px-5 py-5">
-                    <p className="font-sans text-sm text-[#171411]/72">
+                    <p className="font-sans text-sm text-ink/72">
                       Registration Fee
                     </p>
-                    <p className="mt-1 font-sans text-[1.4rem] font-semibold tracking-[-0.05em] text-[#171411]">
+                    <p className="mt-1 font-sans text-[1.4rem] font-semibold tracking-[-0.025em] text-ink">
                       20,000 CFA
                     </p>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                       Save the application here first. You will then continue to
                       Ayati to complete payment.
                     </p>
@@ -857,7 +857,7 @@ const CYESPitchCompetitionPage = () => {
 
                   <Button
                     type="submit"
-                    className="h-12 w-full rounded-full bg-[#171411] font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                    className="h-12 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white hover:bg-primary/92"
                     disabled={
                       submitCompetitionApplication.isPending || isFinalizingSubmission
                     }

@@ -109,7 +109,7 @@ export const ContactPage = () => {
 
   if (isCyesRoute) {
     return (
-      <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
+      <div className="min-h-screen bg-canvas text-ink">
         <Header />
 
         <main className="pb-20 md:pb-24">
@@ -119,7 +119,7 @@ export const ContactPage = () => {
               <>
                 Start the right
                 <br />
-                <span className="font-display text-[#156D3B]">
+                <span className="font-display text-cyes-green">
                   conversation early
                 </span>
               </>
@@ -129,13 +129,13 @@ export const ContactPage = () => {
               <>
                 <a
                   href={`mailto:${targetEmail}`}
-                  className="inline-flex h-12 items-center justify-center rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/92"
+                  className="inline-flex h-12 items-center justify-center rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92"
                 >
                   Email the team
                 </a>
                 <Link
                   to="/cyes/tickets"
-                  className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-black/10 bg-white/80 px-7 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
                 >
                   2027 Summit tickets
                 </Link>
@@ -145,7 +145,7 @@ export const ContactPage = () => {
               {
                 label: "Email",
                 value: targetEmail,
-                accentClassName: "text-[#156D3B]",
+                accentClassName: "text-cyes-green",
               },
               {
                 label: "Phone / WhatsApp",
@@ -179,38 +179,38 @@ export const ContactPage = () => {
             <div className="mt-10 grid gap-8 lg:grid-cols-[0.78fr_1.22fr] lg:items-start w-full">
               <div className="space-y-4">
                 <div className={cyesSurfaceClasses + " px-6 py-7"}>
-                  <Mail className="h-8 w-8 text-[#156D3B]" />
-                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#171411]">
+                  <Mail className="h-8 w-8 text-cyes-green" />
+                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink">
                     Email
                   </h3>
-                  <p className="mt-3 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+                  <p className="mt-3 font-sans text-[1rem] leading-relaxed text-ink/72">
                     {targetEmail}
                   </p>
                 </div>
 
                 <div className={cyesSurfaceClasses + " px-6 py-7"}>
                   <Phone className="h-8 w-8 text-[#1875D2]" />
-                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#171411]">
+                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink">
                     Phone / WhatsApp
                   </h3>
-                  <p className="mt-3 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+                  <p className="mt-3 font-sans text-[1rem] leading-relaxed text-ink/72">
                     {CONTACT_PHONE}
                   </p>
                 </div>
 
                 <div className={cyesSurfaceClasses + " px-6 py-7"}>
                   <MapPin className="h-8 w-8 text-[#CC2129]" />
-                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#171411]">
+                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink">
                     Base
                   </h3>
-                  <p className="mt-3 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+                  <p className="mt-3 font-sans text-[1rem] leading-relaxed text-ink/72">
                     {CONTACT_LOCATION}
                   </p>
                 </div>
 
                 <div className={cyesSurfaceClasses + " px-6 py-7"}>
-                  <Clock3 className="h-8 w-8 text-[#156D3B]" />
-                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#171411]">
+                  <Clock3 className="h-8 w-8 text-cyes-green" />
+                  <h3 className="mt-5 font-sans text-[1.28rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink">
                     Best reasons to write
                   </h3>
                   <div className="mt-4 space-y-3">
@@ -223,7 +223,7 @@ export const ContactPage = () => {
                         key={item}
                         className="rounded-[1.2rem] border border-black/8 bg-white/80 px-4 py-3"
                       >
-                        <p className="font-sans text-sm leading-relaxed text-[#171411]/72">
+                        <p className="font-sans text-sm leading-relaxed text-ink/72">
                           {item}
                         </p>
                       </div>
@@ -234,10 +234,10 @@ export const ContactPage = () => {
 
               <div className={cyesSurfaceClasses + " px-6 py-7 md:px-8 md:py-8"}>
                 <div>
-                  <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+                  <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
                     Contact form
                   </p>
-                  <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.93] tracking-[-0.065em] text-[#171411]">
+                  <h2 className="mt-4 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                     Tell us what you need and we will route it correctly.
                   </h2>
                 </div>
@@ -247,7 +247,7 @@ export const ContactPage = () => {
                     <div>
                       <Label
                         htmlFor="firstName"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         First Name
                       </Label>
@@ -262,7 +262,7 @@ export const ContactPage = () => {
                     <div>
                       <Label
                         htmlFor="lastName"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         Last Name
                       </Label>
@@ -280,7 +280,7 @@ export const ContactPage = () => {
                     <div>
                       <Label
                         htmlFor="email"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         Email Address
                       </Label>
@@ -296,7 +296,7 @@ export const ContactPage = () => {
                     <div>
                       <Label
                         htmlFor="subject"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         Subject
                       </Label>
@@ -313,7 +313,7 @@ export const ContactPage = () => {
                   <div>
                     <Label
                       htmlFor="message"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Message
                     </Label>
@@ -327,13 +327,13 @@ export const ContactPage = () => {
                   </div>
 
                   <div className="flex flex-col gap-4 border-t border-black/8 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-3 text-sm text-[#171411]/58">
-                      <Clock3 className="h-4 w-4 text-[#156D3B]" />
+                    <div className="flex items-center gap-3 text-sm text-ink/58">
+                      <Clock3 className="h-4 w-4 text-cyes-green" />
                       <span>We usually reply within 24-48 hours.</span>
                     </div>
                     <Button
                       type="submit"
-                      className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                      className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                     >
                       Send enquiry
                     </Button>
@@ -350,7 +350,7 @@ export const ContactPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -390,12 +390,12 @@ export const ContactPage = () => {
                   className="flex items-center justify-between rounded-[1.2rem] border border-black/10 bg-white/72 px-4 py-3 transition-colors hover:bg-white"
                 >
                   <div className="flex items-center gap-3">
-                    <Mail className="h-4 w-4 text-[#8241B6]" />
-                    <span className="font-sans text-sm text-[#171411]/78">
+                    <Mail className="h-4 w-4 text-primary" />
+                    <span className="font-sans text-sm text-ink/78">
                       Email
                     </span>
                   </div>
-                  <span className="font-sans text-sm font-semibold text-[#171411]">
+                  <span className="font-sans text-sm font-semibold text-ink">
                     {targetEmail}
                   </span>
                 </a>
@@ -406,23 +406,23 @@ export const ContactPage = () => {
                   className="flex items-center justify-between rounded-[1.2rem] border border-black/10 bg-white/72 px-4 py-3 transition-colors hover:bg-white"
                 >
                   <div className="flex items-center gap-3">
-                    <Phone className="h-4 w-4 text-[#8241B6]" />
-                    <span className="font-sans text-sm text-[#171411]/78">
+                    <Phone className="h-4 w-4 text-primary" />
+                    <span className="font-sans text-sm text-ink/78">
                       Phone / WhatsApp
                     </span>
                   </div>
-                  <span className="font-sans text-sm font-semibold text-[#171411]">
+                  <span className="font-sans text-sm font-semibold text-ink">
                     {CONTACT_PHONE}
                   </span>
                 </a>
                 <div className="rounded-[1.2rem] border border-black/10 bg-white/72 px-4 py-4">
                   <div className="flex items-start gap-3">
-                    <MapPin className="mt-0.5 h-4 w-4 text-[#8241B6]" />
+                    <MapPin className="mt-0.5 h-4 w-4 text-primary" />
                     <div>
-                      <p className="font-sans text-sm font-semibold text-[#171411]">
+                      <p className="font-sans text-sm font-semibold text-ink">
                         Visit & operations
                       </p>
-                      <p className="mt-1 font-sans text-sm leading-relaxed text-[#171411]/66">
+                      <p className="mt-1 font-sans text-sm leading-relaxed text-ink/66">
                         {CONTACT_LOCATION}
                       </p>
                     </div>
@@ -435,13 +435,13 @@ export const ContactPage = () => {
           <ExpoSurface>
             <div className="flex flex-col gap-8">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Contact Form
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Tell us what you need.
                 </h2>
-                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-ink/68">
                   Keep it concise if you want a quick answer, or add detail if you
                   need sponsorship, media, or programme support.
                 </p>
@@ -452,7 +452,7 @@ export const ContactPage = () => {
                   <div>
                     <Label
                       htmlFor="firstName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       First Name
                     </Label>
@@ -467,7 +467,7 @@ export const ContactPage = () => {
                   <div>
                     <Label
                       htmlFor="lastName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Last Name
                     </Label>
@@ -485,7 +485,7 @@ export const ContactPage = () => {
                   <div>
                     <Label
                       htmlFor="email"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Email Address
                     </Label>
@@ -501,7 +501,7 @@ export const ContactPage = () => {
                   <div>
                     <Label
                       htmlFor="subject"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Subject
                     </Label>
@@ -518,7 +518,7 @@ export const ContactPage = () => {
                 <div>
                   <Label
                     htmlFor="message"
-                    className="font-sans text-sm font-semibold text-[#171411]"
+                    className="font-sans text-sm font-semibold text-ink"
                   >
                     Message
                   </Label>
@@ -532,15 +532,15 @@ export const ContactPage = () => {
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-black/8 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3 text-sm text-[#171411]/58">
-                    <Clock3 className="h-4 w-4 text-[#8241B6]" />
+                  <div className="flex items-center gap-3 text-sm text-ink/58">
+                    <Clock3 className="h-4 w-4 text-primary" />
                     <span>We usually reply within 24-48 hours.</span>
                   </div>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button
                       type="submit"
                       size="lg"
-                      className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-[#171411]/92"
+                      className="h-12 rounded-full bg-ink px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-ink/92"
                     >
                       Send Enquiry
                     </Button>
@@ -548,7 +548,7 @@ export const ContactPage = () => {
                       asChild
                       size="lg"
                       variant="outline"
-                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-ink hover:bg-white"
                     >
                       <Link to="/panache-expo/register">
                         View Registration

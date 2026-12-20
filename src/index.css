@@ -2,379 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Panache Expo Design System - Beauty & Elegance
-All colors MUST be HSL for proper theme support.
-*/
-
 @font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 100;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Thin.woff2") format("woff2");
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 100;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-ThinItalic.woff2") format("woff2");
+  font-family: "Instrument Sans";
+  src: url("/fonts/instrument-sans-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 200;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Light.woff2") format("woff2");
+  font-family: "Bricolage Grotesque";
+  src: url("/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 200;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-LightItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 300;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Book.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 300;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-BookItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 400;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Regular.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 400;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-RegularItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 500;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Medium.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 500;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-MediumItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 600;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-SemiBold.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 600;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-SemiBoldItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 700;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Bold.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 700;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-BoldItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: normal;
-  font-weight: 900;
-  src:
-    local("Reckless Neue"),
-    local("RecklessNeue"),
-    url("/fonts/RecklessNeue-Heavy.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Reckless Neue";
-  font-style: italic;
-  font-weight: 900;
-  src:
-    local("Reckless Neue Italic"),
-    local("RecklessNeue-Italic"),
-    url("/fonts/RecklessNeue-HeavyItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: normal;
-  font-weight: 300;
-  src:
-    local("Matter"),
-    local("Matter Regular"),
-    url("/fonts/Matter-Light.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: italic;
-  font-weight: 300;
-  src:
-    local("Matter Italic"),
-    local("Matter-Italic"),
-    url("/fonts/Matter-LightItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: normal;
-  font-weight: 400;
-  src:
-    local("Matter"),
-    local("Matter Regular"),
-    url("/fonts/Matter-Regular.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: italic;
-  font-weight: 400;
-  src:
-    local("Matter Italic"),
-    local("Matter-Italic"),
-    url("/fonts/Matter-RegularItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: normal;
-  font-weight: 500;
-  src:
-    local("Matter"),
-    local("Matter Medium"),
-    url("/fonts/Matter-Medium.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: italic;
-  font-weight: 500;
-  src:
-    local("Matter Medium Italic"),
-    local("Matter-MediumItalic"),
-    url("/fonts/Matter-MediumItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: normal;
-  font-weight: 600;
-  src:
-    local("Matter"),
-    local("Matter SemiBold"),
-    url("/fonts/Matter-SemiBold.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: italic;
-  font-weight: 600;
-  src:
-    local("Matter SemiBold Italic"),
-    local("Matter-SemiBoldItalic"),
-    url("/fonts/Matter-SemiBoldItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: normal;
-  font-weight: 700;
-  src:
-    local("Matter"),
-    local("Matter Bold"),
-    url("/fonts/Matter-Bold.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: italic;
-  font-weight: 700;
-  src:
-    local("Matter Bold Italic"),
-    local("Matter-BoldItalic"),
-    url("/fonts/Matter-BoldItalic.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: normal;
-  font-weight: 900;
-  src:
-    local("Matter"),
-    local("Matter Heavy"),
-    url("/fonts/Matter-Heavy.woff2") format("woff2");
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Matter";
-  font-style: italic;
-  font-weight: 900;
-  src:
-    local("Matter Heavy Italic"),
-    local("Matter-HeavyItalic"),
-    url("/fonts/Matter-HeavyItalic.woff2") format("woff2");
-  font-display: swap;
+  unicode-range: U+0100-024F, U+1E00-1EFF;
 }
 
 @layer base {
   :root {
     /* Core Background & Text */
-    --background: 320 30% 98%;
-    --foreground: 260 15% 15%;
+    --background: 60 17% 98%;
+    --foreground: 40 6% 10%;
 
     /* Card Surfaces */
-    --card: 320 25% 97%;
-    --card-foreground: 260 15% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 40 6% 10%;
 
     /* Popover Elements */
-    --popover: 320 25% 97%;
-    --popover-foreground: 260 15% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 40 6% 10%;
 
-    /* Primary Brand - Violet */
-    --primary: 272 47% 48%;
-    --primary-foreground: 320 30% 98%;
-    --primary-glow: 272 62% 64%;
+    /* CIYES primary */
+    --primary: 146 68% 25.5%;
+    --primary-foreground: 60 17% 98%;
+    --primary-glow: 146 62% 30%;
 
-    /* Secondary - Rose Gold */
-    --secondary: 15 50% 85%;
-    --secondary-foreground: 260 60% 35%;
-    --rose-gold: 25 60% 70%;
-    --rose-gold-dark: 25 70% 55%;
+    /* Secondary surfaces */
+    --secondary: 134 32% 92%;
+    --secondary-foreground: 146 68% 25.5%;
+    --rose-gold: 42 100% 43%;
+    --rose-gold-dark: 41 100% 30%;
 
     /* Muted Elements */
-    --muted: 320 15% 90%;
-    --muted-foreground: 260 10% 45%;
+    --muted: 45 13% 94%;
+    --muted-foreground: 43 4% 34%;
 
-    /* Accent - Lavender */
-    --accent: 280 40% 88%;
-    --accent-foreground: 260 60% 35%;
+    /* Selected surfaces */
+    --accent: 134 32% 92%;
+    --accent-foreground: 146 68% 25.5%;
 
     /* Status Colors */
     --destructive: 0 84% 60%;
-    --destructive-foreground: 320 30% 98%;
+    --destructive-foreground: 60 17% 98%;
 
     /* Borders & Inputs */
-    --border: 320 20% 85%;
-    --input: 320 20% 90%;
-    --ring: 272 47% 48%;
+    --border: 75 13% 87%;
+    --input: 75 9% 76%;
+    --ring: 146 68% 25.5%;
 
     --radius: 1rem;
 
     /* Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-secondary: linear-gradient(135deg, hsl(var(--rose-gold)), hsl(var(--rose-gold-dark)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 50%, hsl(var(--rose-gold)) 100%);
+    --gradient-primary: linear-gradient(#156d3b, #156d3b);
+    --gradient-secondary: linear-gradient(#e4f1e7, #e4f1e7);
+    --gradient-hero: linear-gradient(#156d3b, #156d3b);
     --gradient-card: linear-gradient(145deg, hsl(var(--card)), hsl(var(--accent)));
 
     /* Shadows */
-    --shadow-elegant: 0 20px 40px -12px hsl(var(--primary) / 0.25);
-    --shadow-rose: 0 10px 30px -8px hsl(var(--rose-gold) / 0.3);
-    --shadow-soft: 0 4px 20px -4px hsl(var(--foreground) / 0.1);
+    --shadow-elegant:  0 3px 12px rgb(26 25 23 / 6%);
+    --shadow-rose:  0 3px 12px rgb(26 25 23 / 6%);
+    --shadow-soft:  0 3px 12px rgb(26 25 23 / 6%);
 
     /* Animation Timing */
     --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     /* CYES Theme Colors */
-    --cyes-green: 145 63% 42%;
+    --cyes-green: 146 68% 25.5%;
     --cyes-red: 0 72% 51%;
     --cyes-yellow: 45 93% 47%;
     --cyes-blue: 210 79% 46%;
@@ -407,7 +125,7 @@ All colors MUST be HSL for proper theme support.
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 272 47% 48%;
+    --primary: 146 68% 25.5%;
     --primary-foreground: 222.2 47.4% 11.2%;
 
     --secondary: 217.2 32.6% 17.5%;
@@ -443,7 +161,8 @@ All colors MUST be HSL for proper theme support.
 
   body {
     @apply bg-background text-foreground;
-    font-family: "Matter", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-family: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   }
 
   h1,
@@ -452,10 +171,10 @@ All colors MUST be HSL for proper theme support.
   h4,
   h5,
   h6 {
-    font-family: "Reckless Neue", "Times New Roman", Georgia, serif;
+    font-family: "Bricolage Grotesque", sans-serif;
     font-style: normal;
-    font-weight: 900;
-    leading-trim: none;
+    font-weight: 600;
+    overflow-wrap: anywhere;
     line-height: 1;
     letter-spacing: 0;
   }
@@ -476,13 +195,8 @@ All colors MUST be HSL for proper theme support.
     padding: 0.25rem;
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 999px;
-    background:
-      linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.5)),
-      linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(244, 227, 218, 0.08));
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 -8px 18px rgba(90, 54, 35, 0.08),
-      0 14px 36px rgba(16, 10, 7, 0.18);
+    background: rgb(250 250 248 / 94%);
+    box-shadow: 0 6px 20px rgb(26 25 23 / 10%);
     transform: translate3d(
       calc(var(--expo-nav-center-shift) * var(--expo-nav-scroll-progress)),
       0,
@@ -494,22 +208,6 @@ All colors MUST be HSL for proper theme support.
     will-change: transform;
   }
 
-  .liquid-nav::before {
-    content: "";
-    position: absolute;
-    inset: 1px;
-    border-radius: inherit;
-    background: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.52),
-      rgba(255, 255, 255, 0.12) 42%,
-      rgba(255, 255, 255, 0.2)
-    );
-    opacity: 0.95;
-    pointer-events: none;
-    z-index: 0;
-  }
-
   .liquid-nav__indicator {
     position: absolute;
     left: 0;
@@ -518,16 +216,7 @@ All colors MUST be HSL for proper theme support.
     height: var(--liquid-nav-height);
     border-radius: 999px;
     transform: translate3d(var(--liquid-nav-x), var(--liquid-nav-y), 0);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.34));
-    box-shadow:
-      inset 0 0 0 1px rgba(255, 255, 255, 0.55),
-      inset 2px 1px 0 -1px rgba(255, 255, 255, 0.95),
-      inset -2px -5px 0 -4px rgba(255, 255, 255, 0.55),
-      inset -1px 2px 4px -1px rgba(90, 54, 35, 0.16),
-      0 8px 22px rgba(16, 10, 7, 0.12);
-    backdrop-filter: blur(16px) saturate(180%);
-    -webkit-backdrop-filter: blur(16px) saturate(180%);
-    filter: url("#liquid-nav-filter");
+    background: #156d3b;
     opacity: 0;
     transition:
       transform 440ms cubic-bezier(1, 0, 0.4, 1),
@@ -549,7 +238,7 @@ All colors MUST be HSL for proper theme support.
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 30px;
+    min-height: 40px;
     padding: 0 0.5rem;
     border: 0;
     border-radius: 999px;
@@ -570,8 +259,9 @@ All colors MUST be HSL for proper theme support.
     transform: translateY(-1px);
   }
 
-  .liquid-nav__item[data-state="open"] {
-    color: #120d0b;
+  .liquid-nav__item[data-liquid-current="true"] {
+    color: white;
+    text-shadow: none;
   }
 
   .liquid-nav__item:focus-visible {
@@ -655,3 +345,17 @@ All colors MUST be HSL for proper theme support.
   55% { transform: translate(calc(var(--dx) * 0.6), var(--up)) scale(1); opacity: 1; }
   100% { transform: translate(var(--dx), 4px) scale(0.7); opacity: 0; }
 }
+
+/* CIYES type hierarchy across editorial, transaction and staff screens. */
+:is(h1,h2,h3, .font-display), :is(h1,h2,h3) .font-sans {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 600;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+:where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 3px solid #156d3b;
+  outline-offset: 3px;
+}
+:where(input, textarea, select) { accent-color: #156d3b; }
+::selection { background: #e4f1e7; color: #143b2c; }

@@ -11,7 +11,7 @@ import { ImmersiveGallery } from "@/components/ImmersiveGallery";
 
 const PanacheExpoPage = () => {
   return (
-    <div className="min-h-screen w-full">
+    <div className="min-h-screen w-full overflow-x-clip">
       <Header />
       <Hero />
       <About />
