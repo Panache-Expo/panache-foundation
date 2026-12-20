@@ -156,7 +156,7 @@ const TicketStaffCard = ({
   };
 
   return (
-    <div className="rounded-[1.6rem] border border-black/8 bg-white p-5 shadow-[0_18px_50px_rgba(17,16,14,0.08)]">
+    <div className="rounded-[20px] border border-black/8 bg-white p-5 shadow-soft">
       {isContestantAccessPass ? (
         <div className="mb-6 overflow-hidden rounded-[1.4rem] border-2 border-amber-500/70 bg-amber-50/70">
           <div className="flex items-start gap-3 border-b border-amber-500/30 bg-amber-100/70 px-4 py-4">
@@ -184,7 +184,7 @@ const TicketStaffCard = ({
                     className="h-full w-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-[#171411]/45">
+                  <div className="flex h-full w-full flex-col items-center justify-center gap-2 px-4 text-center text-ink/45">
                     <ImageOff className="h-8 w-8" />
                     <p className="font-sans text-xs font-semibold">No official contestant photo available</p>
                   </div>
@@ -197,64 +197,64 @@ const TicketStaffCard = ({
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full bg-[#8241B6] px-3 py-1 font-sans text-xs font-semibold text-white">
+                <span className="rounded-[14px] bg-primary px-3 py-1 font-sans text-xs font-semibold text-white">
                   {contestantProfile?.source_label || "Contestant"}
                 </span>
                 {contestantProfile?.status ? (
-                  <span className="rounded-full border border-black/10 bg-white px-3 py-1 font-sans text-xs font-semibold text-[#171411]/65">
+                  <span className="rounded-full border border-black/10 bg-white px-3 py-1 font-sans text-xs font-semibold text-ink/65">
                     {contestantProfile.status}
                   </span>
                 ) : null}
               </div>
 
-              <h3 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.05em] text-[#171411]">
+              <h3 className="mt-3 font-sans text-3xl font-semibold tracking-[-0.025em] text-ink">
                 {contestantProfile?.name || ticket.buyer_name}
               </h3>
 
               {contestantProfile?.organization ? (
-                <p className="mt-1 font-sans text-base font-semibold text-[#8241B6]">
+                <p className="mt-1 font-sans text-base font-semibold text-primary">
                   {contestantProfile.organization}
                 </p>
               ) : null}
 
               <div className="mt-4 grid gap-3 rounded-2xl border border-black/8 bg-white p-4 text-sm sm:grid-cols-2">
                 <div>
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#171411]/45">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Competition
                   </p>
-                  <p className="mt-1 font-sans font-semibold text-[#171411]">
+                  <p className="mt-1 font-sans font-semibold text-ink">
                     {contestantProfile?.source_label || "N/A"}
                   </p>
                 </div>
                 <div>
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#171411]/45">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Category
                   </p>
-                  <p className="mt-1 font-sans font-semibold text-[#171411]">
+                  <p className="mt-1 font-sans font-semibold text-ink">
                     {contestantProfile?.category_name || "N/A"}
                   </p>
                 </div>
                 <div>
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#171411]/45">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Pass holder name
                   </p>
-                  <p className="mt-1 font-sans font-semibold text-[#171411]">
+                  <p className="mt-1 font-sans font-semibold text-ink">
                     {ticket.buyer_name}
                   </p>
                 </div>
                 <div>
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#171411]/45">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     WhatsApp
                   </p>
-                  <p className="mt-1 break-all font-sans font-semibold text-[#171411]">
+                  <p className="mt-1 break-all font-sans font-semibold text-ink">
                     {ticket.buyer_whatsapp || "N/A"}
                   </p>
                 </div>
                 <div className="sm:col-span-2">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#171411]/45">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Email
                   </p>
-                  <p className="mt-1 break-all font-sans font-semibold text-[#171411]">
+                  <p className="mt-1 break-all font-sans font-semibold text-ink">
                     {ticket.buyer_email}
                   </p>
                 </div>
@@ -262,27 +262,27 @@ const TicketStaffCard = ({
 
               {contestantProfile?.bio ? (
                 <div className="mt-4 rounded-2xl border border-black/8 bg-white p-4">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-[#171411]/45">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Contestant information
                   </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/72">
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/72">
                     {contestantProfile.bio}
                   </p>
                 </div>
               ) : null}
 
-              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-[#8241B6]/25 bg-white p-4">
+              <label className="mt-4 flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-primary/25 bg-white p-4">
                 <input
                   type="checkbox"
                   checked={identityConfirmed}
                   onChange={(event) => setIdentityConfirmed(event.target.checked)}
-                  className="mt-1 h-5 w-5 shrink-0 accent-[#8241B6]"
+                  className="mt-1 h-5 w-5 shrink-0 accent-primary"
                 />
                 <span>
-                  <span className="block font-sans text-sm font-bold text-[#171411]">
+                  <span className="block font-sans text-sm font-bold text-ink">
                     I confirmed this person's identity
                   </span>
-                  <span className="mt-1 block font-sans text-xs leading-relaxed text-[#171411]/62">
+                  <span className="mt-1 block font-sans text-xs leading-relaxed text-ink/62">
                     I compared the person with the official contestant photo and profile before allowing entry.
                   </span>
                 </span>
@@ -301,13 +301,13 @@ const TicketStaffCard = ({
 
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-[#8241B6]">
+          <p className="font-sans text-xs font-semibold uppercase tracking-[0.18em] text-primary">
             {ticket.event.short_title}
           </p>
-          <h2 className="mt-2 font-sans text-2xl font-semibold tracking-[-0.05em] text-[#171411]">
+          <h2 className="mt-2 font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
             {ticket.ticket_code}
           </h2>
-          <p className="mt-1 font-sans text-sm text-[#171411]/62">
+          <p className="mt-1 font-sans text-sm text-ink/62">
             {ticket.package.name} - {ticket.buyer_name}
           </p>
         </div>
@@ -315,14 +315,14 @@ const TicketStaffCard = ({
           className={`rounded-full px-3 py-1 font-sans text-xs font-semibold ${
             remaining > 0
               ? "bg-[#e9f8ef] text-[#166534]"
-              : "bg-[#f8f2e8] text-[#171411]/60"
+              : "bg-raised text-ink/60"
           }`}
         >
           {ticket.days ? (ticket.day ? `Day ${ticket.day} · ${remaining ? "Ready" : "Already admitted"}` : "Outside Summit dates") : remaining > 0 ? `${remaining} remaining` : "Fully checked in"}
         </span>
       </div>
 
-      <div className="mt-5 grid gap-3 font-sans text-sm text-[#171411]/70 sm:grid-cols-2">
+      <div className="mt-5 grid gap-3 font-sans text-sm text-ink/70 sm:grid-cols-2">
         <p>Admits: {ticket.admit_count}</p>
         <p>Checked in: {ticket.days ? ticket.days.map(d => "Day "+d).join(", ") || "None" : ticket.checked_in_count}</p>
         <p>Email: {ticket.buyer_email}</p>
@@ -362,7 +362,7 @@ const TicketStaffCard = ({
             (isContestantAccessPass && !identityConfirmed)
           }
           onClick={handleCheckIn}
-          className="h-11 rounded-full bg-[#171411] px-5 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+          className="h-11 rounded-[14px] bg-primary px-5 font-sans text-sm font-semibold text-white hover:bg-primary/92"
         >
           {isCheckingIn ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -442,19 +442,19 @@ export const EventTicketCheckInPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
       <main className="px-6 pb-20 pt-28 md:pb-24 md:pt-32">
         <section className="mx-auto max-w-5xl">
-          <div className="rounded-[1.8rem] border border-black/8 bg-white p-6 shadow-[0_18px_50px_rgba(17,16,14,0.08)]">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[#8241B6]">
+          <div className="rounded-[20px] border border-black/8 bg-white p-6 shadow-soft">
+            <p className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-primary">
               Staff entrance
             </p>
-            <h1 className="mt-3 font-sans text-[clamp(2.2rem,5vw,4.4rem)] font-semibold leading-[0.92] tracking-[-0.07em]">
+            <h1 className="mt-3 font-sans text-[clamp(2.2rem,5vw,4.4rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
               Ticket check-in
             </h1>
-            <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/64">
+            <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-ink/64">
               Scan a QR code or search manually. Complimentary contestant passes require photo and profile verification before entry.
             </p>
 
@@ -486,7 +486,7 @@ export const EventTicketCheckInPage = () => {
               <Button
                 type="submit"
                 disabled={isSearching || !accessKey}
-                className="h-12 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                className="h-12 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/92"
               >
                 {isSearching ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -500,7 +500,7 @@ export const EventTicketCheckInPage = () => {
             </form>
 
             {initialCode ? (
-              <p className="mt-4 flex items-center rounded-2xl bg-[#f8f2e8] px-4 py-3 font-sans text-sm text-[#171411]/68">
+              <p className="mt-4 flex items-center rounded-2xl bg-raised px-4 py-3 font-sans text-sm text-ink/68">
                 <CheckCircle2 className="mr-2 h-4 w-4 text-[#18a058]" />
                 QR code detected. Enter staff key to verify.
               </p>

@@ -137,11 +137,11 @@ const PrivateVoteCountPage = ({
   const [passError, setPassError] = useState("");
   const [isCreatingPass, setIsCreatingPass] = useState(false);
   const isCyes = source === "cyes";
-  const accentTextClass = isCyes ? "text-[#b08714]" : "text-[#8241B6]";
+  const accentTextClass = isCyes ? "text-[#b08714]" : "text-primary";
   const badgeClass = isCyes
     ? "rounded-full bg-[#fff6cf] text-[#0f0f0f] hover:bg-[#fff6cf]"
-    : "rounded-full bg-[#f8f2e8] text-[#8241B6] hover:bg-[#f8f2e8]";
-  const softPanelClass = isCyes ? "bg-[#fff9df]" : "bg-[#f8f2e8]";
+    : "rounded-full bg-raised text-primary hover:bg-raised";
+  const softPanelClass = isCyes ? "bg-[#fff9df]" : "bg-raised";
   const primaryButtonClass = isCyes
     ? "h-12 rounded-full bg-[#0f0f0f] px-7 text-[#f5d35d] hover:bg-black"
     : "h-12 rounded-full px-7";
@@ -291,26 +291,26 @@ const PrivateVoteCountPage = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
       <main className="pb-20 pt-24 md:pb-24">
         <section className="mx-auto max-w-4xl px-6 md:px-10">
           <Link
             to={backTo}
-            className="inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-[#f8f2e8]"
+            className="inline-flex items-center rounded-full border border-black/10 bg-white px-4 py-2 font-sans text-sm font-semibold text-ink transition-colors hover:bg-raised"
           >
             Back to {title}
           </Link>
 
-          <div className="mt-8 rounded-[2rem] border border-black/8 bg-white p-6 shadow-[0_24px_64px_rgba(17,16,14,0.10)] md:p-8">
+          <div className="mt-8 rounded-[20px] border border-black/8 bg-white p-6 shadow-[0_24px_64px_rgba(17,16,14,0.10)] md:p-8">
             <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[0.45fr_0.55fr] lg:items-start">
-              <Card className="overflow-hidden rounded-[1.75rem] border-black/8 bg-[#f8f2e8] shadow-none">
+              <Card className="overflow-hidden rounded-[20px] border-black/8 bg-raised shadow-none">
                 <div className="aspect-[4/5] bg-[#efe7dc]">
                   {entry?.photo_url ? (
                     <img src={entry.photo_url} alt={entry.name} className="h-full w-full object-cover" />
                   ) : (
                     <div className="flex h-full w-full items-center justify-center">
-                      <Award className="h-16 w-16 text-[#171411]/30" />
+                      <Award className="h-16 w-16 text-ink/30" />
                     </div>
                   )}
                 </div>
@@ -320,17 +320,17 @@ const PrivateVoteCountPage = ({
                 <Badge className={badgeClass}>
                   Private vote count
                 </Badge>
-                <h1 className="mt-5 font-sans text-[clamp(2.8rem,6vw,5rem)] font-semibold leading-[0.88] tracking-[-0.08em] text-[#171411]">
+                <h1 className="mt-5 font-sans text-[clamp(2.8rem,6vw,5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   {entry?.name || title}
                 </h1>
-                <p className="mt-4 font-sans text-lg text-[#171411]/68">
+                <p className="mt-4 font-sans text-lg text-ink/68">
                   Enter your private password to view only your own verified vote count.
                 </p>
 
                 {!entry ? (
-                  <Card className="mt-8 rounded-[1.5rem] border-black/8 bg-white shadow-none">
+                  <Card className="mt-8 rounded-[20px] border-black/8 bg-white shadow-none">
                     <CardHeader>
-                      <CardTitle className="flex items-center gap-2 font-sans text-2xl text-[#171411]">
+                      <CardTitle className="flex items-center gap-2 font-sans text-2xl text-ink">
                         <Lock className={`h-5 w-5 ${accentTextClass}`} />
                         Unlock your count
                       </CardTitle>
@@ -375,36 +375,36 @@ const PrivateVoteCountPage = ({
                   </Card>
                 ) : (
                   <div className="mt-8 space-y-4">
-                    <div className={`rounded-[1.5rem] border border-black/8 p-6 ${softPanelClass}`}>
+                    <div className={`rounded-[20px] border border-black/8 p-6 ${softPanelClass}`}>
                       <p className={`font-sans text-sm font-semibold uppercase tracking-[0.2em] ${accentTextClass}`}>Verified votes</p>
                       {isCyes && entry.counts_available === false ? (
                         <div className="mt-3 rounded-[1.15rem] border border-black/8 bg-white/70 px-4 py-4">
-                          <p className="font-sans text-2xl font-semibold tracking-[-0.04em] text-[#171411]">
+                          <p className="font-sans text-2xl font-semibold tracking-[-0.04em] text-ink">
                             Hidden until {entry.results_publish_label || "the reveal day"}
                           </p>
-                          <p className="mt-2 font-sans text-sm text-[#171411]/60">
+                          <p className="mt-2 font-sans text-sm text-ink/60">
                             Your access is unlocked, but CYES vote counts are not public yet.
                           </p>
                         </div>
                       ) : (
                         <div className="mt-3 flex items-end gap-3">
-                          <p className="font-sans text-6xl font-semibold tracking-[-0.08em] text-[#171411]">
+                          <p className="font-sans text-6xl font-semibold tracking-[-0.025em] text-ink">
                             {(entry.total_votes || 0).toLocaleString()}
                           </p>
                           <Trophy className={`mb-2 h-8 w-8 ${accentTextClass}`} />
                         </div>
                       )}
-                      <p className="mt-3 font-sans text-sm text-[#171411]/60">Checked: {formatCheckedAt(entry.verified_at)}</p>
+                      <p className="mt-3 font-sans text-sm text-ink/60">Checked: {formatCheckedAt(entry.verified_at)}</p>
                     </div>
 
-                    <div className="rounded-[1.5rem] border border-black/8 bg-white p-5">
-                      <p className="font-sans text-sm font-semibold text-[#171411]">{entry.organization || label}</p>
-                      <p className="mt-1 font-sans text-sm text-[#171411]/60">{entry.category_name || title}</p>
+                    <div className="rounded-[20px] border border-black/8 bg-white p-5">
+                      <p className="font-sans text-sm font-semibold text-ink">{entry.organization || label}</p>
+                      <p className="mt-1 font-sans text-sm text-ink/60">{entry.category_name || title}</p>
                     </div>
 
-                    <Card className="rounded-[1.5rem] border-black/8 bg-white shadow-none">
+                    <Card className="rounded-[20px] border-black/8 bg-white shadow-none">
                       <CardHeader>
-                        <CardTitle className="flex items-center gap-2 font-sans text-2xl text-[#171411]">
+                        <CardTitle className="flex items-center gap-2 font-sans text-2xl text-ink">
                           <Ticket className={`h-5 w-5 ${accentTextClass}`} />
                           Contestant access pass
                         </CardTitle>
@@ -426,17 +426,17 @@ const PrivateVoteCountPage = ({
                               <p className={`font-sans text-xs font-semibold uppercase tracking-[0.18em] ${accentTextClass}`}>
                                 Ticket code
                               </p>
-                              <p className="mt-2 font-sans text-2xl font-semibold text-[#171411]">
+                              <p className="mt-2 font-sans text-2xl font-semibold text-ink">
                                 {ticket.ticket_code}
                               </p>
-                              <p className="mt-3 font-sans text-sm text-[#171411]/64">
+                              <p className="mt-3 font-sans text-sm text-ink/64">
                                 {ticket.package.name} | {ticket.admit_count} guest
                                 {ticket.admit_count === 1 ? "" : "s"} | {ticket.event.event_date_label}
                               </p>
-                              <p className="mt-1 font-sans text-sm text-[#171411]/64">
+                              <p className="mt-1 font-sans text-sm text-ink/64">
                                 No free drink included
                               </p>
-                              <p className="mt-1 font-sans text-sm text-[#171411]/64">
+                              <p className="mt-1 font-sans text-sm text-ink/64">
                                 {ticket.event.venue}
                               </p>
                             </div>
@@ -468,7 +468,7 @@ const PrivateVoteCountPage = ({
                             <div>
                               <Label htmlFor="basePassEmail">Email for the pass</Label>
                               <div className="relative mt-2">
-                                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#171411]/40" />
+                                <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
                                 <Input
                                   id="basePassEmail"
                                   type="email"
@@ -494,7 +494,7 @@ const PrivateVoteCountPage = ({
                             {buyerWhatsapp ? (
                               <label
                                 htmlFor="basePassWhatsappConsent"
-                                className={`flex cursor-pointer items-start gap-3 rounded-[1rem] border border-black/8 p-4 font-sans text-sm text-[#171411]/70 ${softPanelClass}`}
+                                className={`flex cursor-pointer items-start gap-3 rounded-[1rem] border border-black/8 p-4 font-sans text-sm text-ink/70 ${softPanelClass}`}
                               >
                                 <Checkbox
                                   id="basePassWhatsappConsent"
@@ -535,7 +535,7 @@ const PrivateVoteCountPage = ({
                       </CardContent>
                     </Card>
 
-                    <Button type="button" variant="outline" className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white" onClick={resetUnlockedState}>
+                    <Button type="button" variant="outline" className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white" onClick={resetUnlockedState}>
                       Lock again
                     </Button>
                   </div>

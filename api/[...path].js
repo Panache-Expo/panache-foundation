@@ -50,6 +50,7 @@ const publicRoutes = new Set([
 ]);
 
 const selfAuthenticatedRoutes = new Set([
+  "ciyes-nominations",
   "contestant-access-pass",
   "contestant-pass-profile",
   "cyes-access-pass-agent",

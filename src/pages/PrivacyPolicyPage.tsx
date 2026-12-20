@@ -85,29 +85,29 @@ const privacySections = [
 
 const PrivacyPolicyPage = () => {
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main className="pb-20 pt-24 md:pb-24">
         <section className="mx-auto max-w-5xl px-6 md:px-10">
-          <Badge className="rounded-full bg-[#f8f2e8] px-4 py-2 text-[#8241B6] hover:bg-[#f8f2e8]">
+          <Badge className="rounded-full bg-raised px-4 py-2 text-primary hover:bg-raised">
             Privacy Policy
           </Badge>
 
-          <div className="mt-6 rounded-[2rem] border border-black/8 bg-white p-6 shadow-[0_24px_64px_rgba(17,16,14,0.08)] md:p-10">
-            <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]">
+          <div className="mt-6 rounded-[20px] border border-black/8 bg-white p-6 shadow-soft md:p-10">
+            <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary">
               Last updated: {lastUpdated}
             </p>
-            <h1 className="mt-4 font-sans text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[0.9] tracking-[-0.08em] text-[#171411]">
+            <h1 className="mt-4 font-sans text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Panache Foundation Privacy Policy
             </h1>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-[#171411]/70 md:text-lg">
+            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink/70 md:text-lg">
               This policy explains how Panache Foundation collects, uses, stores,
               and protects personal information through the Panache Foundation,
               Panache Expo, CYES, Panache 360, Panache D&apos;or, voting,
               registration, ticketing, and related event websites.
             </p>
-            <p className="mt-4 max-w-3xl font-sans text-sm leading-relaxed text-[#171411]/62">
+            <p className="mt-4 max-w-3xl font-sans text-sm leading-relaxed text-ink/62">
               This page is an operational privacy notice for users of the site.
               It should be reviewed by qualified legal counsel for formal legal
               compliance.
@@ -118,16 +118,16 @@ const PrivacyPolicyPage = () => {
             {privacySections.map((section) => (
               <section
                 key={section.title}
-                className="rounded-[1.6rem] border border-black/8 bg-white p-5 md:p-7"
+                className="rounded-[20px] border border-black/8 bg-white p-5 md:p-7"
               >
-                <h2 className="font-sans text-2xl font-semibold tracking-[-0.05em] text-[#171411]">
+                <h2 className="font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
                   {section.title}
                 </h2>
                 <div className="mt-4 space-y-3">
                   {section.body.map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="font-sans text-sm leading-relaxed text-[#171411]/68 md:text-base"
+                      className="font-sans text-sm leading-relaxed text-ink/68 md:text-base"
                     >
                       {paragraph}
                     </p>
@@ -137,14 +137,14 @@ const PrivacyPolicyPage = () => {
             ))}
           </div>
 
-          <section className="mt-8 rounded-[1.6rem] border border-[#8241B6]/18 bg-white p-5 md:p-7">
-            <h2 className="font-sans text-2xl font-semibold tracking-[-0.05em] text-[#171411]">
+          <section className="mt-8 rounded-[20px] border border-primary/18 bg-white p-5 md:p-7">
+            <h2 className="font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
               Contact
             </h2>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-[#171411]/68 md:text-base">
+            <p className="mt-3 font-sans text-sm leading-relaxed text-ink/68 md:text-base">
               For privacy questions, corrections, or data requests, contact
               Panache Foundation support on WhatsApp at{" "}
-              <span className="font-semibold text-[#171411]">
+              <span className="font-semibold text-ink">
                 {PANACHE_SUPPORT_WHATSAPP_NUMBER}
               </span>
               .
@@ -152,7 +152,7 @@ const PrivacyPolicyPage = () => {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
               >
                 <a href={PANACHE_SUPPORT_WHATSAPP_HREF} target="_blank" rel="noreferrer">
                   Contact Support
@@ -161,7 +161,7 @@ const PrivacyPolicyPage = () => {
               <Button
                 asChild
                 variant="outline"
-                className="h-12 rounded-full border-black/12 bg-white px-7 font-sans text-sm font-semibold text-[#171411]"
+                className="h-12 rounded-full border-black/12 bg-white px-7 font-sans text-sm font-semibold text-ink"
               >
                 <Link to="/">Back Home</Link>
               </Button>

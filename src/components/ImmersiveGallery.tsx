@@ -254,10 +254,10 @@ export const ImmersiveGallery = () => {
   return (
     <motion.section
       style={shouldReduceMotion ? undefined : { backgroundColor: sectionBackground }}
-      className="relative z-20 bg-[#f4f3ef] py-24 md:py-28 lg:py-32"
+      className="relative z-20 bg-canvas py-24 md:py-28 lg:py-32"
     >
       <div className="mx-auto max-w-4xl px-6 text-center">
-        <h2 className="font-display text-[clamp(2.85rem,5vw,5rem)] font-bold leading-[0.95] tracking-[-0.05em] text-[#13110f]">
+        <h2 className="font-display text-[clamp(2.85rem,5vw,5rem)] font-bold leading-[1.06] tracking-[-0.025em] text-[#13110f]">
           Event Gallery
         </h2>
         <p className="mx-auto mt-6 max-w-3xl font-sans text-[clamp(1.15rem,2vw,1.7rem)] leading-[1.35] text-[#2a2521]/82">
@@ -318,7 +318,7 @@ export const ImmersiveGallery = () => {
               >
                 <div className="mx-auto h-full max-w-[1600px]">
                   <div className="text-center">
-                    <h3 className="font-sans text-[clamp(2.5rem,3.6vw,4rem)] font-semibold tracking-[-0.05em] text-[#15120f]">
+                    <h3 className="font-sans text-[clamp(2.5rem,3.6vw,4rem)] font-semibold tracking-[-0.025em] text-[#15120f]">
                       {panel.title}
                     </h3>
                     <p className="mx-auto mt-3 max-w-2xl font-sans text-lg text-[#2a2521]/74">

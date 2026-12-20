@@ -88,27 +88,27 @@ export const BlindVotingCountdown = ({
     : `Results publish ${publishLabel}`;
 
   return (
-    <section className="rounded-[1.8rem] border border-[#8241B6]/18 bg-white p-5 shadow-[0_18px_44px_rgba(17,16,14,0.06)] md:p-6">
+    <section className="rounded-[20px] border border-primary/18 bg-white p-5 shadow-soft md:p-6">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <Badge className="rounded-full bg-[#8241B6] text-white hover:bg-[#8241B6]">
+          <Badge className="rounded-[14px] bg-primary text-white hover:bg-primary">
             <Clock3 className="mr-2 h-4 w-4" />
             {badgeText}
           </Badge>
-          <h2 className="mt-4 font-sans text-[clamp(1.8rem,3vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.06em] text-[#171411]">
+          <h2 className="mt-4 font-sans text-[clamp(1.8rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
             {displayTitle}
           </h2>
-          <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-[#171411]/66">
+          <p className="mt-3 max-w-2xl font-sans text-sm leading-relaxed text-ink/66">
             {displayDescription}
           </p>
         </div>
 
         {showRevealNotice ? (
-          <div className="rounded-[1.1rem] border border-black/8 bg-[#f8f2e8] px-5 py-4 sm:min-w-[23rem]">
-            <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#171411]/48">
+          <div className="rounded-[1.1rem] border border-black/8 bg-raised px-5 py-4 sm:min-w-[23rem]">
+            <p className="font-sans text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink/48">
               Results reveal
             </p>
-            <p className="mt-2 font-sans text-2xl font-semibold leading-tight text-[#171411]">
+            <p className="mt-2 font-sans text-2xl font-semibold leading-tight text-ink">
               {publishLabel}
             </p>
           </div>
@@ -122,12 +122,12 @@ export const BlindVotingCountdown = ({
             ].map(([label, value]) => (
               <div
                 key={label}
-                className="rounded-[1.1rem] border border-black/8 bg-[#f8f2e8] px-3 py-4 text-center"
+                className="rounded-[1.1rem] border border-black/8 bg-raised px-3 py-4 text-center"
               >
-                <p className="font-sans text-2xl font-semibold text-[#171411] md:text-3xl">
+                <p className="font-sans text-2xl font-semibold text-ink md:text-3xl">
                   {label === "Days" ? value : formatTimerNumber(Number(value))}
                 </p>
-                <p className="mt-1 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#171411]/48">
+                <p className="mt-1 font-sans text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-ink/48">
                   {label}
                 </p>
               </div>

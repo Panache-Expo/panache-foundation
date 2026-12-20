@@ -30,8 +30,8 @@ const AMOUNT_ICONS = [CupIcon, BucketIcon, JerrycanIcon, DrumIcon, TankIcon];
 // While there is no goal yet, the tank shows a little water rather than a percentage.
 const NO_GOAL_LEVEL = 0.22;
 const panel =
-  "rounded-[2rem] border border-black/8 bg-white/80 shadow-[0_18px_42px_rgba(17,16,14,0.06)]";
-const displayHeading = "font-display font-bold leading-[0.94] tracking-[-0.05em] text-[#11100e]";
+  "rounded-[20px] border border-black/8 bg-white/80 shadow-soft";
+const displayHeading = "font-display font-bold leading-[1.06] tracking-[-0.025em] text-ink";
 const focusRingDark =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]";
 const darkInput =
@@ -171,14 +171,14 @@ const DonatePage = () => {
 
   const chip = (selected: boolean) =>
     `flex min-h-[5.5rem] flex-col items-center justify-center gap-1.5 rounded-[1.25rem] border px-3 py-3 font-sans text-[0.95rem] font-bold transition-[background-color,border-color,transform] motion-safe:active:scale-[0.97] ${focusRingDark} ${
-      selected ? "border-[#FFB200] bg-[#FFB200] text-[#171411]" : "border-white/14 bg-white/[0.06] text-white hover:bg-white/[0.12]"
+      selected ? "border-[#FFB200] bg-[#FFB200] text-ink" : "border-white/14 bg-white/[0.06] text-white hover:bg-white/[0.12]"
     }`;
 
   return (
-    <div className="min-h-screen bg-[#eef2f6] text-[#14110f] selection:bg-[#156D3B]/20 selection:text-[#11100e]">
+    <div className="min-h-screen bg-canvas text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
       <SiteNav lang={lang} onSwitchLang={switchLang} />
       <main className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_10%,rgba(24,117,210,0.08),transparent_24%),radial-gradient(circle_at_85%_16%,rgba(21,109,59,0.07),transparent_22%),linear-gradient(180deg,#f9fbfd_0%,#f4f6f9_48%,#edf1f5_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-canvas" />
 
         <div className="relative max-w-full px-5 sm:px-14 lg:px-18">
           {/* Kids' donation video: portrait on phones, landscape on wide screens; hidden until the files exist */}
@@ -189,8 +189,8 @@ const DonatePage = () => {
             <div className="grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-start">
               <div className="max-w-[42rem] lg:pt-2">
                 <h1 className={`${displayHeading} text-[clamp(2.2rem,4.6vw,4.1rem)]`}>{t.hero.headline}</h1>
-                <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.02rem,1.8vw,1.25rem)] leading-[1.5] text-[#11100e]/72">{t.hero.text}</p>
-                <p className="mt-4 flex items-center gap-2 font-sans text-sm font-medium text-[#11100e]/60">
+                <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.02rem,1.8vw,1.25rem)] leading-[1.5] text-ink/72">{t.hero.text}</p>
+                <p className="mt-4 flex items-center gap-2 font-sans text-sm font-medium text-ink/60">
                   <span className="h-2 w-2 rounded-full bg-[#1875D2]" aria-hidden="true" />
                   {t.hero.date}
                 </p>
@@ -204,20 +204,20 @@ const DonatePage = () => {
                     {totals ? (
                       <>
                         <p className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-1 font-sans">
-                          <span className="text-[clamp(1.9rem,3.8vw,2.7rem)] font-semibold leading-none tracking-[-0.05em] text-[#11100e]">
+                          <span className="text-[clamp(1.9rem,3.8vw,2.7rem)] font-semibold leading-none tracking-[-0.025em] text-ink">
                             {formatXaf(lang, totals.raised_xaf)}
                           </span>
-                          {raisedUsd ? <span className="whitespace-nowrap text-lg font-semibold tracking-[-0.02em] text-[#11100e]/56">≈ {raisedUsd}</span> : null}
+                          {raisedUsd ? <span className="whitespace-nowrap text-lg font-semibold tracking-[-0.02em] text-ink/56">≈ {raisedUsd}</span> : null}
                         </p>
-                        <p className="mt-2 font-sans text-base font-medium text-[#11100e]/68">
+                        <p className="mt-2 font-sans text-base font-medium text-ink/68">
                           {goal ? t.progress.raisedOf(goalText) : t.progress.raisedSoFar}{" "}
                           <span className="whitespace-nowrap">· {t.progress.donors(totals.donors)}</span>
                         </p>
-                        {goal ? null : <p className="mx-auto mt-2 max-w-[26rem] font-sans text-sm text-[#11100e]/54">{t.progress.noGoal}</p>}
-                        {usdPerXaf ? <p className="mx-auto mt-3 max-w-[26rem] font-sans text-xs text-[#11100e]/48">{t.progress.usdNote(rateDate)}</p> : null}
+                        {goal ? null : <p className="mx-auto mt-2 max-w-[26rem] font-sans text-sm text-ink/54">{t.progress.noGoal}</p>}
+                        {usdPerXaf ? <p className="mx-auto mt-3 max-w-[26rem] font-sans text-xs text-ink/48">{t.progress.usdNote(rateDate)}</p> : null}
                       </>
                     ) : (
-                      <p className="font-sans text-sm font-medium text-[#11100e]/60">{totalsFailed ? t.progress.unavailable : t.progress.loading}</p>
+                      <p className="font-sans text-sm font-medium text-ink/60">{totalsFailed ? t.progress.unavailable : t.progress.loading}</p>
                     )}
                   </div>
                 </div>
@@ -226,9 +226,9 @@ const DonatePage = () => {
               <section
                 id="give"
                 aria-labelledby="give-title"
-                className="scroll-mt-24 rounded-[2rem] border border-black/8 bg-[#171411] px-6 py-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:px-8 md:py-8"
+                className="scroll-mt-24 rounded-[20px] border border-black/8 bg-ink px-6 py-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:px-8 md:py-8"
               >
-                <h2 id="give-title" className="font-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-bold leading-[0.96] tracking-[-0.05em]">
+                <h2 id="give-title" className="font-display text-[clamp(1.9rem,3.6vw,2.7rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                   {t.form.title}
                 </h2>
                 <form className="mt-6 space-y-6" onSubmit={onSubmit} noValidate>
@@ -331,7 +331,7 @@ const DonatePage = () => {
                   <button
                     type="submit"
                     disabled={sending}
-                    className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#FFB200] px-6 py-3 text-center font-sans text-base font-bold text-[#171411] transition-colors hover:bg-[#f2a900] disabled:opacity-70 ${focusRingDark}`}
+                    className={`flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-[#FFB200] px-6 py-3 text-center font-sans text-base font-bold text-ink transition-colors hover:bg-[#f2a900] disabled:opacity-70 ${focusRingDark}`}
                   >
                     {sending ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" /> : null}
                     {sending ? t.form.sending : t.form.submit}
@@ -362,15 +362,15 @@ const DonatePage = () => {
             <div className="grid gap-10 lg:grid-cols-[0.82fr,1.18fr] lg:items-start">
               <div>
                 <h2 className={`${displayHeading} text-[clamp(2.1rem,4vw,3.6rem)]`}>{t.costs.title}</h2>
-                <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-[#11100e]/70">{t.costs.text}</p>
+                <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-ink/70">{t.costs.text}</p>
               </div>
               <ul className={`${panel} divide-y divide-black/8`}>
                 {t.costs.items.map((item, i) => (
                   <li key={item.title} className="flex gap-4 px-6 py-5 sm:px-8">
                     <span className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: DOTS[i % DOTS.length] }} aria-hidden="true" />
                     <div>
-                      <h3 className="font-sans text-lg font-semibold tracking-[-0.03em] text-[#11100e]">{item.title}</h3>
-                      <p className="mt-1 font-sans text-[0.98rem] leading-relaxed text-[#11100e]/68">{item.text}</p>
+                      <h3 className="font-sans text-lg font-semibold tracking-[-0.03em] text-ink">{item.title}</h3>
+                      <p className="mt-1 font-sans text-[0.98rem] leading-relaxed text-ink/68">{item.text}</p>
                     </div>
                   </li>
                 ))}
@@ -380,8 +380,8 @@ const DonatePage = () => {
 
           {/* Steps to the handover, set in the dark band */}
           <section className="py-12 sm:py-16">
-            <div className="rounded-[2.4rem] border border-black/8 bg-[#171411] px-6 py-10 text-white shadow-[0_26px_70px_rgba(17,16,14,0.14)] md:px-12 md:py-14">
-              <h2 className="font-display text-[clamp(2.1rem,4.4vw,4rem)] font-bold leading-[0.94] tracking-[-0.05em]">{t.steps.title}</h2>
+            <div className="rounded-[2.4rem] border border-black/8 bg-ink px-6 py-10 text-white shadow-[0_26px_70px_rgba(17,16,14,0.14)] md:px-12 md:py-14">
+              <h2 className="font-display text-[clamp(2.1rem,4.4vw,4rem)] font-bold leading-[1.06] tracking-[-0.025em]">{t.steps.title}</h2>
               <ol className="mt-10 grid gap-x-10 md:grid-cols-2 xl:grid-cols-4">
                 {t.steps.items.map((step, i) => (
                   <li key={step.title} className="border-t border-white/12 py-6">
@@ -399,13 +399,13 @@ const DonatePage = () => {
             <div className="grid gap-10 lg:grid-cols-[0.82fr,1.18fr] lg:items-start">
               <div>
                 <h2 className={`${displayHeading} text-[clamp(2.1rem,4vw,3.6rem)]`}>{t.impact.title}</h2>
-                <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-[#11100e]/70">{t.impact.text}</p>
+                <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-ink/70">{t.impact.text}</p>
               </div>
               <dl className={`${panel} divide-y divide-black/8`}>
                 {t.impact.items.map((item) => (
                   <div key={item.title} className="flex flex-col gap-1 px-6 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8 sm:px-8">
-                    <dt className="font-sans text-lg font-semibold tracking-[-0.03em] text-[#11100e]">{item.title}</dt>
-                    <dd className="font-sans text-[0.98rem] leading-relaxed text-[#11100e]/68 sm:max-w-[24rem] sm:text-right">{item.text}</dd>
+                    <dt className="font-sans text-lg font-semibold tracking-[-0.03em] text-ink">{item.title}</dt>
+                    <dd className="font-sans text-[0.98rem] leading-relaxed text-ink/68 sm:max-w-[24rem] sm:text-right">{item.text}</dd>
                   </div>
                 ))}
               </dl>
@@ -414,26 +414,26 @@ const DonatePage = () => {
 
           {/* Sponsors, with the borehole sponsor video */}
           <section className="pb-16 pt-6 sm:pb-24">
-            <div className="grid gap-8 rounded-[2rem] border border-[#FFB200]/40 bg-[#FFB200]/[0.14] p-6 md:p-10 lg:grid-cols-[0.9fr,1.1fr] lg:items-center">
+            <div className="grid gap-8 rounded-[20px] border border-[#FFB200]/40 bg-[#FFB200]/[0.14] p-6 md:p-10 lg:grid-cols-[0.9fr,1.1fr] lg:items-center">
               <div>
-                <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[#11100e]">{t.sponsor.title}</h2>
-                <p className="mt-3 max-w-[34rem] font-sans text-[0.98rem] leading-relaxed text-[#11100e]/72">{t.sponsor.text}</p>
+                <h2 className="font-display text-[clamp(1.8rem,3.4vw,2.8rem)] font-bold leading-[1.06] tracking-[-0.04em] text-ink">{t.sponsor.title}</h2>
+                <p className="mt-3 max-w-[34rem] font-sans text-[0.98rem] leading-relaxed text-ink/72">{t.sponsor.text}</p>
                 <div className="mt-6 flex flex-col items-start gap-3">
                   <a
                     href={sponsorHref}
-                    className="inline-flex h-12 items-center gap-2 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#156D3B]"
+                    className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     {t.sponsor.cta}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </a>
-                  <p className="font-sans text-sm text-[#11100e]/64">{CIYES_SPONSOR_EMAIL}</p>
+                  <p className="font-sans text-sm text-ink/64">{CIYES_SPONSOR_EMAIL}</p>
                   <ul className="flex flex-wrap gap-2" aria-label={t.sponsor.phones}>
                     {CIYES_SPONSOR_PHONES.map((phone) => (
                       <li key={phone.tel}>
                         <a
                           href={`tel:${phone.tel}`}
-                          className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/80 px-4 font-sans text-sm font-semibold text-[#11100e] transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#156D3B]"
+                          className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-black/10 bg-white/80 px-4 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green"
                         >
                           <Phone className="h-4 w-4" aria-hidden="true" />
                           {phone.label}
@@ -446,7 +446,7 @@ const DonatePage = () => {
               <div className={`${panel} p-2 sm:p-2.5`}>
                 <video
                   key={lang}
-                  className="aspect-video w-full rounded-[1.5rem] bg-[#0b4fd6]"
+                  className="aspect-video w-full rounded-[20px] bg-[#0b4fd6]"
                   controls
                   playsInline
                   preload="none"

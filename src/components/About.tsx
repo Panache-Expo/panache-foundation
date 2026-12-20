@@ -135,7 +135,7 @@ const IntroCharacter = ({
 
   return (
     <span className="relative mt-1 inline-block align-top">
-      <span className="absolute inset-0 text-[#f4f3ef]">{children}</span>
+      <span className="absolute inset-0 text-canvas">{children}</span>
       <motion.span style={{ opacity, y }} className="relative inline-block">
         {children}
       </motion.span>
@@ -177,7 +177,7 @@ const AboutIntro = () => {
       className="relative min-h-[220svh] md:min-h-[250svh]"
     >
       <div className="pointer-events-none overflow-hidden absolute inset-x-0 top-0 flex h-screen items-center justify-center">
-        <h3 className="bg-gradient-to-b from-white via-white/78 to-transparent bg-clip-text font-sans text-center text-[clamp(10.1rem,24.7vw,17.6rem)] tracking-[-0.095em] text-transparent">
+        <h3 className="bg-gradient-to-b from-white via-white/78 to-transparent bg-clip-text font-sans text-center text-[clamp(10.1rem,24.7vw,17.6rem)] tracking-[-0.025em] text-transparent">
           360 BEAUTY
         </h3>
       </div>
@@ -187,7 +187,7 @@ const AboutIntro = () => {
           style={{ opacity: introOpacity, y: introY }}
           className="mx-auto flex w-full max-w-6xl flex-col items-center text-center"
         >
-          <h3 className="my-10 w-full text-center text-[clamp(3.2rem,9vw,5.9rem)] leading-[0.8] tracking-[-0.085em]">
+          <h3 className="my-10 w-full text-center text-[clamp(3.2rem,9vw,5.9rem)] leading-[1.06] tracking-[-0.025em]">
             {aboutIntroTitle}
           </h3>
 
@@ -298,7 +298,7 @@ const AboutScene = ({
         style={{ opacity: titleOpacity, y: textY, zIndex: sceneLayer + 1 }}
         className="pointer-events-none absolute inset-x-0 bottom-0 hidden justify-center px-4 py-8 md:flex md:px-8 md:py-10 lg:px-10 lg:py-12"
       >
-        <h3 className="w-full text-center text-[clamp(4.8rem,11vw,8.75rem)] leading-[0.8] tracking-[-0.085em] text-[#f4f3ef]">
+        <h3 className="w-full text-center text-[clamp(4.8rem,11vw,8.75rem)] leading-[1.06] tracking-[-0.025em] text-canvas">
           <span className="font-sans font-semibold">{firstWord}</span>
           {secondPart ? " " : null}
           {secondPart ? (
@@ -322,7 +322,7 @@ const AboutScene = ({
             className="absolute inset-x-0 top-0 w-full object-cover will-change-transform"
           />
           <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/72 via-black/26 to-transparent md:hidden" />
-          {/* <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-[#f4f3ef]/95 via-[#f4f3ef]/58 to-transparent md:h-56" /> */}
+          {/* <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-canvas/95 via-canvas/58 to-transparent md:h-56" /> */}
           <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/18 to-transparent" />
 
           {detailFragments.map((fragment) => (
@@ -341,7 +341,7 @@ const AboutScene = ({
             style={{ opacity: descriptionOpacity, y: textY }}
             className="absolute inset-x-0 bottom-0 z-20 p-5 text-left md:hidden"
           >
-            <h3 className="text-[clamp(2.5rem,12vw,4.2rem)] leading-[0.86] tracking-[-0.07em] text-white">
+            <h3 className="text-[clamp(2.5rem,12vw,4.2rem)] leading-[1.06] tracking-[-0.025em] text-white">
               <span className="font-sans font-semibold">{firstWord}</span>
               {secondPart ? " " : null}
               {secondPart ? (
@@ -369,8 +369,8 @@ const AboutScene = ({
 
 export const About = () => {
   return (
-    <section className="relative bg-[#f4f3ef] pt-12 md:pt-20 pointer-events-none">
-      <div className="pointer-events-none absolute inset-x-0 -top-8 h-8 rounded-t-[2rem] bg-[#f4f3ef] md:-top-10 md:h-10" />
+    <section className="relative bg-canvas pt-12 md:pt-20 pointer-events-none">
+      <div className="pointer-events-none absolute inset-x-0 -top-8 h-8 rounded-t-[2rem] bg-canvas md:-top-10 md:h-10" />
       <div className="w-full">
         <AboutIntro />
         <div className="space-y-0">

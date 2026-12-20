@@ -69,10 +69,10 @@ const NomineeLeaderboardRow = ({
   rank: number;
 }) => (
   <article className="grid gap-4 rounded-[1.35rem] border border-black/8 bg-white/78 p-4 md:grid-cols-[auto_74px_1fr_auto] md:items-center">
-    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#171411] font-sans text-sm font-semibold text-white">
+    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-ink font-sans text-sm font-semibold text-white">
       {rank <= 3 ? <Medal className="h-5 w-5" /> : `#${rank}`}
     </div>
-    <div className="h-[4.6rem] w-[4.6rem] overflow-hidden rounded-[1rem] bg-[#f8f2e8]">
+    <div className="h-[4.6rem] w-[4.6rem] overflow-hidden rounded-[1rem] bg-raised">
       {nominee.photo_url ? (
         <img
           src={nominee.photo_url}
@@ -81,34 +81,34 @@ const NomineeLeaderboardRow = ({
         />
       ) : (
         <div className="flex h-full w-full items-center justify-center">
-          <Award className="h-7 w-7 text-[#171411]/34" />
+          <Award className="h-7 w-7 text-ink/34" />
         </div>
       )}
     </div>
     <div className="min-w-0">
       <Link
         to={`/panache-expo/miss-panache/contestants/${nominee.slug}`}
-        className="font-sans text-[1.08rem] font-semibold leading-tight text-[#171411] transition-opacity hover:opacity-70"
+        className="font-sans text-[1.08rem] font-semibold leading-tight text-ink transition-opacity hover:opacity-70"
       >
         {nominee.name}
       </Link>
       {nominee.organization ? (
-        <p className="mt-1 font-sans text-sm text-[#8241B6]">
+        <p className="mt-1 font-sans text-sm text-primary">
           {nominee.organization}
         </p>
       ) : null}
-      <p className="mt-2 font-sans text-sm text-[#171411]/58">
+      <p className="mt-2 font-sans text-sm text-ink/58">
         {nominee.category.name}
       </p>
     </div>
     <div className="flex flex-wrap items-center gap-2 md:justify-end">
-      <Badge className="rounded-full bg-[#f8f2e8] px-4 py-2 text-[#171411] hover:bg-[#f8f2e8]">
+      <Badge className="rounded-full bg-raised px-4 py-2 text-ink hover:bg-raised">
         {getVoteCount(nominee).toLocaleString()} votes
       </Badge>
       <Button
         asChild
         size="sm"
-        className="rounded-full bg-[#171411] text-white hover:bg-[#171411]/92"
+        className="rounded-[14px] bg-primary text-white hover:bg-primary/92"
       >
         <Link to={`/panache-expo/miss-panache/contestants/${nominee.slug}`}>
           Vote securely
@@ -165,20 +165,20 @@ const MissPanacheLeaderboardPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main className="pb-20 pt-24 md:pb-24">
         <section className="mx-auto grid max-w-7xl gap-10 px-6 md:px-10 lg:grid-cols-[0.56fr_0.44fr] lg:items-center">
           <div>
-            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+            <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               People&apos;s Choice leaderboard
             </p>
-            <h1 className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[0.86] tracking-[-0.08em] text-[#171411]">
+            <h1 className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Overall Public
-              <span className="block font-display text-[#8241B6]">Ranking</span>
+              <span className="block font-display text-primary">Ranking</span>
             </h1>
-            <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-[#171411]/70">
+            <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-ink/70">
               Votes are now publicly visible. This ranking updates from completed
               verified payments only and counts for {voting?.competition_weight_percent || 25}% of the final competition score.
             </p>
@@ -186,7 +186,7 @@ const MissPanacheLeaderboardPage = () => {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
               >
                 <Link to="/panache-expo/miss-panache/vote">
                   Choose a voting category
@@ -195,18 +195,18 @@ const MissPanacheLeaderboardPage = () => {
             </div>
           </div>
 
-          <div className="relative min-h-[24rem] overflow-hidden rounded-[2rem] border border-black/8 bg-white shadow-[0_24px_64px_rgba(17,16,14,0.10)]">
+          <div className="relative min-h-[24rem] overflow-hidden rounded-[20px] border border-black/8 bg-white shadow-[0_24px_64px_rgba(17,16,14,0.10)]">
             <img
               src={MissPanacheHero}
               alt="Miss Panache beauty contest"
               className="absolute inset-0 h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#171411]/84 via-[#171411]/20 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink/84 via-ink/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-6">
-              <Badge className="rounded-full bg-white text-[#171411] hover:bg-white">
+              <Badge className="rounded-full bg-white text-ink hover:bg-white">
                 Overall ranking synced
               </Badge>
-              <p className="mt-4 max-w-md font-sans text-2xl font-semibold leading-tight tracking-[-0.05em] text-white">
+              <p className="mt-4 max-w-md font-sans text-2xl font-semibold leading-tight tracking-[-0.025em] text-white">
                 The People&apos;s Choice ranking is now visible to the public.
               </p>
             </div>
@@ -215,20 +215,20 @@ const MissPanacheLeaderboardPage = () => {
 
         <section className="mx-auto mt-14 max-w-6xl px-6 md:px-10">
           {isLoading ? (
-            <div className="mt-8 flex items-center gap-3 rounded-[2rem] border border-black/8 bg-white px-6 py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-[#8241B6]" />
-              <p className="font-sans text-sm text-[#171411]/68">
+            <div className="mt-8 flex items-center gap-3 rounded-[20px] border border-black/8 bg-white px-6 py-8">
+              <Loader2 className="h-5 w-5 animate-spin text-primary" />
+              <p className="font-sans text-sm text-ink/68">
                 Loading leaderboard...
               </p>
             </div>
           ) : error ? (
-            <div className="mt-8 rounded-[2rem] border border-black/8 bg-white px-6 py-8">
+            <div className="mt-8 rounded-[20px] border border-black/8 bg-white px-6 py-8">
               <p className="font-sans text-sm text-destructive">
                 {error.message || "Could not load leaderboard."}
               </p>
               <Button
                 type="button"
-                className="mt-4 rounded-full bg-[#171411] text-white hover:bg-[#171411]/92"
+                className="mt-4 rounded-[14px] bg-primary text-white hover:bg-primary/92"
                 onClick={() => void loadVoting()}
               >
                 <RefreshCw className="mr-2 h-4 w-4" />
@@ -237,15 +237,15 @@ const MissPanacheLeaderboardPage = () => {
             </div>
           ) : rankedNominees.length ? (
             <>
-              <div className="rounded-[2rem] border border-[#8241B6]/18 bg-white p-6 md:p-8">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#f8f2e8] px-4 py-2 font-sans text-sm font-semibold text-[#8241B6]">
+              <div className="rounded-[20px] border border-primary/18 bg-white p-6 md:p-8">
+                <div className="inline-flex items-center gap-2 rounded-full bg-raised px-4 py-2 font-sans text-sm font-semibold text-primary">
                   <BarChart3 className="h-4 w-4" />
                   {voting?.total_votes?.toLocaleString() || 0} verified votes
                 </div>
-                <h2 className="mt-5 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.95] tracking-[-0.06em] text-[#171411]">
+                <h2 className="mt-5 font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Live Miss Panache vote counts
                 </h2>
-                <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-[#171411]/66">
+                <p className="mt-4 max-w-2xl font-sans text-base leading-relaxed text-ink/66">
                   All visible numbers come from completed verified payments only.
                 </p>
               </div>
@@ -261,28 +261,28 @@ const MissPanacheLeaderboardPage = () => {
               </div>
 
               <div className="mt-12">
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Rankings by category
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2.1rem,4vw,3.4rem)] font-semibold leading-[0.94] tracking-[-0.07em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2.1rem,4vw,3.4rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Category leaderboards
                 </h2>
                 <div className="mt-6 space-y-6">
                   {rankedCategories.map((category) => (
                     <section
                       key={category.id}
-                      className="rounded-[1.8rem] border border-black/8 bg-[#f8f2e8] p-4 md:p-5"
+                      className="rounded-[20px] border border-black/8 bg-raised p-4 md:p-5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h3 className="font-sans text-2xl font-semibold tracking-[-0.05em] text-[#171411]">
+                          <h3 className="font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
                             {category.name}
                           </h3>
-                          <p className="mt-1 font-sans text-sm text-[#171411]/58">
+                          <p className="mt-1 font-sans text-sm text-ink/58">
                             Ranks restart inside this category.
                           </p>
                         </div>
-                        <Badge className="rounded-full bg-white px-4 py-2 text-[#171411] hover:bg-white">
+                        <Badge className="rounded-full bg-white px-4 py-2 text-ink hover:bg-white">
                           {category.vote_count?.toLocaleString() || 0} votes
                         </Badge>
                       </div>
@@ -301,9 +301,9 @@ const MissPanacheLeaderboardPage = () => {
               </div>
             </>
           ) : (
-            <div className="mt-8 rounded-[2rem] border border-dashed border-black/12 bg-white px-6 py-10 text-center">
-              <Trophy className="mx-auto h-10 w-10 text-[#171411]/32" />
-              <p className="mt-4 font-sans text-sm text-[#171411]/68">
+            <div className="mt-8 rounded-[20px] border border-dashed border-black/12 bg-white px-6 py-10 text-center">
+              <Trophy className="mx-auto h-10 w-10 text-ink/32" />
+              <p className="mt-4 font-sans text-sm text-ink/68">
                 No public Miss Panache contestants are available yet.
               </p>
             </div>

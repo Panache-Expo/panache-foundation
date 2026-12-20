@@ -247,7 +247,7 @@ const PanacheNominationsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -286,10 +286,10 @@ const PanacheNominationsPage = () => {
             footer={
               <div className="space-y-3">
                 <div className="rounded-[1.25rem] border border-black/10 bg-white/74 px-4 py-4">
-                  <p className="font-sans text-sm font-semibold text-[#171411]">
+                  <p className="font-sans text-sm font-semibold text-ink">
                     Current status
                   </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                     Public nominations are closed for the Panache D&apos;or
                     Awards 2026 cycle.
                   </p>
@@ -297,7 +297,7 @@ const PanacheNominationsPage = () => {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 w-full rounded-full border-black/12 bg-white/74 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                  className="h-12 w-full rounded-full border-black/12 bg-white/74 font-sans text-sm font-semibold text-ink hover:bg-white"
                 >
                   <Link to="/panache-expo/panache-dor">
                     View winners archive
@@ -307,7 +307,7 @@ const PanacheNominationsPage = () => {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-12 w-full rounded-full border-black/12 bg-white/74 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                  className="h-12 w-full rounded-full border-black/12 bg-white/74 font-sans text-sm font-semibold text-ink hover:bg-white"
                 >
                   <Link to="/panache-expo/contact">Contact the team</Link>
                 </Button>
@@ -317,25 +317,25 @@ const PanacheNominationsPage = () => {
 
           <ExpoSurface>
             <div>
-              <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+              <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                 Nomination status
               </p>
-              <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+              <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                 The Panache D&apos;or nomination window is closed.
               </h2>
             </div>
 
             {PANACHE_DOR_NOMINATIONS_CLOSED ? (
               <div className="mt-8 space-y-5">
-                <div className="rounded-[1.45rem] border border-[#8241B6]/18 bg-[#f8f2e8] px-5 py-5">
-                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#8241B6]">
+                <div className="rounded-[1.45rem] border border-primary/18 bg-raised px-5 py-5">
+                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-primary">
                     Closed
                   </p>
-                  <p className="mt-3 font-sans text-[1.1rem] font-semibold leading-relaxed tracking-[-0.03em] text-[#171411]">
+                  <p className="mt-3 font-sans text-[1.1rem] font-semibold leading-relaxed tracking-[-0.03em] text-ink">
                     Public nominations for Panache D&apos;or Awards 2026 are no
                     longer open.
                   </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                     The team will continue reviewing submitted names and may
                     contact shortlisted nominees for confirmation, profile
                     material, or awards communication.
@@ -367,13 +367,13 @@ const PanacheNominationsPage = () => {
                       key={step.title}
                       className="rounded-[1.3rem] border border-black/8 bg-white/74 px-4 py-4"
                     >
-                      <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-[#8241B6]">
+                      <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-primary">
                         Step {step.label}
                       </p>
-                      <h3 className="mt-3 font-sans text-base font-semibold leading-tight tracking-[-0.04em] text-[#171411]">
+                      <h3 className="mt-3 font-sans text-base font-semibold leading-tight tracking-[-0.04em] text-ink">
                         {step.title}
                       </h3>
-                      <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/64">
+                      <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
                         {step.description}
                       </p>
                     </div>
@@ -383,7 +383,7 @@ const PanacheNominationsPage = () => {
                 <div className="flex flex-col gap-3 border-t border-black/8 pt-5 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                   >
                     <Link to="/panache-expo/panache-dor">
                       View Panache D&apos;or
@@ -393,7 +393,7 @@ const PanacheNominationsPage = () => {
                   <Button
                     asChild
                     variant="outline"
-                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                   >
                     <Link to="/panache-expo/contact">Contact the team</Link>
                   </Button>
@@ -404,7 +404,7 @@ const PanacheNominationsPage = () => {
               <div>
                 <Label
                   htmlFor="category"
-                  className="font-sans text-sm font-semibold text-[#171411]"
+                  className="font-sans text-sm font-semibold text-ink"
                 >
                   Award category
                 </Label>
@@ -430,9 +430,9 @@ const PanacheNominationsPage = () => {
                 </Select>
 
                 {selectedCategoryInfo ? (
-                  <div className="mt-3 rounded-[1.25rem] border border-black/8 bg-[#f8f2e8] px-4 py-4">
-                    <p className="font-sans text-sm leading-relaxed text-[#171411]/72">
-                      <span className="font-semibold text-[#171411]">
+                  <div className="mt-3 rounded-[1.25rem] border border-black/8 bg-raised px-4 py-4">
+                    <p className="font-sans text-sm leading-relaxed text-ink/72">
+                      <span className="font-semibold text-ink">
                         Eligibility:
                       </span>{" "}
                       {selectedCategoryInfo.description}
@@ -442,14 +442,14 @@ const PanacheNominationsPage = () => {
               </div>
 
               <div>
-                <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#8241B6]">
+                <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-primary">
                   Nominee details
                 </p>
                 <div className="mt-5 grid gap-6 md:grid-cols-2">
                   <div>
                     <Label
                       htmlFor="nomineeName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Full legal name
                     </Label>
@@ -470,7 +470,7 @@ const PanacheNominationsPage = () => {
                   <div>
                     <Label
                       htmlFor="nomineeStageName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Stage / brand / business name
                     </Label>
@@ -491,7 +491,7 @@ const PanacheNominationsPage = () => {
                   <div>
                     <Label
                       htmlFor="nomineeEmail"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Email
                     </Label>
@@ -513,7 +513,7 @@ const PanacheNominationsPage = () => {
                   <div className="md:col-span-2">
                     <Label
                       htmlFor="nomineePhone"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       WhatsApp number
                     </Label>
@@ -529,7 +529,7 @@ const PanacheNominationsPage = () => {
                       }
                       placeholder="Nominee's WhatsApp number"
                     />
-                    <p className="mt-2 font-sans text-xs leading-relaxed text-[#171411]/56">
+                    <p className="mt-2 font-sans text-xs leading-relaxed text-ink/56">
                       Use the nominee's active WhatsApp number in case they are shortlisted.
                     </p>
                   </div>
@@ -537,14 +537,14 @@ const PanacheNominationsPage = () => {
               </div>
 
               <div>
-                <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#8241B6]">
+                <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-primary">
                   Your details
                 </p>
                 <div className="mt-5 grid gap-6 md:grid-cols-2">
                   <div>
                     <Label
                       htmlFor="nominatorName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Your full name
                     </Label>
@@ -565,7 +565,7 @@ const PanacheNominationsPage = () => {
                   <div>
                     <Label
                       htmlFor="nominatorStageName"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Your stage / brand name
                     </Label>
@@ -586,7 +586,7 @@ const PanacheNominationsPage = () => {
                   <div>
                     <Label
                       htmlFor="nominatorEmail"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Your email
                     </Label>
@@ -608,7 +608,7 @@ const PanacheNominationsPage = () => {
                   <div>
                     <Label
                       htmlFor="nominatorPhone"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Your WhatsApp number
                     </Label>
@@ -624,7 +624,7 @@ const PanacheNominationsPage = () => {
                       }
                       placeholder="Your WhatsApp number"
                     />
-                    <p className="mt-2 font-sans text-xs leading-relaxed text-[#171411]/56">
+                    <p className="mt-2 font-sans text-xs leading-relaxed text-ink/56">
                       The team may use this WhatsApp number for nomination clarification or follow-up.
                     </p>
                   </div>
@@ -634,7 +634,7 @@ const PanacheNominationsPage = () => {
               <div>
                 <Label
                   htmlFor="reason"
-                  className="font-sans text-sm font-semibold text-[#171411]"
+                  className="font-sans text-sm font-semibold text-ink"
                 >
                   Reason for nomination
                 </Label>
@@ -653,15 +653,15 @@ const PanacheNominationsPage = () => {
               </div>
 
               <div className="flex flex-col gap-4 border-t border-black/8 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="flex items-start gap-3 text-sm text-[#171411]/58">
-                  <Sparkles className="mt-0.5 h-4 w-4 text-[#8241B6]" />
+                <div className="flex items-start gap-3 text-sm text-ink/58">
+                  <Sparkles className="mt-0.5 h-4 w-4 text-primary" />
                   <span>
                     This form opens your email client to complete the submission. Include names exactly as they should appear publicly.
                   </span>
                 </div>
                 <Button
                   type="submit"
-                  className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                  className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                 >
                   Prepare nomination email
                 </Button>
@@ -675,57 +675,57 @@ const PanacheNominationsPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.78fr,1.22fr] lg:items-start">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Voting & selection criteria
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.85rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Panache D&apos;or Awards 2026 winners combine public support and jury evaluation.
                 </h2>
-                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/68">
                   Winners of the Panache D&apos;or Awards 2026 will be determined through a transparent process that combines online public paid votes with the decision of the jury committee.
                 </p>
               </div>
 
               <div className="grid gap-4 md:grid-cols-2">
-                <div className="rounded-[1.45rem] border border-black/8 bg-[#f8f2e8] px-5 py-5">
-                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-[#8241B6]">
+                <div className="rounded-[1.45rem] border border-black/8 bg-raised px-5 py-5">
+                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-primary">
                     Public votes
                   </p>
-                  <p className="mt-4 font-sans text-4xl font-semibold tracking-[-0.08em] text-[#171411]">
+                  <p className="mt-4 font-sans text-4xl font-semibold tracking-[-0.025em] text-ink">
                     70%
                   </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/68">
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/68">
                     Online public paid votes. Each online vote costs 100 CFA and there is no limit to the number of votes a nominee can receive.
                   </p>
                 </div>
 
                 <div className="rounded-[1.45rem] border border-black/8 bg-[#fcfbf8] px-5 py-5">
-                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-[#8241B6]">
+                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-primary">
                     Jury decision
                   </p>
-                  <p className="mt-4 font-sans text-4xl font-semibold tracking-[-0.08em] text-[#171411]">
+                  <p className="mt-4 font-sans text-4xl font-semibold tracking-[-0.025em] text-ink">
                     30%
                   </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/68">
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/68">
                     Jury committee evaluation based on professional merit, documented work, and contribution to the industry or community.
                   </p>
                 </div>
 
                 <div className="rounded-[1.45rem] border border-black/8 bg-white px-5 py-5 md:col-span-2">
-                  <p className="font-sans text-sm font-semibold text-[#171411]">
+                  <p className="font-sans text-sm font-semibold text-ink">
                     Jury evaluation areas
                   </p>
                   <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {juryEvaluationItems.map((item) => (
                       <div
                         key={item}
-                        className="rounded-full border border-black/8 bg-[#f8f2e8] px-4 py-2 font-sans text-sm font-medium text-[#171411]/72"
+                        className="rounded-full border border-black/8 bg-raised px-4 py-2 font-sans text-sm font-medium text-ink/72"
                       >
                         {item}
                       </div>
                     ))}
                   </div>
-                  <p className="mt-4 font-sans text-sm leading-relaxed text-[#171411]/66">
+                  <p className="mt-4 font-sans text-sm leading-relaxed text-ink/66">
                     Nominees are encouraged to actively campaign, promote their nomination, and mobilize their audience throughout the voting period.
                   </p>
                 </div>
@@ -748,19 +748,19 @@ const PanacheNominationsPage = () => {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <User className="h-7 w-7 text-[#171411]/34" />
+                        <User className="h-7 w-7 text-ink/34" />
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#8241B6]">
+                    <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
                       Jury committee
                     </p>
-                    <h2 className="mt-3 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#171411]">
+                    <h2 className="mt-3 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink">
                       {member.name}
                     </h2>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                       {member.title}
                     </p>
                   </div>
@@ -782,23 +782,23 @@ const PanacheNominationsPage = () => {
               </div>
 
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Official sponsor
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Cliq Empire supports the 2026 awards cycle.
                 </h2>
-                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/68">
                   Panache D&apos;or 2026 is proudly supported by Cliq Empire, a
                   Cameroon-based event organising, artist management, public
                   relations, and advertising company backing this year&apos;s
                   recognition platform.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
-                  <span className="rounded-full border border-black/10 bg-white/74 px-4 py-2 font-sans text-sm font-medium text-[#171411]">
+                  <span className="rounded-full border border-black/10 bg-white/74 px-4 py-2 font-sans text-sm font-medium text-ink">
                     Official Panache D&apos;or sponsor
                   </span>
-                  <span className="rounded-full border border-black/10 bg-white/74 px-4 py-2 font-sans text-sm font-medium text-[#171411]">
+                  <span className="rounded-full border border-black/10 bg-white/74 px-4 py-2 font-sans text-sm font-medium text-ink">
                     Cameroon
                   </span>
                 </div>

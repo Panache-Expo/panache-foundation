@@ -198,9 +198,9 @@ export const AwardsDropdown = () => {
   });
 
   return (
-    <section className="relative z-20 bg-[#f4f3ef] px-0 py-24 md:py-28 lg:py-32">
+    <section className="relative z-20 bg-canvas px-0 py-24 md:py-28 lg:py-32">
       <div className="mx-auto max-w-5xl px-6 text-center">
-        <h2 className="font-display text-[clamp(2.75rem,5vw,4.8rem)] font-bold leading-[0.95] tracking-[-0.04em] text-[#13110f]">
+        <h2 className="font-display text-[clamp(2.75rem,5vw,4.8rem)] font-bold leading-[1.06] tracking-[-0.04em] text-[#13110f]">
           Panache D&apos;or Awards
         </h2>
         <p className="mx-auto mt-6 max-w-3xl font-sans text-[clamp(1.2rem,2.2vw,2rem)] font-medium leading-[1.28] tracking-[-0.03em] text-[#1d1a18]">
@@ -222,8 +222,8 @@ export const AwardsDropdown = () => {
             shouldReduceMotion ? "min-h-[32rem]" : "sticky top-0 h-screen",
           ].join(" ")}
         >
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#f4f3ef] to-transparent md:h-28" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#f4f3ef] to-transparent md:h-32" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-canvas to-transparent md:h-28" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-canvas to-transparent md:h-32" />
 
           <div className="relative flex h-full w-full items-center justify-center gap-4">
             {shuffledAwards.map((award, index) => (
@@ -242,7 +242,7 @@ export const AwardsDropdown = () => {
 
       <div className="mx-auto mt-12 flex max-w-6xl justify-end px-6">
         <div className="max-w-md">
-              <p className="font-sans text-lg font-medium leading-[1.35] text-[#171411] md:text-[1.55rem]">
+              <p className="font-sans text-lg font-medium leading-[1.35] text-ink md:text-[1.55rem]">
                 Creativity for every stage. Follow the Panache D&apos;or awards cycle.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -253,7 +253,7 @@ export const AwardsDropdown = () => {
             </Link>
             {/* <Link
               to="/panache-expo/panache-dor"
-              className="font-sans text-sm font-semibold text-[#171411] underline-offset-4 transition-colors hover:text-black/70 hover:underline"
+              className="font-sans text-sm font-semibold text-ink underline-offset-4 transition-colors hover:text-black/70 hover:underline"
             >
               View All Winners
             </Link> */}

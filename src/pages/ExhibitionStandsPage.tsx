@@ -183,7 +183,7 @@ export const ExhibitionStandsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -218,7 +218,7 @@ export const ExhibitionStandsPage = () => {
                 href={PANACHE_SUPPORT_WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/12 bg-white/74 px-6 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white"
+                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-black/12 bg-white/74 px-6 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
                 <PhoneCall className="h-4 w-4" />
                 Call / WhatsApp
@@ -228,10 +228,10 @@ export const ExhibitionStandsPage = () => {
 
           <ExpoSurface>
             <div>
-              <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+              <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                 Stand options
               </p>
-              <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+              <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                 Choose the space that fits your brand.
               </h2>
             </div>
@@ -243,21 +243,21 @@ export const ExhibitionStandsPage = () => {
                 return (
                   <div
                     key={option.value}
-                    className="rounded-[1.6rem] border border-black/8 bg-white/74 px-5 py-5"
+                    className="rounded-[20px] border border-black/8 bg-white/74 px-5 py-5"
                   >
                     <div className="flex items-center justify-between gap-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-[#171411] text-white">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-[1.2rem] bg-ink text-white">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]/78">
+                      <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary/78">
                         {option.price}
                       </p>
                     </div>
 
-                    <h3 className="mt-5 font-sans text-[1.25rem] font-semibold leading-[1.08] tracking-[-0.04em] text-[#171411]">
+                    <h3 className="mt-5 font-sans text-[1.25rem] font-semibold leading-[1.08] tracking-[-0.04em] text-ink">
                       {option.title}
                     </h3>
-                    <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-[#171411]/66">
+                    <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-ink/66">
                       {option.description}
                     </p>
                   </div>
@@ -271,10 +271,10 @@ export const ExhibitionStandsPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.86fr,1.14fr] lg:items-start">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Event traffic
                 </p>
-                <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Your stand stays visible across the biggest moments.
                 </h2>
               </div>
@@ -283,12 +283,12 @@ export const ExhibitionStandsPage = () => {
                 {eventTraffic.map((item, index) => (
                   <div
                     key={item}
-                    className="rounded-[1.5rem] border border-black/8 bg-white/74 px-5 py-5"
+                    className="rounded-[20px] border border-black/8 bg-white/74 px-5 py-5"
                   >
-                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#8241B6]/78">
+                    <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary/78">
                       Day 0{index + 1}
                     </p>
-                    <p className="mt-3 font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+                    <p className="mt-3 font-sans text-[1rem] leading-relaxed text-ink/72">
                       {item}
                     </p>
                   </div>
@@ -330,7 +330,7 @@ export const ExhibitionStandsPage = () => {
                     <div>
                       <Label
                         htmlFor="fullName"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         Full name
                       </Label>
@@ -345,7 +345,7 @@ export const ExhibitionStandsPage = () => {
                     <div>
                       <Label
                         htmlFor="businessName"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         Business name
                       </Label>
@@ -363,7 +363,7 @@ export const ExhibitionStandsPage = () => {
                     <div>
                       <Label
                         htmlFor="email"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         Email address
                       </Label>
@@ -379,7 +379,7 @@ export const ExhibitionStandsPage = () => {
                     <div>
                       <Label
                         htmlFor="phone"
-                        className="font-sans text-sm font-semibold text-[#171411]"
+                        className="font-sans text-sm font-semibold text-ink"
                       >
                         WhatsApp number
                       </Label>
@@ -397,7 +397,7 @@ export const ExhibitionStandsPage = () => {
                   <div>
                     <Label
                       htmlFor="standType"
-                      className="font-sans text-sm font-semibold text-[#171411]"
+                      className="font-sans text-sm font-semibold text-ink"
                     >
                       Stand type
                     </Label>
@@ -418,7 +418,7 @@ export const ExhibitionStandsPage = () => {
                     </Select>
                   </div>
 
-                  <div className="flex items-start gap-3 rounded-[1.4rem] border border-black/8 bg-[#f8f2e8] px-4 py-4">
+                  <div className="flex items-start gap-3 rounded-[1.4rem] border border-black/8 bg-raised px-4 py-4">
                     <Checkbox
                       id="standTerms"
                       className={expoCheckboxClasses}
@@ -427,7 +427,7 @@ export const ExhibitionStandsPage = () => {
                     />
                     <Label
                       htmlFor="standTerms"
-                      className="font-sans text-sm leading-relaxed text-[#171411]/72"
+                      className="font-sans text-sm leading-relaxed text-ink/72"
                     >
                       I confirm that this booking request is accurate and I understand
                       that my stand remains pending until team confirmation in
@@ -436,15 +436,15 @@ export const ExhibitionStandsPage = () => {
                   </div>
 
                   <div className="flex flex-col gap-4 border-t border-black/8 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-start gap-3 text-sm text-[#171411]/58">
-                      <Users className="mt-0.5 h-4 w-4 text-[#8241B6]" />
+                    <div className="flex items-start gap-3 text-sm text-ink/58">
+                      <Users className="mt-0.5 h-4 w-4 text-primary" />
                       <span>
                         Once saved, your stand request continues in WhatsApp.
                       </span>
                     </div>
                     <Button
                       type="submit"
-                      className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                      className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                       disabled={
                         submitCompetitionApplication.isPending || isFinalizingSubmission
                       }

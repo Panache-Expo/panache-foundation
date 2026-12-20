@@ -18,6 +18,10 @@ export default {
 		},
 		extend: {
 			colors: {
+        canvas: '#FAFAF8',
+        ink: '#1A1917',
+        raised: '#F2F1EE',
+        'green-soft': '#E4F1E7',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',
@@ -91,8 +95,8 @@ export default {
 				'soft': 'var(--shadow-soft)'
 			},
 			fontFamily: {
-				'display': ['Reckless Neue', 'serif'],
-				'sans': ['Matter', 'sans-serif']
+				'display': ['Bricolage Grotesque', 'sans-serif'],
+				'sans': ['Instrument Sans', 'sans-serif']
 			},
 			keyframes: {
 				'accordion-down': {

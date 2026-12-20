@@ -57,7 +57,7 @@ export const KidsVideo = ({ lang, label, panelClassName }: Props) => {
       <div className={`${panelClassName} mx-auto p-2 sm:p-3 ${wide ? "max-w-4xl" : "w-[min(100%,calc(78svh*9/16))]"}`}>
         <video
           key={src}
-          className={`w-full rounded-[1.5rem] bg-[#0b4fd6] ${wide ? "aspect-video" : "aspect-[9/16]"}`}
+          className={`w-full rounded-[20px] bg-[#0b4fd6] ${wide ? "aspect-video" : "aspect-[9/16]"}`}
           controls
           playsInline
           preload="none"

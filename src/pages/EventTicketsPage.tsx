@@ -35,11 +35,11 @@ const pageThemes = {
       "Choose your table or access pass for the 9 July awards night. Your ticket is emailed after verified payment.",
     heroImage: cyesHero,
     ticketImage: cyesTicketBg,
-    bg: "bg-[#f7f8f3]",
-    accent: "text-[#156D3B]",
-    button: "bg-[#156D3B] hover:bg-[#156D3B]/92",
-    glow: "from-[#156D3B]/18 via-[#1875D2]/10 to-[#FDBA11]/18",
-    card: "border-[#156D3B]/15",
+    bg: "bg-canvas",
+    accent: "text-cyes-green",
+    button: "bg-cyes-green hover:bg-cyes-green/92",
+    glow: "from-cyes-green/18 via-[#1875D2]/10 to-[#FDBA11]/18",
+    card: "border-cyes-green/15",
   },
   "panache-dor-awards-night": {
     eyebrow: "Panache D'or tickets",
@@ -48,11 +48,11 @@ const pageThemes = {
       "Choose your awards-night package for 11 July. Your official QR ticket is emailed after verified payment.",
     heroImage: panacheHero,
     ticketImage: panacheTicketBg,
-    bg: "bg-[#f4f3ef]",
-    accent: "text-[#8241B6]",
-    button: "bg-[#171411] hover:bg-[#171411]/92",
-    glow: "from-[#8241B6]/16 via-[#f4e93f]/12 to-[#171411]/10",
-    card: "border-[#8241B6]/15",
+    bg: "bg-canvas",
+    accent: "text-primary",
+    button: "bg-ink hover:bg-ink/92",
+    glow: "from-primary/16 via-[#f4e93f]/12 to-ink/10",
+    card: "border-primary/15",
   },
 };
 
@@ -73,9 +73,9 @@ const TicketPackageCard = ({
   <button
     type="button"
     onClick={onSelect}
-    className={`flex h-full flex-col rounded-[1.6rem] border bg-white p-5 text-left transition ${
+    className={`flex h-full flex-col rounded-[20px] border bg-white p-5 text-left transition ${
       selected
-        ? "border-[#171411] shadow-[0_18px_40px_rgba(17,16,14,0.12)]"
+        ? "border-ink shadow-[0_18px_40px_rgba(17,16,14,0.12)]"
         : "border-black/8 hover:-translate-y-0.5 hover:border-black/18"
     }`}
   >
@@ -86,16 +86,16 @@ const TicketPackageCard = ({
             ? "Single access"
             : `${ticketPackage.admit_count} people`}
         </p>
-        <h2 className="mt-3 font-sans text-2xl font-semibold tracking-[-0.05em] text-[#171411]">
+        <h2 className="mt-3 font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
           {ticketPackage.name}
         </h2>
       </div>
-      <span className="rounded-full bg-[#f8f2e8] px-3 py-1 font-sans text-sm font-semibold text-[#171411]">
+      <span className="rounded-full bg-raised px-3 py-1 font-sans text-sm font-semibold text-ink">
         {formatMoney(ticketPackage.price_xaf)}
       </span>
     </div>
 
-    <p className="mt-4 font-sans text-sm leading-relaxed text-[#171411]/66">
+    <p className="mt-4 font-sans text-sm leading-relaxed text-ink/66">
       {ticketPackage.description}
     </p>
 
@@ -103,7 +103,7 @@ const TicketPackageCard = ({
       {ticketPackage.benefits.map((benefit) => (
         <span
           key={benefit}
-          className="flex items-center gap-2 font-sans text-sm text-[#171411]/76"
+          className="flex items-center gap-2 font-sans text-sm text-ink/76"
         >
           <Check className="h-4 w-4 text-[#18a058]" />
           {benefit}
@@ -113,7 +113,7 @@ const TicketPackageCard = ({
 
     <span
       className={`mt-auto pt-6 font-sans text-sm font-semibold ${
-        selected ? "text-[#171411]" : "text-[#171411]/52"
+        selected ? "text-ink" : "text-ink/52"
       }`}
     >
       {selected ? "Selected package" : "Select package"}
@@ -221,7 +221,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
   };
 
   return (
-    <div className={`min-h-screen ${theme.bg} text-[#171411]`}>
+    <div className={`min-h-screen ${theme.bg} text-ink`}>
       <Header />
 
       <main className="px-6 pb-20 pt-28 md:px-10 md:pb-24 md:pt-32">
@@ -230,19 +230,19 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
             <p className={`font-sans text-xs font-semibold uppercase tracking-[0.24em] ${theme.accent}`}>
               {theme.eyebrow}
             </p>
-            <h1 className="mt-4 max-w-3xl font-sans text-[clamp(2.7rem,7vw,5.6rem)] font-semibold leading-[0.88] tracking-[-0.07em]">
+            <h1 className="mt-4 max-w-3xl font-sans text-[clamp(2.7rem,7vw,5.6rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
               {theme.headline}
             </h1>
-            <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-[#171411]/68">
+            <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-ink/68">
               {theme.description}
             </p>
 
             <div className="mt-7 flex flex-wrap gap-3">
-              <span className="inline-flex items-center rounded-full bg-white px-4 py-2 font-sans text-sm font-semibold text-[#171411]">
+              <span className="inline-flex items-center rounded-full bg-white px-4 py-2 font-sans text-sm font-semibold text-ink">
                 <CalendarDays className="mr-2 h-4 w-4" />
                 {payload?.event.event_date_label || "July 2026"}
               </span>
-              <span className="inline-flex items-center rounded-full bg-white px-4 py-2 font-sans text-sm font-semibold text-[#171411]">
+              <span className="inline-flex items-center rounded-full bg-white px-4 py-2 font-sans text-sm font-semibold text-ink">
                 <Ticket className="mr-2 h-4 w-4" />
                 QR ticket by email
               </span>
@@ -251,7 +251,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
 
           <div className="relative">
             <div className={`absolute inset-4 rounded-[2.4rem] bg-gradient-to-br ${theme.glow} blur-3xl`} />
-            <div className="relative overflow-hidden rounded-[2rem] border border-white/60 bg-white shadow-[0_24px_70px_rgba(17,16,14,0.14)]">
+            <div className="relative overflow-hidden rounded-[20px] border border-white/60 bg-white shadow-[0_24px_70px_rgba(17,16,14,0.14)]">
               <img
                 src={theme.heroImage}
                 alt={payload?.event.title || "Event tickets"}
@@ -276,23 +276,23 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
                 <p className={`font-sans text-xs font-semibold uppercase tracking-[0.22em] ${theme.accent}`}>
                   Choose your pass
                 </p>
-                <h2 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.05em]">
+                <h2 className="mt-2 font-sans text-3xl font-semibold tracking-[-0.025em]">
                   Ticket packages
                 </h2>
               </div>
               {payload ? (
-                <p className="font-sans text-sm text-[#171411]/58">
+                <p className="font-sans text-sm text-ink/58">
                   One payment creates one group QR pass.
                 </p>
               ) : null}
             </div>
 
             {isLoading ? (
-              <div className="mt-8 rounded-[1.6rem] border border-black/8 bg-white p-8 font-sans text-sm text-[#171411]/64">
+              <div className="mt-8 rounded-[20px] border border-black/8 bg-white p-8 font-sans text-sm text-ink/64">
                 Loading ticket packages...
               </div>
             ) : error && !payload ? (
-              <div className="mt-8 rounded-[1.6rem] border border-destructive/20 bg-destructive/10 p-8 font-sans text-sm text-destructive">
+              <div className="mt-8 rounded-[20px] border border-destructive/20 bg-destructive/10 p-8 font-sans text-sm text-destructive">
                 {error}
               </div>
             ) : (
@@ -310,7 +310,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
             )}
           </div>
 
-          <aside className={`rounded-[1.8rem] border ${theme.card} bg-white p-5 shadow-[0_18px_50px_rgba(17,16,14,0.08)] lg:sticky lg:top-24 lg:self-start`}>
+          <aside className={`rounded-[20px] border ${theme.card} bg-white p-5 shadow-soft lg:sticky lg:top-24 lg:self-start`}>
             <div className="overflow-hidden rounded-[1.2rem] border border-black/8">
               <img
                 src={theme.ticketImage}
@@ -318,10 +318,10 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
                 className="h-36 w-full object-cover"
               />
             </div>
-            <h2 className="mt-5 font-sans text-2xl font-semibold tracking-[-0.05em]">
+            <h2 className="mt-5 font-sans text-2xl font-semibold tracking-[-0.025em]">
               Buyer details
             </h2>
-            <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/62">
+            <p className="mt-2 font-sans text-sm leading-relaxed text-ink/62">
               The ticket PDF and download link will be sent to this email.
             </p>
 
@@ -361,7 +361,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
                   placeholder="+237..."
                 />
               </div>
-              <label className="flex items-start gap-3 rounded-2xl bg-[#f8f2e8] p-3 font-sans text-xs leading-relaxed text-[#171411]/66">
+              <label className="flex items-start gap-3 rounded-2xl bg-raised p-3 font-sans text-xs leading-relaxed text-ink/66">
                 <Checkbox
                   checked={whatsappConsent}
                   onCheckedChange={(checked) => setWhatsappConsent(Boolean(checked))}
@@ -373,7 +373,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
                 </span>
               </label>
 
-              <div className="rounded-2xl bg-[#171411] p-4 text-white">
+              <div className="rounded-2xl bg-ink p-4 text-white">
                 <div className="flex items-center justify-between gap-4">
                   <span className="font-sans text-sm text-white/70">Selected</span>
                   <span className="font-sans text-sm font-semibold">
@@ -410,19 +410,19 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
               </Button>
 
               {!paymentsConfigured && payload ? (
-                <p className="rounded-2xl bg-[#f8f2e8] px-4 py-3 font-sans text-sm text-[#171411]/68">
+                <p className="rounded-2xl bg-raised px-4 py-3 font-sans text-sm text-ink/68">
                   Ticket payment is being connected. Packages are visible, but
                   checkout is disabled for now.
                 </p>
               ) : null}
               {payload?.payment.demo_mode && demoPaymentAmount ? (
-                <p className="rounded-2xl bg-[#f8f2e8] px-4 py-3 font-sans text-sm text-[#171411]/68">
+                <p className="rounded-2xl bg-raised px-4 py-3 font-sans text-sm text-ink/68">
                   Demo checkout charges {formatMoney(demoPaymentAmount)} so you
                   can test the ticket flow safely.
                 </p>
               ) : null}
               {notice ? (
-                <p className="rounded-2xl bg-[#f8f2e8] px-4 py-3 font-sans text-sm text-[#171411]/68">
+                <p className="rounded-2xl bg-raised px-4 py-3 font-sans text-sm text-ink/68">
                   {notice}
                 </p>
               ) : null}
@@ -433,7 +433,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
               ) : null}
             </form>
 
-            <p className="mt-4 flex items-center font-sans text-xs text-[#171411]/54">
+            <p className="mt-4 flex items-center font-sans text-xs text-ink/54">
               <Mail className="mr-2 h-4 w-4" />
               Your QR ticket is emailed after payment verification.
             </p>

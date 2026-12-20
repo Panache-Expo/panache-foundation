@@ -9,7 +9,7 @@ import type { CiyesLang } from "@/lib/ciyes-home-content";
 // On phones the links fold into a menu; the Donate button always stays in the bar.
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#156D3B]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green";
 
 type Props = { lang: CiyesLang; onSwitchLang: () => void };
 
@@ -47,7 +47,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
   const linkClass = (to: string) => {
     const active = !to.includes("#") && location.pathname.startsWith(to);
     return `rounded-full px-3 py-2 font-sans text-sm font-semibold transition-colors ${
-      active ? "text-[#11100e]" : "text-[#11100e]/64 hover:text-[#11100e]"
+      active ? "text-ink" : "text-ink/64 hover:text-ink"
     } ${focusRing}`;
   };
 
@@ -56,7 +56,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
       <nav className="mx-auto flex h-16 max-w-full items-center gap-3 px-4 sm:px-8 lg:px-12" aria-label="Main">
         <Link to="/" className={`flex shrink-0 items-center gap-2.5 rounded-xl ${focusRing}`} aria-label={t.home}>
           <img src={ciyesMark} alt="" className="h-9 w-auto" />
-          <span className="font-sans text-lg font-semibold leading-none tracking-[-0.04em] text-[#11100e]">CIYES</span>
+          <span className="font-sans text-lg font-semibold leading-none tracking-[-0.04em] text-ink">CIYES</span>
         </Link>
 
         <ul className="ml-4 hidden items-center gap-0.5 xl:flex">
@@ -73,7 +73,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
           <button
             type="button"
             onClick={onSwitchLang}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 font-sans text-sm font-semibold text-[#11100e] transition-colors hover:bg-white ${focusRing}`}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white ${focusRing}`}
             aria-label={lang === "en" ? "Passer en français" : "Switch to English"}
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
@@ -82,13 +82,13 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
           <Link
             to="/#waitlist"
             onClick={(e) => onHashLink(e, "/#waitlist")}
-            className={`hidden h-10 items-center rounded-full bg-[#171411] px-4 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/90 md:inline-flex ${focusRing}`}
+            className={`hidden h-10 items-center rounded-[14px] bg-primary px-4 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/90 md:inline-flex ${focusRing}`}
           >
             {t.waitlist}
           </Link>
           <Link
             to="/donate"
-            className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFB200] px-4 font-sans text-sm font-bold text-[#171411] transition-colors hover:bg-[#f2a900] ${focusRing}`}
+            className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFB200] px-4 font-sans text-sm font-bold text-ink transition-colors hover:bg-[#f2a900] ${focusRing}`}
           >
             <Heart className="h-4 w-4" aria-hidden="true" />
             {t.donate}
@@ -96,7 +96,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-[#11100e] xl:hidden ${focusRing}`}
+            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-ink xl:hidden ${focusRing}`}
             aria-expanded={open}
             aria-controls="site-nav-menu"
             aria-label={open ? t.close : t.menu}
@@ -114,7 +114,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
                 <Link
                   to={link.to}
                   onClick={(e) => onHashLink(e, link.to)}
-                  className={`block rounded-lg py-3.5 font-sans text-base font-semibold text-[#11100e] ${focusRing}`}
+                  className={`block rounded-lg py-3.5 font-sans text-base font-semibold text-ink ${focusRing}`}
                 >
                   {link.label}
                 </Link>
@@ -124,7 +124,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
           <Link
             to="/#waitlist"
             onClick={(e) => onHashLink(e, "/#waitlist")}
-            className={`mt-3 flex h-12 items-center justify-center rounded-full bg-[#171411] font-sans text-sm font-semibold text-white md:hidden ${focusRing}`}
+            className={`mt-3 flex h-12 items-center justify-center rounded-[14px] bg-primary font-sans text-sm font-semibold text-white md:hidden ${focusRing}`}
           >
             {t.waitlist}
           </Link>

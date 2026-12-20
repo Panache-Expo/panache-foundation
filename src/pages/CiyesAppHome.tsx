@@ -32,10 +32,6 @@ import {
 } from "@/lib/ciyes-home-content";
 import { CIYES_DONATE_CONTENT } from "@/lib/ciyes-donate-content";
 
-// The CIYES app homepage, set in the Panache Foundation homepage's design language:
-// cool off-white page, near-black ink, Reckless Neue display lines mixed with Matter,
-// black pill buttons, white rounded panels and one dark panel that holds the main action.
-
 const WAITLIST_API_URL =
   import.meta.env.VITE_CIYES_WAITLIST_API_URL || "/api/ciyes-waitlist";
 
@@ -47,11 +43,11 @@ const PHONE_OPTIONS: { value: CiyesPhoneOs; label: string }[] = [
 ];
 
 const panel =
-  "rounded-[2rem] border border-black/8 bg-white/80 shadow-[0_18px_42px_rgba(17,16,14,0.06)]";
+  "rounded-[20px] border border-black/8 bg-white/80 shadow-soft";
 const displayHeading =
-  "font-display font-bold leading-[0.94] tracking-[-0.05em] text-[#11100e]";
+  "font-display font-bold leading-[1.06] tracking-[-0.025em] text-ink";
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-[#156D3B]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green";
 const focusRingDark =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]";
 const darkInput =
@@ -268,10 +264,10 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
         };
 
   return (
-    <div className="min-h-screen bg-[#eef2f6] text-[#14110f] selection:bg-[#156D3B]/20 selection:text-[#11100e]">
+    <div className="min-h-screen bg-canvas text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
       <SiteNav lang={lang} onSwitchLang={switchLang} />
       <main className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_14%_10%,rgba(21,109,59,0.07),transparent_24%),radial-gradient(circle_at_85%_16%,rgba(24,117,210,0.08),transparent_22%),linear-gradient(180deg,#f9fbfd_0%,#f4f6f9_48%,#edf1f5_100%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-canvas" />
 
         <div className="relative mx-auto w-full">
           <div className="max-w-full px-5 sm:px-14 lg:px-18">
@@ -279,30 +275,30 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
             <section className="relative pb-8 pt-8 sm:pb-10 lg:pt-12">
               <div className="relative grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-start">
                 <div className="max-w-[42rem] lg:pt-4">
-                  <h1 className="text-[#11100e]">
-                    <motion.span {...line(0)} className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[0.9] tracking-[-0.07em]">
+                  <h1 className="text-ink">
+                    <motion.span {...line(0)} className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                       {t.hero.headline[0]}
                     </motion.span>
-                    <motion.span {...line(1)} className="block font-display text-[clamp(3rem,6.4vw,5.8rem)] font-bold leading-[0.88] tracking-[-0.06em]">
+                    <motion.span {...line(1)} className="block font-display text-[clamp(3rem,6.4vw,5.8rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                       {t.hero.headline[1]}
                     </motion.span>
-                    <motion.span {...line(2)} className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[0.9] tracking-[-0.07em]">
+                    <motion.span {...line(2)} className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                       {t.hero.headline[2]}
                     </motion.span>
                   </h1>
 
-                  <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.04rem,1.9vw,1.32rem)] leading-[1.5] text-[#11100e]/72">
+                  <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.04rem,1.9vw,1.32rem)] leading-[1.5] text-ink/72">
                     {t.hero.text}
                   </p>
-                  <p className="mt-4 flex items-center gap-2 font-sans text-sm font-medium text-[#11100e]/60">
-                    <span className="h-2 w-2 rounded-full bg-[#156D3B]" aria-hidden="true" />
+                  <p className="mt-4 flex items-center gap-2 font-sans text-sm font-medium text-ink/60">
+                    <span className="h-2 w-2 rounded-full bg-cyes-green" aria-hidden="true" />
                     {t.hero.meta}
                   </p>
 
                   <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                     <Button
                       onClick={goToWaitlist}
-                      className={`h-12 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92 lg:hidden ${focusRing}`}
+                      className={`h-12 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/92 lg:hidden ${focusRing}`}
                     >
                       {t.hero.primary}
                       <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
@@ -310,7 +306,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                     <Button
                       variant="outline"
                       onClick={watchVideo}
-                      className={`h-12 rounded-full border-black/10 bg-white/80 px-6 font-sans text-sm font-semibold text-[#11100e] hover:bg-white ${focusRing}`}
+                      className={`h-12 rounded-full border-black/10 bg-white/80 px-6 font-sans text-sm font-semibold text-ink hover:bg-white ${focusRing}`}
                     >
                       <Play className="mr-2 h-4 w-4 text-[#CC2129]" aria-hidden="true" />
                       {t.hero.secondary}
@@ -322,7 +318,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                     <video
                       key={lang}
                       ref={videoRef}
-                      className="aspect-video w-full rounded-[1.5rem] bg-[#fbf8fa]"
+                      className="aspect-video w-full rounded-[20px] bg-[#fbf8fa]"
                       controls
                       playsInline
                       preload="none"
@@ -338,14 +334,14 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                   id="waitlist"
                   ref={waitlistRef}
                   aria-labelledby="waitlist-title"
-                  className="scroll-mt-24 rounded-[2rem] border border-black/8 bg-[#171411] px-6 py-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:px-8 md:py-8"
+                  className="scroll-mt-24 rounded-[20px] border border-black/8 bg-ink px-6 py-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:px-8 md:py-8"
                 >
                   {done ? (
                     <div className="flex min-h-[26rem] flex-col justify-center" role="status">
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]">
-                        <Check className="h-6 w-6 text-[#171411]" aria-hidden="true" />
+                        <Check className="h-6 w-6 text-ink" aria-hidden="true" />
                       </span>
-                      <h2 id="waitlist-title" className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[0.94] tracking-[-0.05em]">
+                      <h2 id="waitlist-title" className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                         {status === "already" ? t.waitlist.alreadyTitle : t.waitlist.successTitle}
                       </h2>
                       <p className="mt-3 max-w-[28rem] font-sans text-base leading-relaxed text-white/72">
@@ -355,7 +351,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                       <ol className="mt-6 divide-y divide-white/12 border-t border-white/12">
                         <li className="py-5">
                           <h3 className="flex items-center gap-3 font-sans text-lg font-semibold tracking-[-0.02em]">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-[#171411]" aria-hidden="true">1</span>
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-ink" aria-hidden="true">1</span>
                             {t.waitlist.shareStep.title}
                           </h3>
                           <blockquote className="mt-3 select-all rounded-[1rem] border border-white/10 bg-white/[0.06] px-4 py-3 font-sans text-sm leading-relaxed text-white/84">
@@ -367,7 +363,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => trackEvent("ciyes_waitlist_share", { method: "whatsapp", lang, already: status === "already" })}
-                              className={`inline-flex h-11 items-center justify-center rounded-full bg-white px-5 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white/92 ${focusRingDark}`}
+                              className={`inline-flex h-11 items-center justify-center rounded-full bg-white px-5 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white/92 ${focusRingDark}`}
                             >
                               <WhatsAppLogo className="mr-2 h-4 w-4 text-[#25D366]" />
                               {t.waitlist.shareStep.whatsapp}
@@ -388,7 +384,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                         </li>
                         <li className="pt-5">
                           <h3 className="flex items-center gap-3 font-sans text-lg font-semibold tracking-[-0.02em]">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-[#171411]" aria-hidden="true">2</span>
+                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-ink" aria-hidden="true">2</span>
                             {t.waitlist.channelStep.title}
                           </h3>
                           <p className="mt-2 font-sans text-sm leading-relaxed text-white/68">{t.waitlist.channelStep.text}</p>
@@ -408,7 +404,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                     </div>
                   ) : (
                     <>
-                      <h2 id="waitlist-title" className="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[0.94] tracking-[-0.05em]">
+                      <h2 id="waitlist-title" className="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                         {t.waitlist.title}
                       </h2>
                       <p className="mt-3 max-w-[28rem] font-sans text-sm leading-relaxed text-white/72 md:text-base">{t.waitlist.text}</p>
@@ -460,7 +456,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                                 />
                                 {errors.phone ? <p className="mt-1.5 font-sans text-sm text-[#ff9ea2]">{errors.phone}</p> : null}
                               </div>
-                              <Button type="submit" className={`h-12 w-full rounded-full bg-white font-sans text-sm font-semibold text-[#171411] hover:bg-white/92 ${focusRingDark}`}>
+                              <Button type="submit" className={`h-12 w-full rounded-full bg-white font-sans text-sm font-semibold text-ink hover:bg-white/92 ${focusRingDark}`}>
                                 {t.waitlist.steps.next}
                                 <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                               </Button>
@@ -472,7 +468,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               {ROLES.map((value) => {
                                 const active = role === value;
                                 return (
-                                  <button key={value} type="button" onClick={() => pickRole(value)} aria-pressed={active} className={`min-h-[3.25rem] rounded-[1rem] border px-4 py-3 text-left font-sans text-base font-semibold transition-colors ${focusRingDark} ${active ? "border-white bg-white text-[#171411]" : "border-white/12 bg-white/[0.04] text-white/86 hover:border-white/30"}`}>
+                                  <button key={value} type="button" onClick={() => pickRole(value)} aria-pressed={active} className={`min-h-[3.25rem] rounded-[1rem] border px-4 py-3 text-left font-sans text-base font-semibold transition-colors ${focusRingDark} ${active ? "border-white bg-white text-ink" : "border-white/12 bg-white/[0.04] text-white/86 hover:border-white/30"}`}>
                                     {t.waitlist.roles[value]}
                                   </button>
                                 );
@@ -488,7 +484,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                                 {PHONE_OPTIONS.map((option) => {
                                   const active = phoneOs === option.value;
                                   return (
-                                    <button key={option.value} type="button" onClick={() => setPhoneOs(active ? null : option.value)} aria-pressed={active} className={`h-14 rounded-[1rem] border px-4 font-sans text-base font-semibold transition-colors ${focusRingDark} ${active ? "border-white bg-white text-[#171411]" : "border-white/12 bg-white/[0.04] text-white/86 hover:border-white/30"}`}>
+                                    <button key={option.value} type="button" onClick={() => setPhoneOs(active ? null : option.value)} aria-pressed={active} className={`h-14 rounded-[1rem] border px-4 font-sans text-base font-semibold transition-colors ${focusRingDark} ${active ? "border-white bg-white text-ink" : "border-white/12 bg-white/[0.04] text-white/86 hover:border-white/30"}`}>
                                       {option.label}
                                     </button>
                                   );
@@ -510,7 +506,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               <Button
                                 type="submit"
                                 disabled={status === "sending"}
-                                className={`mt-5 h-12 w-full rounded-full bg-white font-sans text-sm font-semibold text-[#171411] hover:bg-white/92 ${focusRingDark}`}
+                                className={`mt-5 h-12 w-full rounded-full bg-white font-sans text-sm font-semibold text-ink hover:bg-white/92 ${focusRingDark}`}
                               >
                                 {status === "sending" ? t.waitlist.sending : t.waitlist.submit}
                                 {status === "sending" ? null : <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />}
@@ -532,13 +528,13 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                 {t.hero.pillars.map((pillar, i) => (
                   <div
                     key={pillar.title}
-                    className="rounded-[1.45rem] border border-black/8 bg-white/72 px-4 py-4 shadow-[0_14px_30px_rgba(17,16,14,0.05)]"
+                    className="rounded-[1.45rem] border border-black/8 bg-white/72 px-4 py-4 shadow-soft"
                   >
-                    <p className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[-0.03em] text-[#11100e]">
+                    <p className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[-0.03em] text-ink">
                       <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: DOTS[i] }} aria-hidden="true" />
                       {pillar.title}
                     </p>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#11100e]/64">{pillar.text}</p>
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">{pillar.text}</p>
                   </div>
                 ))}
               </div>
@@ -546,8 +542,8 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
 
             {/* The problem, set like the Foundation's mission band */}
             <section className="py-12 sm:py-16">
-              <div className="rounded-[2.4rem] border border-black/8 bg-[#171411] px-6 py-10 text-white shadow-[0_26px_70px_rgba(17,16,14,0.14)] md:px-12 md:py-14">
-                <h2 className="text-center font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-bold leading-[0.94] tracking-[-0.05em]">
+              <div className="rounded-[2.4rem] border border-black/8 bg-ink px-6 py-10 text-white shadow-[0_26px_70px_rgba(17,16,14,0.14)] md:px-12 md:py-14">
+                <h2 className="text-center font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-bold leading-[1.06] tracking-[-0.025em]">
                   {t.problem.title}
                 </h2>
                 <div className="mx-auto mt-10 grid max-w-5xl gap-x-12 md:grid-cols-2">
@@ -566,15 +562,15 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
               <div className="grid gap-10 lg:grid-cols-[0.82fr,1.18fr] lg:items-start">
                 <div className="lg:sticky lg:top-10">
                   <h2 className={`${displayHeading} text-[clamp(2.1rem,4vw,3.8rem)]`}>{t.features.title}</h2>
-                  <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-[#11100e]/70">{t.features.text}</p>
+                  <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-ink/70">{t.features.text}</p>
                 </div>
                 <ul className={`${panel} divide-y divide-black/8`}>
                   {t.features.items.map((item, i) => (
                     <li key={item.title} className="flex gap-4 px-6 py-5 sm:px-8 sm:py-6">
                       <span className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: DOTS[i % DOTS.length] }} aria-hidden="true" />
                       <div>
-                        <h3 className="font-sans text-lg font-semibold tracking-[-0.03em] text-[#11100e] sm:text-xl">{item.title}</h3>
-                        <p className="mt-1.5 max-w-[38rem] font-sans text-[0.98rem] leading-relaxed text-[#11100e]/68">{item.text}</p>
+                        <h3 className="font-sans text-lg font-semibold tracking-[-0.03em] text-ink sm:text-xl">{item.title}</h3>
+                        <p className="mt-1.5 max-w-[38rem] font-sans text-[0.98rem] leading-relaxed text-ink/68">{item.text}</p>
                       </div>
                     </li>
                   ))}
@@ -586,15 +582,15 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
             <section className="py-12 sm:py-16">
               <div className="grid gap-6 lg:grid-cols-2">
                 <article className={`${panel} relative overflow-hidden p-7 md:p-9`}>
-                  <div className="absolute inset-x-6 top-0 h-24 rounded-b-[1.75rem] bg-gradient-to-b from-[#156D3B]/14 to-[#1875D2]/10 opacity-90" aria-hidden="true" />
+                  <div className="absolute inset-x-6 top-0 h-24 rounded-b-[1.75rem] bg-gradient-to-b from-cyes-green/14 to-[#1875D2]/10 opacity-90" aria-hidden="true" />
                   <div className="relative">
-                    <h2 className="font-sans text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[0.9] tracking-[-0.07em] text-[#11100e]">{t.who.title}</h2>
-                    <p className="mt-3 max-w-[28rem] font-sans text-sm font-medium leading-snug text-[#11100e]/70 sm:text-base">{t.who.text}</p>
+                    <h2 className="font-sans text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">{t.who.title}</h2>
+                    <p className="mt-3 max-w-[28rem] font-sans text-sm font-medium leading-snug text-ink/70 sm:text-base">{t.who.text}</p>
                     <ul className="mt-6 divide-y divide-black/8 border-t border-black/8">
                       {t.who.items.map((item) => (
                         <li key={item.title} className="flex flex-col gap-0.5 py-3.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-                          <span className="font-sans text-base font-semibold tracking-[-0.02em] text-[#11100e]">{item.title}</span>
-                          <span className="font-sans text-sm text-[#11100e]/66 sm:text-right">{item.text}</span>
+                          <span className="font-sans text-base font-semibold tracking-[-0.02em] text-ink">{item.title}</span>
+                          <span className="font-sans text-sm text-ink/66 sm:text-right">{item.text}</span>
                         </li>
                       ))}
                     </ul>
@@ -603,13 +599,13 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                 <article className={`${panel} relative overflow-hidden p-7 md:p-9`}>
                   <div className="absolute inset-x-6 top-0 h-24 rounded-b-[1.75rem] bg-gradient-to-b from-[#E7B008]/22 to-[#CC2129]/8 opacity-90" aria-hidden="true" />
                   <div className="relative">
-                    <h2 className="font-sans text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[0.9] tracking-[-0.07em] text-[#11100e]">{t.soon.title}</h2>
-                    <p className="mt-3 max-w-[28rem] font-sans text-sm font-medium leading-snug text-[#11100e]/70 sm:text-base">{t.soon.text}</p>
+                    <h2 className="font-sans text-[clamp(2.2rem,4.4vw,3.6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">{t.soon.title}</h2>
+                    <p className="mt-3 max-w-[28rem] font-sans text-sm font-medium leading-snug text-ink/70 sm:text-base">{t.soon.text}</p>
                     <ul className="mt-6 divide-y divide-black/8 border-t border-black/8">
                       {t.soon.items.map((item) => (
                         <li key={item} className="flex items-center justify-between gap-4 py-3.5">
-                          <span className="font-sans text-base font-semibold tracking-[-0.02em] text-[#11100e]">{item}</span>
-                          <span className="shrink-0 rounded-full border border-black/10 px-2.5 py-0.5 font-sans text-xs font-semibold text-[#11100e]/60">{t.soon.badge}</span>
+                          <span className="font-sans text-base font-semibold tracking-[-0.02em] text-ink">{item}</span>
+                          <span className="shrink-0 rounded-full border border-black/10 px-2.5 py-0.5 font-sans text-xs font-semibold text-ink/60">{t.soon.badge}</span>
                         </li>
                       ))}
                     </ul>
@@ -622,23 +618,23 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
             <section id="pricing" className="scroll-mt-20 py-12 sm:py-16">
               <div className="mx-auto max-w-3xl text-center">
                 <h2 className={`${displayHeading} text-[clamp(2.1rem,4.4vw,4.2rem)]`}>{t.pricing.title}</h2>
-                <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-[#11100e]/70 sm:text-base">{t.pricing.text}</p>
+                <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-ink/70 sm:text-base">{t.pricing.text}</p>
               </div>
               <div className="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-[0.85fr,1.15fr]">
                 <div className={`${panel} flex flex-col p-7 md:p-8`}>
-                  <h3 className="font-display text-3xl font-bold tracking-[-0.04em] text-[#11100e]">{t.pricing.free.name}</h3>
-                  <p className="mt-4 font-sans text-[2.6rem] font-semibold leading-none tracking-[-0.05em] text-[#11100e]">{t.pricing.free.price}</p>
+                  <h3 className="font-display text-3xl font-bold tracking-[-0.04em] text-ink">{t.pricing.free.name}</h3>
+                  <p className="mt-4 font-sans text-[2.6rem] font-semibold leading-none tracking-[-0.025em] text-ink">{t.pricing.free.price}</p>
                   <ul className="mt-7 space-y-3 border-t border-black/8 pt-6">
                     {t.pricing.free.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 font-sans text-[0.98rem] text-[#11100e]/80">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#156D3B]" aria-hidden="true" />
+                      <li key={item} className="flex items-start gap-3 font-sans text-[0.98rem] text-ink/80">
+                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyes-green" aria-hidden="true" />
                         {item}
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-[2rem] border border-black/8 bg-[#171411] p-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:p-8">
+                <div className="rounded-[20px] border border-black/8 bg-ink p-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:p-8">
                   <div className="flex flex-wrap items-center gap-3">
                     <h3 className="font-display text-3xl font-bold tracking-[-0.04em]">{t.pricing.pro.name}</h3>
                     <span className="rounded-full border border-white/16 px-3 py-1 font-sans text-xs font-semibold text-white/80">{t.pricing.pro.badge}</span>
@@ -657,7 +653,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                       </li>
                     ))}
                   </ul>
-                  <p className="mt-7 inline-flex rounded-full bg-[#FFB200] px-3 py-1 font-sans text-xs font-bold text-[#171411]">{t.pricing.early.label}</p>
+                  <p className="mt-7 inline-flex rounded-full bg-[#FFB200] px-3 py-1 font-sans text-xs font-bold text-ink">{t.pricing.early.label}</p>
                   <table className="mt-3 w-full border-t border-white/12 font-sans">
                     <tbody>
                       {CIYES_PRO_PLANS.map((plan) => (
@@ -672,7 +668,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                           </td>
                           <td className="w-px whitespace-nowrap py-4 text-right">
                             {plan.freeMonths ? (
-                              <span className="rounded-full bg-[#FFB200] px-2.5 py-1 text-xs font-bold text-[#171411]">{t.pricing.freeMonths(plan.freeMonths)}</span>
+                              <span className="rounded-full bg-[#FFB200] px-2.5 py-1 text-xs font-bold text-ink">{t.pricing.freeMonths(plan.freeMonths)}</span>
                             ) : null}
                           </td>
                         </tr>
@@ -683,7 +679,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                   <button
                     type="button"
                     onClick={goToWaitlist}
-                    className="mt-5 inline-flex h-11 items-center rounded-full bg-white px-5 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-white/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]"
+                    className="mt-5 inline-flex h-11 items-center rounded-full bg-white px-5 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]"
                   >
                     {t.pricing.cta}
                     <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
@@ -700,8 +696,8 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                   <Accordion type="single" collapsible>
                     {t.faq.items.map((item, i) => (
                       <AccordionItem key={item.q} value={`q${i}`} className={i === t.faq.items.length - 1 ? "border-b-0" : "border-black/8"}>
-                        <AccordionTrigger className="text-left font-sans text-base font-semibold text-[#11100e] hover:no-underline">{item.q}</AccordionTrigger>
-                        <AccordionContent className="font-sans text-[0.98rem] leading-relaxed text-[#11100e]/70">{item.a}</AccordionContent>
+                        <AccordionTrigger className="text-left font-sans text-base font-semibold text-ink hover:no-underline">{item.q}</AccordionTrigger>
+                        <AccordionContent className="font-sans text-[0.98rem] leading-relaxed text-ink/70">{item.a}</AccordionContent>
                       </AccordionItem>
                     ))}
                   </Accordion>
@@ -713,16 +709,16 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
             <section className="py-12 sm:py-16">
               <div className="mx-auto max-w-3xl text-center">
                 <h2 className={`${displayHeading} text-[clamp(2.1rem,4.4vw,4.2rem)]`}>{t.foundation.title}</h2>
-                <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-[#11100e]/70 sm:text-base">{t.foundation.text}</p>
+                <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-ink/70 sm:text-base">{t.foundation.text}</p>
               </div>
               {/* This year's community project, above the Foundation's cards */}
-              <div className="mt-12 flex flex-col gap-5 rounded-[2rem] border border-[#FFB200]/40 bg-[#FFB200]/[0.14] p-7 sm:flex-row sm:items-center sm:justify-between md:p-8">
+              <div className="mt-12 flex flex-col gap-5 rounded-[20px] border border-[#FFB200]/40 bg-[#FFB200]/[0.14] p-7 sm:flex-row sm:items-center sm:justify-between md:p-8">
                 <div className="max-w-[40rem]">
-                  <h3 className="font-display text-[clamp(1.7rem,3.2vw,2.5rem)] font-bold leading-[0.98] tracking-[-0.04em] text-[#11100e]">{donateBand.title}</h3>
-                  <p className="mt-2 font-sans text-[0.98rem] leading-relaxed text-[#11100e]/72">{donateBand.text}</p>
+                  <h3 className="font-display text-[clamp(1.7rem,3.2vw,2.5rem)] font-bold leading-[1.06] tracking-[-0.04em] text-ink">{donateBand.title}</h3>
+                  <p className="mt-2 font-sans text-[0.98rem] leading-relaxed text-ink/72">{donateBand.text}</p>
                 </div>
                 <Link to="/donate" className={`inline-flex shrink-0 rounded-full ${focusRing}`}>
-                  <span className="inline-flex h-12 items-center rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/92">
+                  <span className="inline-flex h-12 items-center rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92">
                     {donateBand.cta}
                     <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                   </span>
@@ -733,11 +729,11 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                   <article key={card.to} className={`${panel} relative overflow-hidden p-7`}>
                     <div className={`absolute inset-x-6 top-0 h-24 rounded-b-[1.75rem] bg-gradient-to-b ${card.accent} opacity-90`} aria-hidden="true" />
                     <div className="relative">
-                      <h3 className="mt-2 font-sans text-[clamp(2.2rem,4.8vw,4.1rem)] font-semibold leading-[0.9] tracking-[-0.07em] text-[#11100e]">{card.title}</h3>
-                      <p className="mt-2 max-w-[24rem] font-sans text-[0.84rem] font-medium leading-snug text-[#11100e]/70 sm:text-sm">{card.meta}</p>
-                      <p className="mt-5 max-w-[30rem] font-sans text-sm leading-relaxed text-[#11100e]/74 sm:text-[0.98rem]">{card.text}</p>
+                      <h3 className="mt-2 font-sans text-[clamp(2.2rem,4.8vw,4.1rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">{card.title}</h3>
+                      <p className="mt-2 max-w-[24rem] font-sans text-[0.84rem] font-medium leading-snug text-ink/70 sm:text-sm">{card.meta}</p>
+                      <p className="mt-5 max-w-[30rem] font-sans text-sm leading-relaxed text-ink/74 sm:text-[0.98rem]">{card.text}</p>
                       <Link to={card.to} className={`mt-6 inline-flex rounded-full ${focusRing}`}>
-                        <span className="inline-flex h-11 items-center rounded-full bg-[#171411] px-5 font-sans text-sm font-semibold text-white transition-colors hover:bg-[#171411]/92">
+                        <span className="inline-flex h-11 items-center rounded-[14px] bg-primary px-5 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92">
                           {card.cta}
                           <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                         </span>
@@ -747,7 +743,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                 ))}
               </div>
               <p className="mt-8 text-center">
-                <Link to="/foundation" className={`inline-flex items-center rounded-full font-sans text-sm font-semibold text-[#11100e] underline decoration-black/20 underline-offset-4 hover:decoration-black/60 ${focusRing}`}>
+                <Link to="/foundation" className={`inline-flex items-center rounded-full font-sans text-sm font-semibold text-ink underline decoration-black/20 underline-offset-4 hover:decoration-black/60 ${focusRing}`}>
                   {t.foundation.about}
                   <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                 </Link>
@@ -764,7 +760,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
         <div className="fixed bottom-5 left-4 right-[5.25rem] z-40 lg:hidden">
           <Button
             onClick={goToWaitlist}
-            className="h-12 w-full rounded-full bg-[#171411] font-sans text-sm font-semibold text-white shadow-[0_18px_40px_rgba(17,16,14,0.35)] hover:bg-[#171411]/92"
+            className="h-12 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white shadow-[0_18px_40px_rgba(17,16,14,0.35)] hover:bg-primary/90"
           >
             {t.nav.waitlist}
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />

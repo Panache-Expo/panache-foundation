@@ -161,7 +161,7 @@ export const Panache360RegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -199,12 +199,12 @@ export const Panache360RegisterPage = () => {
             footer={
               <div className="rounded-[1.25rem] border border-black/10 bg-white/72 px-4 py-4">
                 <div className="flex items-start gap-3">
-                  <Sparkles className="mt-0.5 h-4 w-4 text-[#8241B6]" />
+                  <Sparkles className="mt-0.5 h-4 w-4 text-primary" />
                   <div>
-                    <p className="font-sans text-sm font-semibold text-[#171411]">
+                    <p className="font-sans text-sm font-semibold text-ink">
                       After you submit
                     </p>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-[#171411]/64">
+                    <p className="mt-1 font-sans text-sm leading-relaxed text-ink/64">
                       Your application is saved first, then you are redirected to
                       WhatsApp.
                     </p>
@@ -229,13 +229,13 @@ export const Panache360RegisterPage = () => {
           ) : (
             <ExpoSurface>
               <div className="mb-8">
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Competition form
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Save your application.
                 </h2>
-                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-ink/68">
                   Complete the essentials below. We&apos;ll store your profile first
                   and then route you into WhatsApp.
                 </p>
@@ -243,42 +243,42 @@ export const Panache360RegisterPage = () => {
 
               <form ref={formRef} className="space-y-8" onSubmit={handleSubmit}>
                 <div>
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#171411]/44">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
                     Personal details
                   </p>
                   <div className="mt-5 grid gap-6 md:grid-cols-2">
                     <div>
-                      <Label htmlFor="firstName" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="firstName" className="font-sans text-sm font-semibold text-ink">
                         First Name
                       </Label>
                       <Input id="firstName" name="firstName" className={expoInputClasses} placeholder="Your first name" required />
                     </div>
                     <div>
-                      <Label htmlFor="lastName" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="lastName" className="font-sans text-sm font-semibold text-ink">
                         Last Name
                       </Label>
                       <Input id="lastName" name="lastName" className={expoInputClasses} placeholder="Your last name" required />
                     </div>
                     <div>
-                      <Label htmlFor="email" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="email" className="font-sans text-sm font-semibold text-ink">
                         Email Address
                       </Label>
                       <Input id="email" name="email" type="email" className={expoInputClasses} placeholder="your.email@example.com" required />
                     </div>
                     <div>
-                      <Label htmlFor="phone" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="phone" className="font-sans text-sm font-semibold text-ink">
                         WhatsApp Number
                       </Label>
                       <Input id="phone" name="phone" type="tel" className={expoInputClasses} placeholder="WhatsApp number e.g. +237 6XX XXX XXX" required />
                     </div>
                     <div>
-                      <Label htmlFor="city" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="city" className="font-sans text-sm font-semibold text-ink">
                         City
                       </Label>
                       <Input id="city" name="city" className={expoInputClasses} placeholder="Buea" required />
                     </div>
                     <div>
-                      <Label htmlFor="country" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="country" className="font-sans text-sm font-semibold text-ink">
                         Country
                       </Label>
                       <Input id="country" name="country" className={expoInputClasses} placeholder="Cameroon" required />
@@ -287,12 +287,12 @@ export const Panache360RegisterPage = () => {
                 </div>
 
                 <div className="border-t border-black/8 pt-8">
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#171411]/44">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
                     Competition profile
                   </p>
                   <div className="mt-5 grid gap-6 md:grid-cols-2">
                     <div>
-                      <Label className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label className="font-sans text-sm font-semibold text-ink">
                         Competition Category
                       </Label>
                       <Select value={selectedCategory} onValueChange={setSelectedCategory}>
@@ -309,7 +309,7 @@ export const Panache360RegisterPage = () => {
                       </Select>
                     </div>
                     <div>
-                      <Label htmlFor="currentRole" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="currentRole" className="font-sans text-sm font-semibold text-ink">
                         Current Role
                       </Label>
                       <Input
@@ -320,7 +320,7 @@ export const Panache360RegisterPage = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="yearsExperience" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="yearsExperience" className="font-sans text-sm font-semibold text-ink">
                         Years of Experience
                       </Label>
                       <Input
@@ -333,7 +333,7 @@ export const Panache360RegisterPage = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="instagramHandle" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="instagramHandle" className="font-sans text-sm font-semibold text-ink">
                         Instagram Handle
                       </Label>
                       <Input
@@ -344,7 +344,7 @@ export const Panache360RegisterPage = () => {
                       />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="portfolioUrl" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="portfolioUrl" className="font-sans text-sm font-semibold text-ink">
                         Portfolio / Work Link
                       </Label>
                       <Input
@@ -359,12 +359,12 @@ export const Panache360RegisterPage = () => {
                 </div>
 
                 <div className="border-t border-black/8 pt-8">
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#171411]/44">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
                     Creative statement
                   </p>
                   <div className="mt-5 space-y-6">
                     <div>
-                      <Label htmlFor="motivation" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="motivation" className="font-sans text-sm font-semibold text-ink">
                         Why do you want to compete?
                       </Label>
                       <Textarea
@@ -376,7 +376,7 @@ export const Panache360RegisterPage = () => {
                       />
                     </div>
                     <div>
-                      <Label htmlFor="details" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="details" className="font-sans text-sm font-semibold text-ink">
                         Additional Details
                       </Label>
                       <Textarea
@@ -398,7 +398,7 @@ export const Panache360RegisterPage = () => {
                       checked={agreedToTerms}
                       onCheckedChange={(checked) => setAgreedToTerms(checked === true)}
                     />
-                    <Label htmlFor="terms" className="font-sans text-sm leading-6 text-[#171411]/72">
+                    <Label htmlFor="terms" className="font-sans text-sm leading-6 text-ink/72">
                       I confirm that the information provided is accurate and I understand that registration continues in WhatsApp after this form is submitted.
                     </Label>
                   </div>
@@ -410,21 +410,21 @@ export const Panache360RegisterPage = () => {
                       checked={newsletterSubscription}
                       onCheckedChange={(checked) => setNewsletterSubscription(checked === true)}
                     />
-                    <Label htmlFor="newsletter" className="font-sans text-sm leading-6 text-[#171411]/72">
+                    <Label htmlFor="newsletter" className="font-sans text-sm leading-6 text-ink/72">
                       Keep me updated about Panache Expo announcements and competition information.
                     </Label>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-black/8 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="font-sans text-sm text-[#171411]/56">
+                  <p className="font-sans text-sm text-ink/56">
                     Saved applications immediately continue in WhatsApp.
                   </p>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button
                       type="submit"
                       size="lg"
-                      className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-[#171411]/92"
+                      className="h-12 rounded-full bg-ink px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-ink/92"
                       disabled={
                         submitCompetitionApplication.isPending || isFinalizingSubmission
                       }
@@ -437,7 +437,7 @@ export const Panache360RegisterPage = () => {
                       asChild
                       size="lg"
                       variant="outline"
-                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-ink hover:bg-white"
                     >
                       <a href={paymentSettings.postSubmitHref} target="_blank" rel="noopener noreferrer">
                         {paymentSettings.ctaLabel}

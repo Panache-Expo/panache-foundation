@@ -71,7 +71,7 @@ const cyesOfficialSponsors = [
     name: "Prime Ventures Holdings Ltd",
     logo: primeVenturesLogo,
     role: "Official CYES sponsor",
-    className: "bg-[#f7f8f3]",
+    className: "bg-canvas",
     imageClassName: "max-h-[9rem] px-5",
   },
 ];
@@ -121,13 +121,13 @@ export const SponsorsMarquee = ({
   const activeSponsors = isCyesVariant ? cyesSponsors : panacheSponsors;
   const sponsorsLoop = [...activeSponsors, ...activeSponsors];
   const sectionBackgroundClassName = isCyesVariant
-    ? "bg-[#f7f8f3]"
+    ? "bg-canvas"
     : "bg-accent";
   const fadeGradientClassName = isCyesVariant
-    ? "from-[#f7f8f3] to-transparent"
+    ? "from-canvas to-transparent"
     : "from-muted/30 to-transparent";
   const sponsorCardClassName = isCyesVariant
-    ? "bg-white/88 shadow-[0_16px_36px_rgba(17,16,14,0.07)]"
+    ? "bg-white/88 shadow-soft"
     : "bg-white";
 
   useEffect(() => {
@@ -200,17 +200,17 @@ export const SponsorsMarquee = ({
       ) : null} */}
       <div className="mx-auto mb-14 flex max-w-7xl flex-col gap-8 px-6 md:mb-16 md:flex-row md:items-start md:justify-between md:gap-16">
         <div className="max-w-[34rem]">
-          <h2 className="text-[#11100e]">
-            <span className="block font-sans text-[clamp(3rem,7vw,4.75rem)] font-semibold leading-[0.92] tracking-[-0.05em]">
+          <h2 className="text-ink">
+            <span className="block font-sans text-[clamp(3rem,7vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
               Sponsors
             </span>
-            <span className="block font-display text-[clamp(3.1rem,7.2vw,5rem)] font-bold leading-[0.88] tracking-[-0.045em]">
+            <span className="block font-display text-[clamp(3.1rem,7.2vw,5rem)] font-bold leading-[1.06] tracking-[-0.045em]">
               &amp; Partners
             </span>
           </h2>
         </div>
 
-        <p className="max-w-[34rem] font-sans text-[clamp(1.35rem,2.8vw,2rem)] font-medium leading-[1.2] tracking-[-0.03em] text-[#11100e] md:pt-2">
+        <p className="max-w-[34rem] font-sans text-[clamp(1.35rem,2.8vw,2rem)] font-medium leading-[1.2] tracking-[-0.03em] text-ink md:pt-2">
           {isCyesVariant
             ? "Proudly supported by organizations championing youth entrepreneurship, civic leadership, and event visibility."
             : "Proudly supported by leading organizations championing beauty, fashion, and youth empowerment."}
@@ -219,16 +219,16 @@ export const SponsorsMarquee = ({
 
       {isCyesVariant ? (
         <div className="mx-auto mb-12 max-w-7xl px-6">
-          <div className="rounded-[2.2rem] border border-black/8 bg-white/78 px-5 py-6 shadow-[0_18px_40px_rgba(17,16,14,0.06)] backdrop-blur-sm md:px-7 md:py-7">
+          <div className="rounded-[2.2rem] border border-black/8 bg-white/78 px-5 py-6 shadow-soft backdrop-blur-sm md:px-7 md:py-7">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
               <div className="max-w-[28rem]">
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#156D3B]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-cyes-green">
                   Official CYES Sponsor
                 </p>
-                <h3 className="mt-3 font-sans text-[clamp(1.9rem,3vw,2.8rem)] font-semibold leading-[0.96] tracking-[-0.05em] text-[#11100e]">
+                <h3 className="mt-3 font-sans text-[clamp(1.9rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Prime Ventures Holdings Ltd is backing the CYES 2026 experience.
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-[#11100e]/68 md:text-base">
+                <p className="mt-3 font-sans text-sm leading-relaxed text-ink/68 md:text-base">
                   Their support helps strengthen the summit, awards visibility,
                   and youth entrepreneurship platform.
                 </p>
@@ -238,7 +238,7 @@ export const SponsorsMarquee = ({
                 {cyesOfficialSponsors.map((sponsor) => (
                   <div
                     key={sponsor.name}
-                    className="overflow-hidden rounded-[1.65rem] border border-black/8 bg-[#f8f5ef] shadow-[0_16px_32px_rgba(17,16,14,0.06)]"
+                    className="overflow-hidden rounded-[20px] border border-black/8 bg-[#f8f5ef] shadow-soft"
                   >
                     <div
                       className={`flex min-h-[15rem] items-center justify-center ${sponsor.className}`}
@@ -251,10 +251,10 @@ export const SponsorsMarquee = ({
                     </div>
 
                     <div className="border-t border-black/6 bg-white/88 px-4 py-4">
-                      <p className="font-sans text-sm font-semibold tracking-[-0.03em] text-[#11100e]">
+                      <p className="font-sans text-sm font-semibold tracking-[-0.03em] text-ink">
                         {sponsor.name}
                       </p>
-                      <p className="mt-1 font-sans text-sm leading-relaxed text-[#11100e]/62">
+                      <p className="mt-1 font-sans text-sm leading-relaxed text-ink/62">
                         {sponsor.role}
                       </p>
                     </div>
@@ -268,20 +268,20 @@ export const SponsorsMarquee = ({
 
       {!isCyesVariant ? (
         <div className="mx-auto mb-12 max-w-7xl px-6">
-          <div className="rounded-[2.2rem] border border-black/8 bg-white/78 px-5 py-6 shadow-[0_18px_40px_rgba(17,16,14,0.06)] backdrop-blur-sm md:px-7 md:py-7">
+          <div className="rounded-[2.2rem] border border-black/8 bg-white/78 px-5 py-6 shadow-soft backdrop-blur-sm md:px-7 md:py-7">
             <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
               <div className="max-w-[28rem]">
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-primary">
                   Official Panache Expo Sponsors
                 </p>
-                <h3 className="mt-3 font-sans text-[clamp(1.9rem,3vw,2.8rem)] font-semibold leading-[0.96] tracking-[-0.05em] text-[#11100e]">
+                <h3 className="mt-3 font-sans text-[clamp(1.9rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   The brands directly backing the Panache Expo 2026 experience.
                 </h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed text-[#11100e]/68 md:text-base">
+                <p className="mt-3 font-sans text-sm leading-relaxed text-ink/68 md:text-base">
                   These are the official sponsor brands helping fund visibility,
                   presentation quality, and the wider experience around Panache Expo.
                 </p>
-                <p className="mt-3 max-w-[24rem] font-sans text-sm leading-relaxed text-[#11100e]/58">
+                <p className="mt-3 max-w-[24rem] font-sans text-sm leading-relaxed text-ink/58">
                   Their support stretches across audience experience, brand
                   presence, and the kind of polish the event wants to be known for.
                 </p>
@@ -291,7 +291,7 @@ export const SponsorsMarquee = ({
                 {panacheOfficialSponsors.map((sponsor) => (
                   <div
                     key={sponsor.name}
-                    className="overflow-hidden rounded-[1.65rem] border border-black/8 bg-[#f8f5ef] shadow-[0_16px_32px_rgba(17,16,14,0.06)]"
+                    className="overflow-hidden rounded-[20px] border border-black/8 bg-[#f8f5ef] shadow-soft"
                   >
                     <div
                       className={`flex min-h-[15rem] items-center justify-center  ${sponsor.className}`}
@@ -304,10 +304,10 @@ export const SponsorsMarquee = ({
                     </div>
 
                     <div className="border-t border-black/6 bg-white/88 px-4 py-4">
-                      <p className="font-sans text-sm font-semibold tracking-[-0.03em] text-[#11100e]">
+                      <p className="font-sans text-sm font-semibold tracking-[-0.03em] text-ink">
                         {sponsor.name}
                       </p>
-                      <p className="mt-1 font-sans text-sm leading-relaxed text-[#11100e]/62">
+                      <p className="mt-1 font-sans text-sm leading-relaxed text-ink/62">
                         {sponsor.role}
                       </p>
                     </div>

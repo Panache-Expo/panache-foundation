@@ -55,7 +55,7 @@ const valuePoints = [
 
 export const WorkshopsPage = () => {
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -84,10 +84,10 @@ export const WorkshopsPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.82fr,1.18fr] lg:items-start">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Why these sessions matter
                 </p>
-                <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Skill feels different when the room is built for practice.
                 </h2>
               </div>
@@ -96,9 +96,9 @@ export const WorkshopsPage = () => {
                 {valuePoints.map((item) => (
                   <div
                     key={item}
-                    className="rounded-[1.5rem] border border-black/8 bg-white/74 px-5 py-5"
+                    className="rounded-[20px] border border-black/8 bg-white/74 px-5 py-5"
                   >
-                    <p className="font-sans text-[1rem] leading-relaxed text-[#171411]/72">
+                    <p className="font-sans text-[1rem] leading-relaxed text-ink/72">
                       {item}
                     </p>
                   </div>
@@ -112,13 +112,13 @@ export const WorkshopsPage = () => {
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {workshops.map((workshop) => (
               <ExpoSurface key={workshop.title} className="h-full">
-                <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#8241B6]">
+                <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
                   Workshop track
                 </p>
-                <h2 className="mt-4 font-sans text-[1.55rem] font-semibold leading-[1.02] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-4 font-sans text-[1.55rem] font-semibold leading-[1.02] tracking-[-0.025em] text-ink">
                   {workshop.title}
                 </h2>
-                <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-ink/68">
                   {workshop.description}
                 </p>
 
@@ -126,7 +126,7 @@ export const WorkshopsPage = () => {
                   {workshop.features.map((feature) => (
                     <span
                       key={feature}
-                      className="rounded-full border border-black/10 bg-white/74 px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-[#171411]/70"
+                      className="rounded-full border border-black/10 bg-white/74 px-3 py-2 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-ink/70"
                     >
                       {feature}
                     </span>
@@ -141,16 +141,16 @@ export const WorkshopsPage = () => {
           <ExpoSurface className="overflow-hidden">
             <div className="grid gap-8 lg:grid-cols-[0.92fr,1.08fr] lg:items-end">
               <div>
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Final call
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Join the workshop route that fits your craft.
                 </h2>
               </div>
 
               <div className="lg:ml-auto lg:max-w-[38rem]">
-                <p className="font-sans text-[1rem] leading-relaxed text-[#171411]/68">
+                <p className="font-sans text-[1rem] leading-relaxed text-ink/68">
                   Whether you are building fundamentals or refining existing
                   practice, the Panache workshops are built to move your work
                   forward in a more useful way.
@@ -159,7 +159,7 @@ export const WorkshopsPage = () => {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92"
+                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
                   >
                     <Link to="/panache-expo/register">Register for workshops</Link>
                   </Button>
@@ -167,7 +167,7 @@ export const WorkshopsPage = () => {
                   <Button
                     asChild
                     variant="outline"
-                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                   >
                     <Link to="/panache-expo/contact">Contact the team</Link>
                   </Button>

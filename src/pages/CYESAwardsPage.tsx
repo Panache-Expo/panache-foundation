@@ -56,7 +56,7 @@ const honoraryCategories = [
 ];
 
 const categoryCardClasses =
-  "rounded-[1.55rem] border border-black/8 bg-white/72 px-5 py-6 shadow-[0_16px_38px_rgba(17,16,14,0.05)]";
+  "rounded-[1.55rem] border border-black/8 bg-white/72 px-5 py-6 shadow-soft";
 
 const juryMembers = [
   {
@@ -222,7 +222,7 @@ const CYESAwardsPage = () => {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
+    <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
       <main className="pb-20 md:pb-24">
@@ -232,7 +232,7 @@ const CYESAwardsPage = () => {
             <>
               Awards that honour
               <br />
-              <span className="font-display text-[#156D3B]">
+              <span className="font-display text-cyes-green">
                 enterprise, leadership,
               </span>
               <br />
@@ -243,7 +243,7 @@ const CYESAwardsPage = () => {
           actions={
             <>
               <Link to="/cyes/register">
-                <Button className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white hover:bg-[#171411]/92">
+                <Button className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92">
                   Register to Attend
                 </Button>
               </Link>
@@ -251,21 +251,21 @@ const CYESAwardsPage = () => {
                 href={CYES_WHATSAPP_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-white/76 px-7 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-[#25D366]/25 bg-white/76 px-7 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
               >
                 <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
                 Join Channel
               </a>
               <Link
                 to="/cyes/leaderboard"
-                className="inline-flex h-12 items-center justify-center rounded-full border border-[#156D3B]/20 bg-[#f3fbf6] px-7 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                className="inline-flex h-12 items-center justify-center rounded-full border border-cyes-green/20 bg-[#f3fbf6] px-7 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
               >
                 Leaderboard
               </Link>
             </>
           }
           chips={[
-            { label: "Event Date", value: "9-11 July 2026", accentClassName: "text-[#156D3B]" },
+            { label: "Event Date", value: "9-11 July 2026", accentClassName: "text-cyes-green" },
             { label: "Venue", value: "Chariot Hotel, Buea", accentClassName: "text-[#1875D2]" },
             { label: "Awards", value: "25 total categories", accentClassName: "text-[#CC2129]" },
           ]}
@@ -293,11 +293,11 @@ const CYESAwardsPage = () => {
 
               return (
                 <article key={item.title} className={cyesSurfaceClasses + " px-6 py-7"}>
-                  <Icon className="h-9 w-9 text-[#156D3B]" />
-                  <h3 className="mt-6 font-sans text-[1.35rem] font-semibold leading-[1.05] tracking-[-0.05em] text-[#171411]">
+                  <Icon className="h-9 w-9 text-cyes-green" />
+                  <h3 className="mt-6 font-sans text-[1.35rem] font-semibold leading-[1.05] tracking-[-0.025em] text-ink">
                     {item.title}
                   </h3>
-                  <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-[#171411]/72">
+                  <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-ink/72">
                     {item.description}
                   </p>
                 </article>
@@ -324,7 +324,7 @@ const CYESAwardsPage = () => {
                 <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#eef5fb]">
                   <Award className="h-5 w-5 text-[#1875D2]" />
                 </div>
-                <h3 className="mt-5 font-sans text-[1.05rem] font-semibold leading-[1.12] tracking-[-0.04em] text-[#171411]">
+                <h3 className="mt-5 font-sans text-[1.05rem] font-semibold leading-[1.12] tracking-[-0.04em] text-ink">
                   {category}
                 </h3>
               </article>
@@ -348,10 +348,10 @@ const CYESAwardsPage = () => {
             {honoraryCategories.map((category) => (
               <article
                 key={category}
-                className="rounded-[1.7rem] border border-[#FFB200]/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(255,242,204,0.72))] px-5 py-6 shadow-[0_16px_38px_rgba(17,16,14,0.05)]"
+                className="rounded-[1.7rem] border border-[#FFB200]/20 bg-[linear-gradient(180deg,rgba(255,255,255,0.82),rgba(255,242,204,0.72))] px-5 py-6 shadow-soft"
               >
                 <Trophy className="h-8 w-8 text-[#FFB200]" />
-                <h3 className="mt-5 font-sans text-[1.02rem] font-semibold leading-[1.12] tracking-[-0.04em] text-[#171411]">
+                <h3 className="mt-5 font-sans text-[1.02rem] font-semibold leading-[1.12] tracking-[-0.04em] text-ink">
                   {category}
                 </h3>
               </article>
@@ -382,10 +382,10 @@ const CYESAwardsPage = () => {
             {juryMembers.map((member) => (
               <article
                 key={member.name}
-                className="rounded-[2rem] border border-black/8 bg-white/74 p-6 shadow-[0_16px_40px_rgba(17,16,14,0.06)]"
+                className="rounded-[20px] border border-black/8 bg-white/74 p-6 shadow-soft"
               >
                 <div className="flex items-start gap-4">
-                  <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-[1.4rem] bg-[#eef2f6]">
+                  <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-[1.4rem] bg-canvas">
                     {member.photo ? (
                       <img
                         src={member.photo}
@@ -394,16 +394,16 @@ const CYESAwardsPage = () => {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <User className="h-8 w-8 text-[#171411]/35" />
+                        <User className="h-8 w-8 text-ink/35" />
                       </div>
                     )}
                   </div>
 
                   <div>
-                    <h3 className="font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#171411]">
+                    <h3 className="font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink">
                       {member.name}
                     </h3>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/66">
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
                       {member.title}
                     </p>
                   </div>

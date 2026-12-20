@@ -12,6 +12,7 @@ import PanacheExpoPage from "./pages/PanacheExpoPage";
 import CYESPage from "./pages/CYESPage";
 import { Summit, Manager } from "./pages/Summit";
 import { Navigate } from "react-router-dom";
+import Yannick from "./pages/Yannick";
 import CYESNominationsPage from "./pages/CYESNominationsPage";
 import CYESVotingPage from "./pages/CYESVotingPage";
 import CYESLeaderboardPage from "./pages/CYESLeaderboardPage";
@@ -146,6 +147,7 @@ const App = () => (
               <Route path="/donate" element={<DonatePage />} />
               <Route path="/donate/thank-you" element={<DonateThankYouPage />} />
               <Route path="/foundation" element={<FoundationHome />} />
+              <Route path="/panache-expo/blog/yannick-cabrel" element={<Yannick />} />
               <Route path="/panache-expo" element={<PanacheExpoPage />} />
               <Route path="/panache-expo/exhibition-stands" element={<ExhibitionStandsPage />} />
               <Route path="/panache-expo/charity-night" element={<CharityNightPage />} />

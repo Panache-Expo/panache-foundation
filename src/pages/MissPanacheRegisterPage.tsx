@@ -139,7 +139,7 @@ const MissPanacheRegisterPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <ExpoPageHero
@@ -177,12 +177,12 @@ const MissPanacheRegisterPage = () => {
             footer={
               <div className="rounded-[1.25rem] border border-black/10 bg-white/72 px-4 py-4">
                 <div className="flex items-start gap-3">
-                  <Crown className="mt-0.5 h-4 w-4 text-[#8241B6]" />
+                  <Crown className="mt-0.5 h-4 w-4 text-primary" />
                   <div>
-                    <p className="font-sans text-sm font-semibold text-[#171411]">
+                    <p className="font-sans text-sm font-semibold text-ink">
                       Submission flow
                     </p>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-[#171411]/64">
+                    <p className="mt-1 font-sans text-sm leading-relaxed text-ink/64">
                       Save your contestant form first, then continue in WhatsApp.
                     </p>
                   </div>
@@ -206,13 +206,13 @@ const MissPanacheRegisterPage = () => {
           ) : (
             <ExpoSurface>
               <div className="mb-8">
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-[#8241B6]">
+                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
                   Contestant form
                 </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[0.95] tracking-[-0.05em] text-[#171411]">
+                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                   Save your contestant profile.
                 </h2>
-                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-[#171411]/68">
+                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-ink/68">
                   Share your background, your public presence, and the reasons you
                   want to represent Miss Panache Expo.
                 </p>
@@ -220,30 +220,30 @@ const MissPanacheRegisterPage = () => {
 
               <form ref={formRef} className="space-y-8" onSubmit={handleSubmit}>
                 <div>
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#171411]/44">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
                     Personal details
                   </p>
                   <div className="mt-5 grid gap-6 md:grid-cols-2">
                     <div>
-                      <Label htmlFor="firstName" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="firstName" className="font-sans text-sm font-semibold text-ink">
                         First Name
                       </Label>
                       <Input id="firstName" name="firstName" className={expoInputClasses} placeholder="Your first name" required />
                     </div>
                     <div>
-                      <Label htmlFor="lastName" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="lastName" className="font-sans text-sm font-semibold text-ink">
                         Last Name
                       </Label>
                       <Input id="lastName" name="lastName" className={expoInputClasses} placeholder="Your last name" required />
                     </div>
                     <div>
-                      <Label htmlFor="email" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="email" className="font-sans text-sm font-semibold text-ink">
                         Email Address
                       </Label>
                       <Input id="email" name="email" type="email" className={expoInputClasses} placeholder="your.email@example.com" required />
                     </div>
                     <div>
-                      <Label htmlFor="phone" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="phone" className="font-sans text-sm font-semibold text-ink">
                         WhatsApp Number
                       </Label>
                       <Input id="phone" name="phone" type="tel" className={expoInputClasses} placeholder="WhatsApp number e.g. +237 6XX XXX XXX" required />
@@ -252,36 +252,36 @@ const MissPanacheRegisterPage = () => {
                 </div>
 
                 <div className="border-t border-black/8 pt-8">
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#171411]/44">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
                     Background
                   </p>
                   <div className="mt-5 grid gap-6 md:grid-cols-3">
                     <div>
-                      <Label htmlFor="age" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="age" className="font-sans text-sm font-semibold text-ink">
                         Age
                       </Label>
                       <Input id="age" name="age" type="number" min="18" max="28" className={expoInputClasses} placeholder="18-28" required />
                     </div>
                     <div>
-                      <Label htmlFor="city" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="city" className="font-sans text-sm font-semibold text-ink">
                         City
                       </Label>
                       <Input id="city" name="city" className={expoInputClasses} placeholder="Buea" required />
                     </div>
                     <div>
-                      <Label htmlFor="country" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="country" className="font-sans text-sm font-semibold text-ink">
                         Country
                       </Label>
                       <Input id="country" name="country" className={expoInputClasses} placeholder="Cameroon" required />
                     </div>
                     <div>
-                      <Label htmlFor="occupation" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="occupation" className="font-sans text-sm font-semibold text-ink">
                         Occupation
                       </Label>
                       <Input id="occupation" name="occupation" className={expoInputClasses} placeholder="Student, entrepreneur, model..." required />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="education" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="education" className="font-sans text-sm font-semibold text-ink">
                         Education / Current Schooling
                       </Label>
                       <Input id="education" name="education" className={expoInputClasses} placeholder="University, college, professional training..." />
@@ -290,24 +290,24 @@ const MissPanacheRegisterPage = () => {
                 </div>
 
                 <div className="border-t border-black/8 pt-8">
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-[#171411]/44">
+                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
                     Public profile & purpose
                   </p>
                   <div className="mt-5 grid gap-6 md:grid-cols-2">
                     <div>
-                      <Label htmlFor="instagramHandle" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="instagramHandle" className="font-sans text-sm font-semibold text-ink">
                         Instagram Handle
                       </Label>
                       <Input id="instagramHandle" name="instagramHandle" className={expoInputClasses} placeholder="@yourhandle" />
                     </div>
                     <div>
-                      <Label htmlFor="tiktokHandle" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="tiktokHandle" className="font-sans text-sm font-semibold text-ink">
                         TikTok Handle
                       </Label>
                       <Input id="tiktokHandle" name="tiktokHandle" className={expoInputClasses} placeholder="@yourhandle" />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="portfolioUrl" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="portfolioUrl" className="font-sans text-sm font-semibold text-ink">
                         Portfolio / Public Profile Link
                       </Label>
                       <Input
@@ -319,7 +319,7 @@ const MissPanacheRegisterPage = () => {
                       />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="leadershipExperience" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="leadershipExperience" className="font-sans text-sm font-semibold text-ink">
                         Leadership / Community Experience
                       </Label>
                       <Textarea
@@ -331,7 +331,7 @@ const MissPanacheRegisterPage = () => {
                       />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="motivation" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="motivation" className="font-sans text-sm font-semibold text-ink">
                         Why do you want to be Miss Panache Expo?
                       </Label>
                       <Textarea
@@ -343,7 +343,7 @@ const MissPanacheRegisterPage = () => {
                       />
                     </div>
                     <div className="md:col-span-2">
-                      <Label htmlFor="details" className="font-sans text-sm font-semibold text-[#171411]">
+                      <Label htmlFor="details" className="font-sans text-sm font-semibold text-ink">
                         Additional Details
                       </Label>
                       <Textarea
@@ -365,7 +365,7 @@ const MissPanacheRegisterPage = () => {
                       checked={agreedToTerms}
                       onCheckedChange={(checked) => setAgreedToTerms(checked === true)}
                     />
-                    <Label htmlFor="terms" className="font-sans text-sm leading-6 text-[#171411]/72">
+                    <Label htmlFor="terms" className="font-sans text-sm leading-6 text-ink/72">
                       I confirm that the information provided is accurate and I understand that registration continues in WhatsApp after this form is submitted.
                     </Label>
                   </div>
@@ -377,21 +377,21 @@ const MissPanacheRegisterPage = () => {
                       checked={newsletterSubscription}
                       onCheckedChange={(checked) => setNewsletterSubscription(checked === true)}
                     />
-                    <Label htmlFor="newsletter" className="font-sans text-sm leading-6 text-[#171411]/72">
+                    <Label htmlFor="newsletter" className="font-sans text-sm leading-6 text-ink/72">
                       Keep me updated about Miss Panache Expo announcements and contestant information.
                     </Label>
                   </div>
                 </div>
 
                 <div className="flex flex-col gap-4 border-t border-black/8 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="font-sans text-sm text-[#171411]/56">
+                  <p className="font-sans text-sm text-ink/56">
                     Your application code appears as soon as the form is saved.
                   </p>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <Button
                       type="submit"
                       size="lg"
-                      className="h-12 rounded-full bg-[#171411] px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-[#171411]/92"
+                      className="h-12 rounded-full bg-ink px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-ink/92"
                       disabled={
                         submitCompetitionApplication.isPending || isFinalizingSubmission
                       }
@@ -404,7 +404,7 @@ const MissPanacheRegisterPage = () => {
                       asChild
                       size="lg"
                       variant="outline"
-                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-ink hover:bg-white"
                     >
                       <a href={paymentSettings.postSubmitHref} target="_blank" rel="noopener noreferrer">
                         {paymentSettings.ctaLabel}

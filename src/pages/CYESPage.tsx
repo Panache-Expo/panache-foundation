@@ -1,18 +1,18 @@
-import { useMemo, useRef } from "react";
+import { useRef } from "react";
 
 import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
+import { SummitNav } from "@/components/cyes/SummitNav";
+import { detectCiyesLang } from "@/lib/ciyes-home-content";
+import { useState } from "react";
+import { Organisers } from "@/components/cyes/Organisers";
 import { SponsorsMarquee } from "@/components/SponsorsMarquee";
 
 import { Button } from "@/components/ui/button";
 import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
 import cyesEvent from "@/assets/CYES.jpeg";
-import cyesAwards from "@/assets/CYESCDAwards.jpeg";
 import honDonald from "@/assets/HonDonald.jpeg";
 import speaker1 from "@/assets/speaker1.jpeg";
 import speaker2 from "@/assets/speaker2.jpeg";
-import speaker3 from "@/assets/speaker3.jpeg";
-import speaker4 from "@/assets/speaker4.jpeg";
 import speaker5 from "@/assets/speaker5.jpeg";
 import { ArrowRight, Award, Lightbulb, MessageCircle, Mic, Users } from "lucide-react";
 import {
@@ -53,7 +53,7 @@ const highlights: Highlight[] = [
     title: "Keynote Sessions",
     description:
       "Direct insight from builders, business leaders, and voices shaping the next generation of enterprise in Cameroon.",
-    accentClassName: "text-[#156D3B]",
+    accentClassName: "text-cyes-green",
   },
   {
     icon: Users,
@@ -78,89 +78,30 @@ const highlights: Highlight[] = [
   },
 ];
 
-const heroPhotos: TiltPhoto[] = [
-  {
-    image: speaker2,
-    alt: "CYES beauty portrait",
-    className: "left-[64%] top-[0%] w-[18%]",
-    parallaxY: [0, -44],
-    parallaxX: [0, -12],
-  },
-  {
-    image: cyesAwards,
-    alt: "CYES awards audience",
-    className: "left-[76%] top-[20%] w-[25%]",
-    parallaxY: [0, -22],
-    parallaxX: [0, 10],
-  },
-  {
-    image: cyesEvent,
-    alt: "CYES event atmosphere",
-    className: "left-[36%] top-[64%] w-[23%]",
-    parallaxY: [0, -58],
-    parallaxScale: [1, 1.035],
-  },
-  {
-    image: speaker5,
-    alt: "CYES support guest image",
-    className: "left-[68%] top-[66%] w-[19%]",
-    parallaxY: [0, -34],
-    parallaxX: [0, 12],
-  },
-  {
-    image: speaker4,
-    alt: "CYES panel conversation below hero",
-    className: "left-[-3%] top-[55%] w-[12%]",
-    parallaxY: [0, -12],
-    parallaxX: [0, -6],
-  },
-  {
-    image: speaker3,
-    alt: "CYES speaker below hero",
-    className: "left-[7%] top-[69%] w-[16%]",
-    parallaxY: [0, 16],
-    parallaxX: [0, 8],
-  },
-  {
-    image: speaker1,
-    alt: "CYES microphone moment below hero",
-    className: "left-[22%] top-[49%] w-[18%]",
-    parallaxY: [0, -18],
-    parallaxX: [0, 4],
-  },
-  {
-    image: honDonald,
-    alt: "CYES featured guest below hero",
-    className: "left-[52%] top-[38%] w-[17%]",
-    parallaxY: [0, 14],
-    parallaxX: [0, -6],
-  },
-];
-
 const spotlightPhotos: TiltPhoto[] = [
   {
     image: speaker1,
     alt: "Featured speaker portrait",
     className:
-      "left-[18%] top-[7%] z-20 w-[44%] rotate-[-4deg] rounded-[2rem]",
+      "left-[18%] top-[7%] z-20 w-[44%] rotate-[-4deg] rounded-[20px]",
   },
   {
     image: speaker2,
     alt: "Young entrepreneur portrait",
     className:
-      "left-[60%] top-[20%] z-10 w-[31%] rotate-[6deg] rounded-[2rem]",
+      "left-[60%] top-[20%] z-10 w-[31%] rotate-[6deg] rounded-[20px]",
   },
   {
     image: speaker5,
     alt: "Speaker card detail",
     className:
-      "left-[31%] top-[60%] z-30 w-[24%] rotate-[-8deg] rounded-[1.8rem]",
+      "left-[31%] top-[60%] z-30 w-[24%] rotate-[-8deg] rounded-[20px]",
   },
   {
     image: honDonald,
     alt: "Industry leader portrait",
     className:
-      "left-[53%] top-[54%] z-20 w-[35%] rotate-[9deg] rounded-[2rem]",
+      "left-[53%] top-[54%] z-20 w-[35%] rotate-[9deg] rounded-[20px]",
   },
 ];
 
@@ -198,37 +139,6 @@ const TiltCard = ({ image, alt, className }: TiltPhoto) => (
   </div>
 );
 
-type ParallaxTiltCardProps = TiltPhoto & {
-  progress: MotionValue<number>;
-};
-
-const ParallaxTiltCard = ({
-  image,
-  alt,
-  className,
-  progress,
-  parallaxX = [0, 0],
-  parallaxY = [0, 0],
-  parallaxScale = [1, 1],
-}: ParallaxTiltCardProps) => {
-  const x = useTransform(progress, [0, 1], parallaxX);
-  const y = useTransform(progress, [0, 1], parallaxY);
-  const scale = useTransform(progress, [0, 1], parallaxScale);
-  const rotate = useMemo(() => {
-    const direction = Math.random() > 0.5 ? 1 : -1;
-    return direction * (3 + Math.random() * 6);
-  }, []);
-
-  return (
-    <motion.div
-      style={{ x, y, scale, rotate }}
-      className={`absolute aspect-[4/5] overflow-hidden rounded-[0.9rem] bg-white shadow-[0_22px_50px_rgba(17,16,14,0.1)] will-change-transform md:rounded-[1.05rem] ${className}`}
-    >
-      <img src={image} alt={alt} className="h-full w-full object-cover" />
-    </motion.div>
-  );
-};
-
 const SpeakerSpotlightCard = ({ image, alt, className }: TiltPhoto) => (
   <div
     className={`absolute aspect-[0.86/1] overflow-hidden bg-white shadow-[0_26px_60px_rgba(17,16,14,0.14)] ${className}`}
@@ -260,7 +170,7 @@ const RevealCharacter = ({
 
   return (
     <span className="relative mt-1 inline-block align-top">
-      <span className="absolute inset-0 text-[#f7f8f3]">{children}</span>
+      <span className="absolute inset-0 text-canvas">{children}</span>
       <motion.span style={{ opacity, y }} className="relative inline-block">
         {children}
       </motion.span>
@@ -298,12 +208,12 @@ const AboutCYESSection = () => {
     >
       <motion.h2
         {...getHeadingRevealProps(shouldReduceMotion)}
-        className="font-sans text-[clamp(2.5rem,4.4vw,3.8rem)] font-semibold leading-[0.92] tracking-[-0.06em] text-[#171411]"
+        className="font-sans text-[clamp(2.5rem,4.4vw,3.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink"
       >
         About <span className="font-display">CYES</span> 
       </motion.h2>
 
-      <p className="mx-auto mt-6 flex max-w-[90rem] flex-wrap justify-center font-sans font-semibold text-[1.2rem] leading-[1.2] text-[#171411]/76 md:text-[2.3rem]">
+      <p className="mx-auto mt-6 flex max-w-[90rem] flex-wrap justify-center font-sans font-semibold text-[1.2rem] leading-[1.2] text-ink/76 md:text-[2.3rem]">
         {words.map((word, wordIndex) => {
           const consumedCharacters = words
             .slice(0, wordIndex)
@@ -339,126 +249,35 @@ const AboutCYESSection = () => {
 };
 
 const CYESPage = () => {
-  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const [lang,setLang] = useState(detectCiyesLang);
   const shouldReduceMotion = useReducedMotion();
-  const { scrollYProgress: heroScrollProgress } = useScroll({
-    target: heroSectionRef,
-    offset: ["start start", "end start"],
-  });
 
   return (
-    <div className="min-h-screen bg-[#f7f8f3] text-[#171411]">
-      <Header />
+    <div className="min-h-screen bg-canvas text-ink">
+      <SummitNav onChange={setLang} />
 
       <main className="pb-20 pt-2 md:pb-24">
-        <section
-          ref={heroSectionRef}
-          className="relative w-full overflow-visible px-6 md:px-24"
-        >
-          <div className="relative mt-12 min-h-[42rem] overflow-visible md:min-h-[51rem] lg:min-h-[50rem] xl:min-h-[52rem]">
-            <div className="relative z-20 flex justify-start">
-              <div className="max-w-[43rem]">
-                <motion.h1
-                  {...getHeadingRevealProps(shouldReduceMotion)}
-                  className="leading-none text-[#171411] text-[clamp(2.35rem,11vw,3.35rem)] md:text-[clamp(3.1rem,5.4vw,5.4rem)]"
-                >
-                  <div className="flex gap-4">
-                    <span className="block font-sans   tracking-[-0.07em]">
-                      Cameroon
-                    </span>
-                    <span className="mt-1 block font-sans  tracking-[-0.07em] text-[#1875D2]">
-                      Youth
-                    </span>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <span className="block font-display  tracking-[-0.07em] text-[#156D3B]">
-                      Entrepreneurial
-                    </span>
-                  </div>
-
-                  <div className="flex gap-4">
-                    <span className="block font-display  tracking-[-0.07em] text-[#156D3B]">
-                      Summit
-                    </span>
-                    <span className="block font-display text-[clamp(2.1rem,9.5vw,3rem)] tracking-[-0.07em] text-[#CC2129] md:text-[clamp(2.8rem,5vw,4.9rem)]">
-                      &amp;
-                    </span>
-                    <span className="block font-display  tracking-[-0.07em] text-[#FFB200]">
-                      Awards
-                    </span>
-                  </div>
-                </motion.h1>
-
-                <p className="mt-5 max-w-[27rem] font-sans text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-[#156D3B]">
-                  Under the patronage of Ministry Of Youth Affairs and Civic
-                  Education
-                </p>
-
-                <p className="mt-3 font-sans text-[1rem] font-semibold text-[#171411]">
-                  9-11 July 2026 - Buea, Cameroon
-                </p>
-
-                <p className="mt-5 font-sans text-[1.4rem] leading-relaxed font-semibold text-[#171411]/72">
-                  Empowering the next generation of Cameroonian entrepreneurs
-                  through mentorship, networking, and recognition of outstanding
-                  achievements.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <Link to="/cyes/tickets" className="inline-flex">
-                    <Button className="h-11 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/90">
-                      2027 Summit tickets
-                    </Button>
-                  </Link>
-
-                  <Link to="/cyes/awards-night/2026" className="inline-flex">
-                    <Button className="h-11 rounded-full bg-[#156D3B] px-6 font-sans text-sm font-semibold text-white hover:bg-[#156D3B]/90">
-                      2026 Awards Night
-                    </Button>
-                  </Link>
-
-                  
-                </div>
-
-                <div className="relative mt-12 flex h-[19rem] items-center justify-center md:hidden">
-                  <div className="absolute h-[17rem] w-[min(72vw,16rem)] rotate-[3deg] overflow-hidden rounded-[0.85rem] bg-white shadow-[0_24px_56px_rgba(17,16,14,0.16)]">
-                    <img
-                      src={cyesEvent}
-                      alt="CYES summit hero image"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-
-                  <div className="absolute left-[10%] -bottom-[10%] h-[7rem] w-[min(36vw,8rem)] rotate-[-5deg] overflow-hidden rounded-[0.85rem] bg-white shadow-[0_24px_56px_rgba(17,16,14,0.16)]">
-                    <img
-                      src={cyesAwards}
-                      alt="CYES summit hero image"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-
-                  <div className="absolute right-[10%] -top-[10%] h-[7rem] w-[min(36vw,8rem)] rotate-[-2deg] overflow-hidden rounded-[0.85rem] bg-white shadow-[0_24px_56px_rgba(17,16,14,0.16)]">
-                    <img
-                      src={speaker2}
-                      alt="CYES summit hero image"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="pointer-events-none absolute inset-0 z-10 hidden overflow-visible md:block">
-              {heroPhotos.map((photo) => (
-                <ParallaxTiltCard
-                  key={photo.alt + photo.className}
-                  {...photo}
-                  progress={heroScrollProgress}
-                />
-              ))}
-            </div>
+        <section className="mx-auto grid max-w-6xl items-center gap-8 px-5 py-10 lg:grid-cols-2 lg:gap-14 lg:py-16">
+          <div>
+            <h1 className="text-[clamp(2rem,5vw,4rem)] leading-[1.04]">
+              Cameroon Youth Entrepreneurial <span className="text-primary">Summit &amp; Awards</span>
+            </h1>
+            <p className="mt-6 max-w-md text-lg text-muted-foreground">
+              Empowering the next generation of Cameroonian entrepreneurs through mentorship, networking, and recognition of outstanding achievements.
+            </p>
+            <p className="mt-4 text-sm text-muted-foreground">Under the patronage of the Ministry of Youth Affairs and Civic Education</p>
+            <Link to="/cyes/awards-night/2026" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
+              2026 Awards Night · Buea <ArrowRight size={16} />
+            </Link>
           </div>
+          <article className="rounded-[20px] border bg-card p-4">
+            <img src={cyesEvent} alt="CIYES Summit audience" className="aspect-[2/1] w-full rounded-[14px] object-cover" />
+            <h2 className="mt-5 text-[26px]">CIYES Summit 2027</h2>
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <Button asChild><Link to="/cyes/tickets">{lang === "fr" ? "Billets du sommet" : "Summit tickets"}</Link></Button>
+              <Button asChild variant="secondary"><Link to="/cyes/nominations">{lang === "fr" ? "Candidatures" : "Nominations"}</Link></Button>
+            </div>
+          </article>
         </section>
 
         <AboutCYESSection />
@@ -469,14 +288,14 @@ const CYESPage = () => {
               <article
                 key={card.title}
                 className={[
-                  "group relative overflow-hidden px-5 py-5 shadow-[0_18px_40px_rgba(17,16,14,0.05)] transition-[transform,box-shadow,padding] duration-500 ease-out md:px-24 md:py-7",
+                  "group relative overflow-hidden px-5 py-5 shadow-soft transition-[transform,box-shadow,padding] duration-500 ease-out md:px-24 md:py-7",
                   "[clip-path:polygon(0_0,100%_0,98%_100%,2%_100%)]",
                   card.className,
                   index > 0 ? "md:-mt-2" : "",
                 ].join(" ")}
               >
                 <span
-                  className="font-sans text-xl font-medium tracking-[-0.04em] text-[#171411] md:absolute md:text-2xl"
+                  className="font-sans text-xl font-medium tracking-[-0.04em] text-ink md:absolute md:text-2xl"
                   style={{ left: `${3 + index * 30}%` }}
                 >
                   {card.number}
@@ -484,15 +303,15 @@ const CYESPage = () => {
 
                 <motion.h3
                   {...getHeadingRevealProps(shouldReduceMotion)}
-                  className="mt-2 font-sans text-[clamp(4.4rem,14vw,12.5rem)] font-semibold leading-[0.84] tracking-[-0.095em] text-[#171411]"
+                  className="mt-2 font-sans text-[clamp(4.4rem,14vw,12.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink"
                 >
                   {card.title}
                 </motion.h3>
 
                 <div className="mt-5 grid grid-rows-[1fr] transition-[grid-template-rows,opacity,transform] duration-500 ease-out md:grid-rows-[0fr] md:translate-y-4 md:opacity-0 md:group-hover:grid-rows-[1fr] md:group-hover:translate-y-0 md:group-hover:opacity-100">
                   <div className="overflow-hidden">
-                    <p className="max-w-[28rem] font-sans text-base leading-relaxed text-[#171411]/72 md:ml-auto md:text-right">
-                      <span className="mr-2 align-top text-lg text-[#171411]">
+                    <p className="max-w-[28rem] font-sans text-base leading-relaxed text-ink/72 md:ml-auto md:text-right">
+                      <span className="mr-2 align-top text-lg text-ink">
                         ↳
                       </span>
                       {card.description}
@@ -509,18 +328,18 @@ const CYESPage = () => {
             <div>
               <motion.h2
                 {...getHeadingRevealProps(shouldReduceMotion)}
-                className="text-[#171411]"
+                className="text-ink"
               >
-                <span className="block font-sans text-[clamp(2.8rem,5vw,4.9rem)] font-semibold leading-[0.92] tracking-[-0.075em]">
+                <span className="block font-sans text-[clamp(2.8rem,5vw,4.9rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
                   Summit
                 </span>
-                <span className="block font-display text-[clamp(2.8rem,5vw,5rem)] leading-[0.9] tracking-[-0.055em]">
+                <span className="block font-display text-[clamp(2.8rem,5vw,5rem)] leading-[1.06] tracking-[-0.025em]">
                   Highlights
                 </span>
               </motion.h2>
             </div>
 
-            <p className="max-w-[42rem] font-sans text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-[1.34] tracking-[-0.04em] text-[#171411] lg:ml-auto">
+            <p className="max-w-[42rem] font-sans text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-[1.34] tracking-[-0.04em] text-ink lg:ml-auto">
               CYES should feel energetic, but also useful. The goal is not
               noise. It is gathering the right people, ideas, and recognition
               structures in one place.
@@ -534,16 +353,16 @@ const CYESPage = () => {
               return (
                 <article
                   key={highlight.title}
-                  className="rounded-[2rem] bg-[#eef2f6] px-6 py-7 shadow-[0_16px_36px_rgba(17,16,14,0.045)]"
+                  className="rounded-[20px] bg-canvas px-6 py-7 shadow-[0_16px_36px_rgba(17,16,14,0.045)]"
                 >
                   <Icon className={`h-10 w-10 ${highlight.accentClassName}`} />
                   <motion.h3
                     {...getHeadingRevealProps(shouldReduceMotion)}
-                    className="mt-8 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[#171411] md:text-[1.35rem]"
+                    className="mt-8 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink md:text-[1.35rem]"
                   >
                     {highlight.title}
                   </motion.h3>
-                  <p className="mt-6 font-sans text-[1.02rem] leading-[1.42] tracking-[-0.02em] text-[#171411]/82">
+                  <p className="mt-6 font-sans text-[1.02rem] leading-[1.42] tracking-[-0.02em] text-ink/82">
                     {highlight.description}
                   </p>
                 </article>
@@ -554,24 +373,24 @@ const CYESPage = () => {
 
         <section className="mx-auto mt-24 grid w-full gap-12 px-6 md:px-24 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div className="max-w-[31rem]">
-            <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-[#156D3B]">
+            <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
               Featured Speakers
             </p>
             <motion.h2
               {...getHeadingRevealProps(shouldReduceMotion)}
-              className="mt-5 font-sans text-[clamp(1.95rem,4vw,3.7rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-[#171411]"
+              className="mt-5 font-sans text-[clamp(1.95rem,4vw,3.7rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink"
             >
               A summit feels different when the people shaping it are visible.
               Take a look at our speakers.
             </motion.h2>
 
-            <p className="mt-6 max-w-[28rem] font-sans text-[1rem] leading-[1.42] tracking-[-0.025em] text-[#171411]/76 md:text-[1.5rem]">
+            <p className="mt-6 max-w-[28rem] font-sans text-[1rem] leading-[1.42] tracking-[-0.025em] text-ink/76 md:text-[1.5rem]">
               Learn from industry leaders and successful entrepreneurs who will
               share their insights and experiences.
             </p>
 
             <Link to="/cyes/contact" className="mt-8 inline-flex">
-              <Button className="h-12 rounded-full bg-[#171411] px-7 font-sans text-base font-semibold text-white hover:bg-[#171411]/90">
+              <Button className="h-12 rounded-[14px] bg-primary px-7 font-sans text-base font-semibold text-white hover:bg-primary/90">
                 <span className="mr-2 text-lg leading-none">↳</span>
                 See more...
               </Button>
@@ -588,19 +407,20 @@ const CYESPage = () => {
           </div>
         </section>
 
+        <Organisers lang={lang} />
         <section className="px-6 md:px-24">
-          <div className="mx-auto mt-20 grid max-w-6xl gap-8 rounded-[2rem] border border-black/8 bg-white/56 px-6 py-8 md:grid-cols-[0.72fr_1.28fr] md:px-8">
+          <div className="mx-auto mt-20 grid max-w-6xl gap-8 rounded-[20px] border border-black/8 bg-white/56 px-6 py-8 md:grid-cols-[0.72fr_1.28fr] md:px-8">
             <div>
               <motion.h2
                 {...getHeadingRevealProps(shouldReduceMotion)}
-                className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[0.94] tracking-[-0.06em] text-[#171411]"
+                className="font-sans text-[clamp(2rem,4vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink"
               >
                 Join the summit. Enter the room prepared.
               </motion.h2>
             </div>
 
             <div>
-              <p className="max-w-[34rem] font-sans text-[1rem] leading-relaxed text-[#171411]/70">
+              <p className="max-w-[34rem] font-sans text-[1rem] leading-relaxed text-ink/70">
                 Whether you are coming to learn, connect, nominate, pitch, or be
                 recognized, CYES should feel like a platform with direction and
                 a clear path into action.
@@ -608,7 +428,7 @@ const CYESPage = () => {
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <Link to="/cyes/tickets">
-                  <Button className="h-11 rounded-full bg-[#171411] px-6 font-sans text-sm font-semibold text-white hover:bg-[#171411]/90">
+                  <Button className="h-11 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/90">
                     2027 Summit tickets
                   </Button>
                 </Link>
@@ -617,7 +437,7 @@ const CYESPage = () => {
                   href={CYES_WHATSAPP_CHANNEL_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-6 font-sans text-sm font-semibold text-[#156D3B] transition-colors hover:bg-white"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-[#25D366]/25 bg-[#f3fbf6] px-6 font-sans text-sm font-semibold text-cyes-green transition-colors hover:bg-white"
                 >
                   <MessageCircle className="h-4 w-4 text-[#25D366]" />
                   Join announcements channel
@@ -625,7 +445,7 @@ const CYESPage = () => {
 
                 <Link
                   to="/cyes/contact"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-6 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-[#f0f2ed]"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-black/10 bg-white px-6 font-sans text-sm font-semibold text-ink transition-colors hover:bg-[#f0f2ed]"
                 >
                   Contact the team
                   <ArrowRight className="h-4 w-4" />

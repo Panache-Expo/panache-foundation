@@ -69,28 +69,28 @@ const Panache360NomineePage = () => {
     .slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-[#f4f3ef]">
+    <div className="min-h-screen bg-canvas">
       <Header />
 
       <main className="pb-20 pt-24 md:pb-24">
         <section className="mx-auto max-w-7xl px-6 md:px-10">
           <Link
             to={backToCategoryUrl}
-            className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 font-sans text-sm font-semibold text-[#171411] transition-colors hover:bg-[#f8f2e8]"
+            className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-4 py-2 font-sans text-sm font-semibold text-ink transition-colors hover:bg-raised"
           >
             <ArrowLeft className="h-4 w-4" />
             {nominee ? `Back to ${nominee.category.name}` : "Back to contestants"}
           </Link>
 
           {isLoading ? (
-            <div className="mt-8 flex items-center gap-3 rounded-[2rem] border border-black/8 bg-white px-6 py-8">
-              <Loader2 className="h-5 w-5 animate-spin text-[#8241B6]" />
-              <p className="font-sans text-sm text-[#171411]/68">
+            <div className="mt-8 flex items-center gap-3 rounded-[20px] border border-black/8 bg-white px-6 py-8">
+              <Loader2 className="h-5 w-5 animate-spin text-primary" />
+              <p className="font-sans text-sm text-ink/68">
                 Loading contestant...
               </p>
             </div>
           ) : error ? (
-            <div className="mt-8 rounded-[2rem] border border-black/8 bg-white px-6 py-8">
+            <div className="mt-8 rounded-[20px] border border-black/8 bg-white px-6 py-8">
               <p className="font-sans text-sm text-destructive">
                 {error instanceof Error ? error.message : "Could not load contestant."}
               </p>
@@ -102,8 +102,8 @@ const Panache360NomineePage = () => {
               </div>
 
               <div className="mt-8 grid gap-8 lg:grid-cols-[0.48fr_0.52fr] lg:items-start">
-                <div className="overflow-hidden rounded-[2rem] border border-black/8 bg-white shadow-[0_24px_64px_rgba(17,16,14,0.10)]">
-                  <div className="aspect-[4/5] bg-[#f8f2e8]">
+                <div className="overflow-hidden rounded-[20px] border border-black/8 bg-white shadow-[0_24px_64px_rgba(17,16,14,0.10)]">
+                  <div className="aspect-[4/5] bg-raised">
                     {nominee.photo_url ? (
                       <img
                         src={nominee.photo_url}
@@ -112,41 +112,41 @@ const Panache360NomineePage = () => {
                       />
                     ) : (
                       <div className="flex h-full w-full items-center justify-center">
-                        <Award className="h-16 w-16 text-[#171411]/28" />
+                        <Award className="h-16 w-16 text-ink/28" />
                       </div>
                     )}
                   </div>
                 </div>
 
-                <div className="rounded-[2rem] border border-black/8 bg-white p-6 md:p-8">
-                  <Badge className="rounded-full bg-[#f8f2e8] text-[#8241B6] hover:bg-[#f8f2e8]">
+                <div className="rounded-[20px] border border-black/8 bg-white p-6 md:p-8">
+                  <Badge className="rounded-full bg-raised text-primary hover:bg-raised">
                     {nominee.category.name}
                   </Badge>
-                  <h1 className="mt-5 font-sans text-[clamp(3rem,6vw,5.8rem)] font-semibold leading-[0.86] tracking-[-0.08em] text-[#171411]">
+                  <h1 className="mt-5 font-sans text-[clamp(3rem,6vw,5.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                     {nominee.name}
                   </h1>
                   {nominee.organization ? (
-                    <p className="mt-4 font-sans text-xl font-semibold text-[#8241B6]">
+                    <p className="mt-4 font-sans text-xl font-semibold text-primary">
                       {nominee.organization}
                     </p>
                   ) : null}
                   {nominee.bio ? (
-                    <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-[#171411]/68">
+                    <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-ink/68">
                       {nominee.bio}
                     </p>
                   ) : (
-                    <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-[#171411]/68">
+                    <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-ink/68">
                       This contestant is listed for Panache 360 voting. Use the
                       secure voting flow to support them officially.
                     </p>
                   )}
 
                   <div className="mt-7 grid gap-3 sm:grid-cols-2">
-                    <div className="rounded-[1.35rem] border border-black/8 bg-[#f8f2e8] px-5 py-4">
-                      <p className="font-sans text-sm font-semibold text-[#171411]">
+                    <div className="rounded-[1.35rem] border border-black/8 bg-raised px-5 py-4">
+                      <p className="font-sans text-sm font-semibold text-ink">
                         {blindVoting ? "Results status" : "Overall rank"}
                       </p>
-                      <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/64">
+                      <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
                         {blindVoting
                           ? `Hidden until ${voting?.results_publish_label || "12 July 2026 at 2:00 AM WAT"}.`
                           : showCounts && nomineeOverallRank
@@ -154,11 +154,11 @@ const Panache360NomineePage = () => {
                           : "Rank appears after verified votes are available."}
                       </p>
                     </div>
-                    <div className="rounded-[1.35rem] border border-black/8 bg-[#f8f2e8] px-5 py-4">
-                      <p className="font-sans text-sm font-semibold text-[#171411]">
+                    <div className="rounded-[1.35rem] border border-black/8 bg-raised px-5 py-4">
+                      <p className="font-sans text-sm font-semibold text-ink">
                         {blindVoting ? "Listing mode" : "Category rank"}
                       </p>
-                      <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/64">
+                      <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
                         {blindVoting
                           ? "Alphabetical while voting is blind."
                           : showCounts && nomineeCategoryRank
@@ -166,19 +166,19 @@ const Panache360NomineePage = () => {
                           : "Category rank appears after verified votes are available."}
                       </p>
                     </div>
-                    <div className="rounded-[1.35rem] border border-black/8 bg-[#f8f2e8] px-5 py-4">
-                      <p className="font-sans text-sm font-semibold text-[#171411]">
+                    <div className="rounded-[1.35rem] border border-black/8 bg-raised px-5 py-4">
+                      <p className="font-sans text-sm font-semibold text-ink">
                         Vote source
                       </p>
-                      <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/64">
+                      <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
                         Secure verified payment
                       </p>
                     </div>
-                    <div className="rounded-[1.35rem] border border-black/8 bg-[#f8f2e8] px-5 py-4">
-                      <p className="font-sans text-sm font-semibold text-[#171411]">
+                    <div className="rounded-[1.35rem] border border-black/8 bg-raised px-5 py-4">
+                      <p className="font-sans text-sm font-semibold text-ink">
                         Vote count
                       </p>
-                      <p className="mt-2 font-sans text-sm leading-relaxed text-[#171411]/64">
+                      <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
                         {showCounts
                           ? `${getPanache360VoteCount(
                               nominee
@@ -190,8 +190,8 @@ const Panache360NomineePage = () => {
 
                   <div className="mt-8">
                     {nomineeMotivation ? (
-                      <div className="mb-4 rounded-[1.35rem] border border-black/8 bg-[#f8f2e8] px-5 py-4">
-                        <p className="font-sans text-sm font-semibold text-[#171411]">
+                      <div className="mb-4 rounded-[1.35rem] border border-black/8 bg-raised px-5 py-4">
+                        <p className="font-sans text-sm font-semibold text-ink">
                           {nomineeMotivation.isCloseRace
                             ? "Close category race"
                             : "Voting goal"}
@@ -199,8 +199,8 @@ const Panache360NomineePage = () => {
                         <p
                           className={`mt-2 font-sans text-sm leading-relaxed ${
                             nomineeMotivation.isCloseRace
-                              ? "font-semibold text-[#8241B6]"
-                              : "text-[#171411]/64"
+                              ? "font-semibold text-primary"
+                              : "text-ink/64"
                           }`}
                         >
                           {nomineeMotivation.text}
@@ -218,7 +218,7 @@ const Panache360NomineePage = () => {
                     <Button
                       asChild
                       variant="outline"
-                      className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-[#171411] hover:bg-white"
+                      className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
                     >
                       <Link to="/panache-expo/panache-360/leaderboard">
                         Results countdown
@@ -230,8 +230,8 @@ const Panache360NomineePage = () => {
               </div>
 
               {relatedNominees.length ? (
-                <section className="mt-10 rounded-[2rem] border border-black/8 bg-white p-6">
-                  <h2 className="font-sans text-2xl font-semibold tracking-[-0.05em] text-[#171411]">
+                <section className="mt-10 rounded-[20px] border border-black/8 bg-white p-6">
+                  <h2 className="font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
                     More in {nominee.category.name}
                   </h2>
                   <div className="mt-5 grid gap-4 md:grid-cols-3">
@@ -251,18 +251,18 @@ const Panache360NomineePage = () => {
                       <Link
                         key={entry.id}
                         to={`/panache-expo/panache-360/nominees/${entry.slug}`}
-                        className="rounded-[1.35rem] border border-black/8 bg-[#f8f2e8] p-4 transition-colors hover:bg-white"
+                        className="rounded-[1.35rem] border border-black/8 bg-raised p-4 transition-colors hover:bg-white"
                       >
                         <div className="flex items-start gap-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#171411] font-sans text-xs font-semibold text-white">
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink font-sans text-xs font-semibold text-white">
                             {blindVoting ? "A-Z" : `#${categoryRank}`}
                           </span>
                           <div>
-                            <p className="font-sans text-base font-semibold text-[#171411]">
+                            <p className="font-sans text-base font-semibold text-ink">
                               {entry.name}
                             </p>
                             {showCounts ? (
-                              <p className="mt-1 font-sans text-sm text-[#171411]/60">
+                              <p className="mt-1 font-sans text-sm text-ink/60">
                                 {getPanache360VoteCount(entry).toLocaleString()} verified votes
                               </p>
                             ) : null}
@@ -272,15 +272,15 @@ const Panache360NomineePage = () => {
                           <p
                             className={`mt-3 font-sans text-sm ${
                               relatedMotivation.isCloseRace
-                                ? "font-semibold text-[#8241B6]"
-                                : "text-[#171411]/60"
+                                ? "font-semibold text-primary"
+                                : "text-ink/60"
                             }`}
                           >
                             {relatedMotivation.text}
                           </p>
                         ) : null}
                         {entry.organization ? (
-                          <p className="mt-1 font-sans text-sm text-[#171411]/60">
+                          <p className="mt-1 font-sans text-sm text-ink/60">
                             {entry.organization}
                           </p>
                         ) : null}
@@ -292,11 +292,11 @@ const Panache360NomineePage = () => {
               ) : null}
             </>
           ) : (
-            <div className="mt-8 rounded-[2rem] border border-dashed border-black/12 bg-white px-6 py-12 text-center">
-              <h1 className="font-sans text-3xl font-semibold tracking-[-0.05em] text-[#171411]">
+            <div className="mt-8 rounded-[20px] border border-dashed border-black/12 bg-white px-6 py-12 text-center">
+              <h1 className="font-sans text-3xl font-semibold tracking-[-0.025em] text-ink">
                 Contestant not found
               </h1>
-              <p className="mt-3 font-sans text-sm text-[#171411]/64">
+              <p className="mt-3 font-sans text-sm text-ink/64">
                 This contestant may not be public yet, or the link may have changed.
               </p>
             </div>

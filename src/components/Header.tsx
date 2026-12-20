@@ -264,8 +264,8 @@ const SiteHeader = () => {
   const navFontClassForItem = (label: string) =>
     /celebrating/i.test(label) ? "font-sans" : "";
   const mobileToggleButtonClassName =
-    config.variant === "cyes"
-      ? "md:hidden p-2 text-[#171411]"
+    config.variant === "cyes" || location.pathname.startsWith("/panache-expo/blog/")
+      ? "md:hidden p-2 text-ink"
       : isShowcaseLanding
         ? "md:hidden p-2 text-white"
         : "md:hidden p-2";
@@ -667,7 +667,7 @@ const SiteHeader = () => {
           <div
             className={
               isShowcaseLanding
-                ? "absolute left-4 right-4 top-full rounded-[1.5rem] border border-white/15 bg-black/80 backdrop-blur-xl md:hidden"
+                ? "absolute left-4 right-4 top-full rounded-[20px] border border-white/15 bg-black/80 backdrop-blur-xl md:hidden"
                 : "absolute top-full left-0 right-0 bg-background/95 backdrop-blur-sm border-b border-border md:hidden"
             }
           >

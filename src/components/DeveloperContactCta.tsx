@@ -21,7 +21,7 @@ export const DeveloperContactCta = () => {
   const [isSendingRankings, setIsSendingRankings] = useState(false);
   const [rankingsMessage, setRankingsMessage] = useState("");
   const isRevenueDashboard = location.pathname === "/admin/panache-dor-revenue";
-  if (["/cyes/tickets", "/cyes/tickets/summit/verify", "/admin/ciyes-tickets", "/cyes/awards-night/2026"].includes(location.pathname)) return null;
+  if (["/foundation", "/admin/participants", "/panache-expo/participants-dashboard", "/cyes/tickets", "/cyes/tickets/summit/verify", "/admin/ciyes-tickets", "/cyes/awards-night/2026"].includes(location.pathname)) return null;
 
   const emailRankings = async () => {
     const accessKey = window.sessionStorage.getItem(DASHBOARD_ACCESS_KEY_STORAGE) || "";
@@ -67,7 +67,7 @@ export const DeveloperContactCta = () => {
     return (
       <div className="fixed bottom-5 right-4 z-50 flex max-w-[280px] flex-col items-end gap-2 md:right-6">
         {rankingsMessage ? (
-          <span className="rounded-full border border-black/10 bg-white px-3 py-2 text-xs font-medium text-[#11100e] shadow-[0_10px_30px_rgba(17,16,14,0.18)]">
+          <span className="rounded-full border border-black/10 bg-white px-3 py-2 text-xs font-medium text-ink shadow-[0_10px_30px_rgba(17,16,14,0.18)]">
             {rankingsMessage}
           </span>
         ) : null}
