@@ -1,4 +1,5 @@
 import * as T from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { KID_CREW } from "./kid-crew";
 
 export function createTank(canvas: HTMLCanvasElement) {
@@ -103,78 +104,118 @@ export function createTank(canvas: HTMLCanvasElement) {
     Math.PI / 2;
   tube(scene, ink, 0.105, 0.105, 0.26, 0.76, 0.79, 1.37);
   tube(scene, "#ef7842", 0.155, 0.155, 0.085, 0.76, 1.05, 1.22);
-  // Four little figures, each with a shoulder joint on either side.
-  const kids = Object.values(KID_CREW)
-    .slice(0, 4)
-    .map((style, i) => {
-      const kid = new T.Group(),
-        side = i < 2 ? -1 : 1;
-      const x = [-3.4, -1.95, 2.03, 3.45][i],
-        z = [0.24, 1.08, 1.03, 0.17][i];
-      scene.add(kid);
-      shade(x, z, 0.62);
-      kid.position.set(x, 0, z);
-      kid.rotation.y = -side * 0.53;
-      kid.scale.setScalar([1, 0.86, 0.91, 1.06][i]);
-      const { skin, top, bottom, hair } = style;
-      const hairColor = "hairColor" in style ? style.hairColor : "#1c1514";
-      for (const s of [-1, 1]) {
-        tube(kid, skin, 0.095, 0.083, 0.63, s * 0.17, 0.45, 0);
-        ball(kid, cloud, 0.158, s * 0.17, 0.12, 0.05).scale.set(1, 0.74, 1.45);
+  // Bevel the edges so the individual blocks stay readable on small screens.
+  function block(
+    parent: T.Object3D,
+    color: string,
+    w: number,
+    h: number,
+    d: number,
+    x: number,
+    y: number,
+    z: number,
+    radius = 0.035,
+  ) {
+    const mesh = part(
+      parent,
+      new RoundedBoxGeometry(w, h, d, 1, radius),
+      color,
+      x,
+      y,
+      z,
+    );
+    mesh.material.flatShading = false;
+    return mesh;
+  }
+
+  const kids = [
+    KID_CREW.amara,
+    KID_CREW.junior,
+    KID_CREW.nadia,
+    KID_CREW.kofi,
+  ].map((style, i) => {
+    const kid = new T.Group();
+    const side = i < 2 ? -1 : 1;
+    const x = [-3.74, -2.04, 2.07, 3.74][i];
+    const z = [0.04, 1.22, 1.22, 0.04][i];
+    scene.add(kid);
+    shade(x, z, 0.72);
+    kid.position.set(x, 0, z);
+    kid.rotation.y = -side * (i === 0 || i === 3 ? 0.29 : 0.1);
+    kid.scale.setScalar([1.04, 0.87, 0.91, 1.07][i]);
+    const { skin, top, bottom, hair } = style;
+    const hairColor = "hairColor" in style ? style.hairColor : "#1c1514";
+    for (const s of [-1, 1]) {
+      block(kid, bottom, 0.39, 0.79, 0.48, s * 0.21, 0.55, 0);
+      block(kid, cloud, 0.4, 0.23, 0.61, s * 0.21, 0.12, 0.055);
+      block(kid, top, 0.4, 0.06, 0.49, s * 0.21, 0.26, 0);
+    }
+    block(kid, top, 0.85, 0.86, 0.5, 0, 1.35, 0);
+    block(kid, skin, 0.34, 0.16, 0.34, 0, 1.8, 0);
+    // A little water drop on each volunteer's tee.
+    const drop = new T.Shape();
+    drop.moveTo(0, 0.17);
+    drop.bezierCurveTo(-0.06, 0.07, -0.25, -0.14, 0, -0.16);
+    drop.bezierCurveTo(0.25, -0.14, 0.06, 0.07, 0, 0.17);
+    part(kid, new T.ShapeGeometry(drop), cloud, 0, 1.37, 0.252);
+
+    const head = new T.Group();
+    kid.add(head);
+    head.position.y = 2.18;
+    head.rotation.x = -0.11;
+    block(head, skin, 0.92, 0.81, 0.79, 0, 0, 0, 0.14);
+    block(head, hairColor, 0.97, 0.3, 0.84, 0, 0.33, -0.05, 0.105);
+    if (hair === "cap") {
+      block(head, top, 1, 0.35, 0.9, 0, 0.39, 0, 0.12);
+      block(head, top, 1.02, 0.075, 0.49, 0, 0.23, 0.48);
+      block(head, style.accent, 0.18, 0.15, 0.035, 0, 0.395, 0.45);
+    }
+    if (hair === "afro") {
+      block(head, hairColor, 1.1, 0.41, 0.96, 0, 0.425, -0.04, 0.15);
+      block(head, hairColor, 0.64, 0.14, 0.65, 0, 0.595, -0.05, 0.06);
+    }
+    for (const s of [-1, 1]) {
+      if (hair === "puffs") {
+        block(
+          head,
+          hairColor,
+          0.43,
+          0.43,
+          0.46,
+          s * 0.43,
+          0.53,
+          -0.08,
+          0.13,
+        ).rotation.z = s * 0.29;
+        block(head, style.accent, 0.12, 0.12, 0.12, s * 0.38, 0.37, 0.285);
       }
-      tube(kid, bottom, 0.28, "skirt" in style ? 0.43 : 0.32, 0.39, 0, 0.75, 0);
-      tube(kid, top, 0.32, 0.28, 0.59, 0, 1.19, 0);
-      tube(kid, skin, 0.13, 0.12, 0.21, 0, 1.53, 0);
-      const head = new T.Group();
-      head.position.y = 1.91;
-      kid.add(head);
-      ball(head, skin, 0.48, 0, 0, 0).scale.set(1, 1.06, 0.95);
-      ball(
-        head,
-        hairColor,
-        hair === "afro" ? 0.56 : 0.5,
-        0,
-        0.19,
-        -0.08,
-      ).scale.y = hair === "afro" ? 0.95 : 0.75;
-      if (hair === "cap") {
-        tube(head, top, 0.32, 0.51, 0.25, 0, 0.31, 0);
-        ball(head, top, 0.47, 0, 0.22, 0.28).scale.set(1, 0.12, 0.9);
+      if (hair === "braids") {
+        block(head, hairColor, 0.16, 0.79, 0.32, s * 0.47, -0.06, 0.19);
+        block(head, style.accent, 0.17, 0.115, 0.33, s * 0.47, -0.4, 0.19);
       }
-      for (const s of [-1, 1]) {
-        if (hair === "puffs") ball(head, hairColor, 0.25, s * 0.4, 0.4, 0);
-        if (hair === "braids")
-          for (let j = 0; j < 4; j++)
-            ball(
-              head,
-              j === 3 ? top : hairColor,
-              0.11,
-              s * 0.43,
-              0.16 - j * 0.16,
-              0.03,
-            );
-        ball(head, skin, 0.091, s * 0.44, 0, 0);
-        ball(head, "#201613", 0.044, s * 0.15, -0.015, 0.411).scale.y = 1.3;
-      }
-      part(
-        head,
-        new T.TorusGeometry(0.094, 0.014, 5, 10, 2.24),
-        "#412118",
-        0,
-        -0.08,
-        0.404,
-      ).rotation.z = 3.59;
-      const arms = [-1, 1].map((s) => {
-        const joint = new T.Group();
-        kid.add(joint);
-        joint.position.set(s * 0.31, 1.37, 0);
-        tube(joint, top, 0.13, 0.12, 0.25, 0, -0.08, 0);
-        tube(joint, skin, 0.09, 0.078, 0.41, 0, -0.39, 0);
-        ball(joint, skin, 0.112, 0, -0.61, 0);
-        return joint;
-      });
-      return { kid, head, arms, side };
+      block(head, "#160f13", 0.082, 0.133, 0.034, s * 0.18, 0.015, 0.398);
+    }
+    part(
+      head,
+      new T.TorusGeometry(0.136, 0.022, 6, 18, 2.46),
+      "#201316",
+      0,
+      -0.068,
+      0.4,
+    ).rotation.z = (3 * Math.PI - 2.46) / 2;
+    const arms = [-1, 1].map((s) => {
+      const joint = new T.Group();
+      kid.add(joint);
+      joint.position.set(s * 0.615, 1.605, 0);
+      block(joint, top, 0.38, 0.405, 0.49, 0, -0.035, 0);
+      block(joint, skin, 0.355, 0.54, 0.445, 0, -0.495, 0);
+      block(joint, cloud, 0.364, 0.065, 0.45, 0, -0.55, 0);
+      return joint;
     });
+    return { kid, head, arms, side };
+  });
+  let celebration = 0;
+  let lastTime = 0;
   function draw(level: number, time: number, cheer: boolean, still: boolean) {
     const h = level * 2.9;
     water.visible = surface.visible = h > 0;
@@ -184,17 +225,21 @@ export function createTank(canvas: HTMLCanvasElement) {
     surface.rotation.z = still
       ? 0
       : Math.sin(time * 2) * Math.min(0.016, h / 3);
+    const blend = still ? 1 : 1 - Math.exp(-10 * (time - lastTime));
+    celebration += (Number(cheer) - celebration) * blend;
+    lastTime = time;
     kids.forEach(({ kid, arms, head, side }, i) => {
       const phase = time * 3 + i * 1.7;
       head.rotation.z = still ? 0 : Math.sin(phase * 0.7) * 0.062;
-      kid.position.y =
-        cheer && !still ? 0.28 * Math.abs(Math.sin(phase * 1.8)) : 0;
+      kid.position.y = still
+        ? 0
+        : celebration * 0.28 * Math.abs(Math.sin(phase * 1.8));
       arms.forEach((joint, j) => {
         const sign = j * 2 - 1;
-        const wave = cheer || (sign === -side && i % 3 === 0);
-        joint.rotation.z =
-          sign *
-          (wave ? 2.35 + (still ? 0 : 0.22 * Math.sin(phase * 1.7)) : 0.3);
+        const lift = sign === -side && i % 3 === 0 ? 1 : celebration;
+        const sway = still ? 0 : Math.sin(phase * 1.7);
+        joint.rotation.x = -0.06 + lift * (-2.6 + 0.18 * sway);
+        joint.rotation.z = sign * (0.045 + lift * (0.065 + 0.075 * sway));
       });
     });
     renderer.render(scene, camera);
