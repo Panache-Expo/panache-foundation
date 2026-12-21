@@ -9,8 +9,7 @@
   margin: auto;
   padding: 24px 0;
 }
-.summit .bar,
-.summit .rates {
+.summit .bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -21,18 +20,14 @@
 .summit button:hover {
   text-decoration: underline;
 }
-.summit .intro,
-.summit .passes,
-.summit .rates {
+.summit .intro {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 24px;
-}
-.summit .intro {
   align-items: center;
   padding: 24px 0 42px;
 }
-.summit .intro img {
+.summit .intro > img {
   width: 100%;
   height: 300px;
   object-fit: cover;
@@ -41,7 +36,7 @@
 }
 .summit h1 {
   font-size: clamp(42px, 6vw, 84px);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.04em;
   line-height: 1;
 }
@@ -81,33 +76,88 @@
   flex-direction: column;
   gap: 18px;
 }
-.summit .vip {
-  background: #143b2c;
-  color: white;
+.summit .intro > * {
+  min-width: 0;
 }
-.summit .vip :is(h3, svg, strong, .current) {
-  color: #ffdb86;
+.summit .intro h1 {
+  font-size: clamp(2.6rem, 5.2vw, 4.7rem);
+  margin-bottom: 1rem;
 }
-.summit .rates {
-  font-size: 14px;
-  padding: 18px 0;
-  border-block: 1px solid #909a914f;
-  gap: 8px;
+.summit .passes {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr 1fr;
+  scroll-margin-top: 120px;
 }
-.summit b {
-  display: block;
-  font-size: clamp(17px, 2vw, 25px);
-  font-variant-numeric: tabular-nums;
+.summit .passes :is(.pass-labels, article) {
+  grid-row: span 9;
+  display: grid;
+  grid-template-rows: subgrid;
+  gap: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
-.summit li {
+.summit .passes .vip {
+  background: #eff7f1;
+}
+.summit .passes :is(h3, span, article > div) {
+  padding: 12px 18px;
   display: flex;
-  gap: 10px;
-  margin: 10px 0;
+  align-items: center;
 }
-.summit li svg {
-  flex: none;
-  margin-top: 4px;
-  color: #156d3b;
+.summit .passes span {
+  border-top: 1px solid #cfd8d1;
+}
+.summit .passes small {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.summit .passes .current {
+  font-weight: 600;
+  font-size: 1.35rem;
+}
+.summit .passes .go {
+  width: 100%;
+  margin: 0;
+}
+.summit .booking {
+  padding-top: 64px;
+  scroll-margin-top: 60px;
+}
+.summit .booking b {
+  font-size: 2.4rem;
+  letter-spacing: -0.04em;
+  display: block;
+}
+.summit .booking p {
+  margin: 0 0 1em;
+}
+.summit .booking form {
+  width: 100%;
+  margin: 0;
+}
+.summit .programme-split > form {
+  width: 100%;
+  min-width: 0;
+}
+.summit main > form {
+  max-width: 100%;
+}
+.summit form p {
+  margin: 0;
+  font-size: 16px;
+}
+.summit .intro article {
+  gap: 10px;
+}
+.summit .intro article p {
+  margin: 0;
+}
+.summit .intro article img {
+  align-self: center;
 }
 .summit .go {
   background: #000;
@@ -121,8 +171,8 @@
   margin-top: auto;
 }
 .summit .vip .go {
-  background: #ffdb86;
-  color: #143b2c;
+  background: #156d3b;
+  color: white;
 }
 .summit form,
 .summit .faq {
@@ -150,11 +200,10 @@
   padding: 32px 0;
 }
 @media (max-width: 760px) {
-  .summit .passes,
   .summit .intro {
     grid-template-columns: 1fr;
   }
-  .summit .intro img {
+  .summit .intro > img {
     height: 156px;
   }
   .summit .intro {
@@ -166,7 +215,57 @@
   .summit h2 {
     font-size: 26px;
   }
-  .summit .rates {
-    font-size: 12px;
+  .summit .passes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+  .summit .passes .pass-labels {
+    display: none;
+  }
+  .summit .passes article {
+    border: 1px solid #d9e2da;
+    min-width: 0;
+    border-radius: 12px;
+  }
+  .summit .passes :is(h3, span, article > div) {
+    padding: 10px;
+    font-size: 15px;
+    flex-direction: column;
+    align-items: start;
+    justify-content: space-between;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .summit .passes h3 {
+    font-size: 19px;
+  }
+  .summit .passes .current {
+    font-size: clamp(16px, 4.5vw, 20px);
+  }
+  .summit .passes small {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: #47574f;
+    margin-bottom: 5px;
+  }
+  .summit .passes .go {
+    padding: 12px 6px;
+    border-radius: 12px;
+  }
+  .summit .passes .go svg {
+    display: none;
+  }
+  .summit .intro {
+    gap: 12px;
+  }
+  .summit .intro p {
+    margin: 4px 0;
+    font-size: 16px;
   }
 }

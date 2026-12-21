@@ -8,29 +8,26 @@ import {
   PANACHE_SUPPORT_WHATSAPP_NUMBER,
 } from "@/lib/registration-links";
 import foundationLogo from "@/assets/foundationlogo.jpeg";
-import flagshipLeftArt from "@/assets/foundation-flagship-left.svg";
-import flagshipRightArt from "@/assets/foundation-flagship-right.svg";
+import makeup from "@/assets/mediliv/Makeup.webp";
+import summit from "@/assets/CYES.jpeg";
 import kovrLogo from "@/assets/sponsors/kovr-cosmetics.svg";
 import kemLogo from "@/assets/sponsors/kem-logo-blanc.png";
 
 const flagshipEvents = [
   {
-    eyebrow: "Panache",
-    title: "EXPO",
-    meta: "6th Edition - 2026",
+    title: "Panache Expo",
+    image: makeup,
     description:
-      "Panache Expo is a charitable organization dedicated to celebrating and advancing the beauty industry through education, recognition, and community empowerment.",
-    ctaLabel: "Explore Expo",
+      "Explore workshops, runway collections and beauty competitions.",
     to: "/panache-expo",
+    ctaLabel: "Explore Panache Expo",
   },
   {
-    eyebrow: "Panache",
-    title: "CYES",
-    meta: "Cameroon Youth Entrepreneurial Summit & Awards",
-    description:
-      "Empowering the next generation of Cameroonian entrepreneurs through mentorship, networking, and recognition of outstanding achievements.",
-    ctaLabel: "Explore CYES",
+    title: "CIYES Summit & Awards",
+    image: summit,
+    description: "Meet mentors, pitch a business or nominate a founder.",
     to: "/cyes",
+    ctaLabel: "Explore the Summit",
   },
 ];
 
@@ -43,61 +40,38 @@ export default function FoundationHome() {
   return (
     <>
       <main data-editorial="" className="text-center overflow-hidden">
-        <section className="web-wash px-6 pt-8 pb-28 md:pb-52">
+        <section className="programme text-left">
           <img
             src={foundationLogo}
-            className="w-44 h-24 object-contain mx-auto mix-blend-multiply"
+            className="w-40 h-16 object-contain mb-8 mix-blend-multiply"
             alt="Panache Foundation"
           />
-          <h1 className="mt-20 md:mt-44 text-5xl md:text-[4rem] font-bold tracking-tight leading-none">
-            Panache Expo <span className="font-display">Foundation</span>
+          <h1 className="review-title">
+            Panache Expo <em>Foundation</em>
           </h1>
-          <InkText
-            intro
-            className="mx-auto mt-8 max-w-[1050px] text-[clamp(1.5rem,3.2vw,3rem)] font-medium leading-[1.16] tracking-tight"
-          >
-            Empowering communities through excellence in beauty, fashion, and
-            youth entrepreneurship. Choose your path to discover our
-            initiatives.
+          <InkText intro className="programme-copy !max-w-none">
+            We bring beauty professionals, designers and young entrepreneurs
+            together across Cameroon.
           </InkText>
-        </section>
-        <section className="relative px-6 py-16 md:py-24">
-          <img
-            className="absolute left-0 top-1/4 w-[13%] hidden lg:block"
-            src={flagshipLeftArt}
-            alt=""
-          />
-          <img
-            className="absolute right-0 top-1/4 w-[13%] hidden lg:block"
-            src={flagshipRightArt}
-            alt=""
-          />
-          <h2 className="web-heading">
-            Our Flagship <span className="font-display">Events</span>
-          </h2>
-          <div
-            data-sequence=""
-            className="mx-auto mt-16 grid md:grid-cols-2 gap-14 max-w-3xl"
-          >
+          <div className="mt-10 grid md:grid-cols-2 gap-9" data-sequence="">
             {flagshipEvents.map((event) => (
-              <article
-                data-reveal=""
-                key={event.to}
-                className="flex flex-col items-center"
-              >
-                <h3 className="text-6xl font-bold leading-none">
-                  <span className="block text-lg">{event.eyebrow}</span>
+              <Link key={event.to} to={event.to} className="group">
+                <div className="overflow-hidden rounded-2xl">
+                  <img
+                    src={event.image}
+                    alt=""
+                    className="aspect-[1.64] object-cover w-full motion-safe:transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <h2 className="mt-5 text-3xl font-medium tracking-tight">
                   {event.title}
-                </h3>
-                <p className="mt-4 md:min-h-12 font-semibold">{event.meta}</p>
-                <Link className="web-pill mt-6 gap-3" to={event.to}>
+                </h2>
+                <p className="mt-3 text-lg">{event.description}</p>
+                <span className="programme-link">
                   {event.ctaLabel}
-                  <ArrowRight size={17} />
-                </Link>
-                <p data-detail="" className="mt-5 leading-snug">
-                  {event.description}
-                </p>
-              </article>
+                  <ArrowRight size={19} />
+                </span>
+              </Link>
             ))}
           </div>
         </section>

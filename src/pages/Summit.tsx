@@ -1,7 +1,7 @@
 import { InkText } from "@/components/InkText";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Check, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { Header } from "@/components/Header";
 import photo from "@/assets/CYES.jpeg";
@@ -49,19 +49,25 @@ export function Summit({ archive = false, verify = false }) {
   const [error, fail] = useState(false);
   const [busy, wait] = useState(false);
   const query = new URLSearchParams(location.search);
-  const txRef = query.get("tx_ref");
+  const txRef = query.get("tx_ref") || query.get("txRef");
+  const reference =
+    query.get("reference") ||
+    query.get("transId") ||
+    query.get("transaction_id");
+  const missing = verify && !txRef && !reference;
   useEffect(() => {
     if (archive) return;
     let live = true;
     update(undefined);
     fail(false);
     pick("");
+    if (missing) return;
     api(
       verify
         ? {
             action: "verifyTicketPayment",
             txRef,
-            reference: query.get("reference"),
+            reference,
           }
         : undefined,
     )
@@ -74,7 +80,7 @@ export function Summit({ archive = false, verify = false }) {
     return () => {
       live = false;
     };
-  }, [archive, verify, txRef]);
+  }, [archive, verify, txRef, reference, missing]);
   const e: Settings = data?.event || empty;
   const ticket = data?.ticket;
   const title = (k) =>
@@ -99,6 +105,36 @@ export function Summit({ archive = false, verify = false }) {
       e.venue
     : t("Dates and venue to be confirmed", "Dates et lieu à confirmer");
   const amount = available(e, selected);
+  const benefits = [
+    [
+      t("Cultural & Awards Night", "Soirée culturelle et de remise des prix"),
+      t("Not included", "Non incluse"),
+      t("Included", "Incluse"),
+    ],
+    [
+      t("Entry and seating", "Accueil et places"),
+      t("Standard", "Standard"),
+      t(
+        "Priority entry, reserved front row",
+        "Entrée prioritaire, premier rang réservé",
+      ),
+    ],
+    [
+      t("Refreshments", "Rafraîchissements"),
+      t("Included", "Inclus"),
+      t("VIP area", "Espace VIP"),
+    ],
+    [
+      t("Certificate of participation", "Attestation de participation"),
+      t("Digital", "Numérique"),
+      t("Printed", "Imprimée"),
+    ],
+    [
+      t("CIYES souvenirs", "Souvenirs CIYES"),
+      t("Not included", "Non inclus"),
+      t("Included", "Inclus"),
+    ],
+  ];
   const notice = (
     <p role="alert">
       {verify
@@ -124,32 +160,66 @@ export function Summit({ archive = false, verify = false }) {
       <Header onChange={set} />
       <main>
         {archive ? (
-          <>
-            <h1>2026 Awards Night</h1>
-            <p>
-              {t(
-                "Ticket sales ended. Your original email contains your ticket and download link.",
-                "La billetterie est fermée. Retrouvez votre billet et son lien de téléchargement dans votre e-mail de confirmation.",
-              )}
-            </p>
-            <Link className="go" to="/cyes/tickets">
-              CIYES Summit 2027 →
-            </Link>
-          </>
-        ) : verify ? (
-          <>
+          <section className="intro">
+            <div>
+              <h1>
+                {t("Awards Night", "Soirée de remise des prix")} <em>2026</em>
+              </h1>
+              <p>
+                {t(
+                  "Ticket sales ended. Your original email contains your ticket and download link.",
+                  "La billetterie est fermée. Retrouvez votre billet et son lien de téléchargement dans votre e-mail de confirmation.",
+                )}
+              </p>
+              <Link className="go" to="/cyes/contact">
+                {t(
+                  "Get help with a 2026 ticket",
+                  "Aide pour un billet de 2026",
+                )}
+              </Link>
+              <p>
+                <Link to="/cyes/tickets">CIYES Summit 2027 →</Link>
+              </p>
+            </div>
+            <img src={photo} alt="CIYES" />
+          </section>
+        ) : missing ? (
+          <section className="intro">
             <h1>
-              {ticket
-                ? t("Your pass is ready", "Votre pass est prêt")
-                : error
-                  ? t("Check your payment", "Vérifiez votre paiement")
-                  : !data
-                    ? t("Checking payment…", "Vérification du paiement…")
-                    : data.status === "pending"
-                      ? t("Payment pending", "Paiement en attente")
-                      : t("Payment unsuccessful", "Échec du paiement")}
+              {t(
+                "Missing payment reference",
+                "Référence de paiement manquante",
+              )}
             </h1>
-            <p>{txRef}</p>
+            <div>
+              <p>
+                {t(
+                  "Open the full link in your CamPay message. We can’t check this payment without its reference. If you were charged, contact us before paying again.",
+                  "Ouvrez le lien complet dans le message de CamPay. Sans référence, nous ne pouvons pas vérifier ce paiement. Si vous avez été débité, contactez-nous avant de payer à nouveau.",
+                )}
+              </p>
+              <Link className="go" to="/cyes/contact">
+                {t("Get ticket help", "Contacter la billetterie")}
+              </Link>
+            </div>
+          </section>
+        ) : verify ? (
+          <section className="intro">
+            <div aria-live="polite">
+              CIYES Summit 2027
+              <h1>
+                {ticket
+                  ? t("Your pass is ready", "Votre pass est prêt")
+                  : error
+                    ? t("Check your payment", "Vérifiez votre paiement")
+                    : !data
+                      ? t("Checking payment…", "Vérification du paiement…")
+                      : data.status === "pending"
+                        ? t("Payment pending", "Paiement en attente")
+                        : t("Payment unsuccessful", "Échec du paiement")}
+              </h1>
+              <p>{txRef || reference}</p>
+            </div>
             {ticket ? (
               <article>
                 <h2>
@@ -166,8 +236,13 @@ export function Summit({ archive = false, verify = false }) {
                         "Dates et lieu à confirmer",
                       )}
                 </p>
-                <img width="210" alt="QR" src={ticket.qr_image_data_url} />
-                {ticket.ticket_code}
+                <img
+                  width="210"
+                  className="w-52 h-auto"
+                  alt="QR"
+                  src={ticket.qr_image_data_url}
+                />
+                <strong className="text-center">{ticket.ticket_code}</strong>
                 <p>
                   {t(
                     "Show this code once on each day.",
@@ -188,7 +263,7 @@ export function Summit({ archive = false, verify = false }) {
                 {details}
               </article>
             ) : (
-              <>
+              <div>
                 {error && notice}
                 {data?.status === "pending" && (
                   <p>
@@ -216,33 +291,24 @@ export function Summit({ archive = false, verify = false }) {
                     {t("Return to tickets", "Retour aux billets")}
                   </Link>
                 )}
-              </>
+              </div>
             )}
-          </>
+          </section>
         ) : (
           <>
             <section className="intro">
               <div>
                 <h1>
-                  CIYES <em>Summit</em> 2027
+                  CIYES Summit <em>2027</em>
                 </h1>
-                <p>
-                  <strong>
-                    {t(
-                      "Be part of 1,000+ young leaders, professionals, entrepreneurs and innovators.",
-                      "Rejoignez plus de 1 000 jeunes leaders, professionnels, entrepreneurs et innovateurs.",
-                    )}
-                  </strong>
-                </p>
-                <InkText intro>
-                  {t(
-                    "Connect with people shaping leadership, technology, agriculture, entrepreneurship and sustainable development across Cameroon and Africa.",
-                    "Rencontrez celles et ceux qui font avancer le leadership, la technologie, l’agriculture, l’entrepreneuriat et le développement durable au Cameroun et en Afrique.",
-                  )}
-                </InkText>
                 <strong>{dates}</strong>
               </div>
-              <img src={photo} alt="CIYES" />
+              <InkText intro>
+                {t(
+                  "Both passes include the Day 3 workshops, Day 4 Summit, access to the delegate community and your official delegate flyer.",
+                  "Les deux pass donnent accès aux ateliers du jour 3, au sommet du jour 4 et à la communauté des délégués. Vous recevrez aussi votre visuel officiel.",
+                )}
+              </InkText>
             </section>
             <div className="bar">
               <h2>{t("Delegate passes", "Pass délégués")}</h2>
@@ -270,192 +336,179 @@ export function Summit({ archive = false, verify = false }) {
                 )}
               </p>
             )}
-            <div className="passes" data-sequence="">
+            <div id="pass-options" className="passes">
+              <div className="pass-labels" aria-hidden="true">
+                <h3>{t("One delegate", "Un délégué")}</h3>
+                <span>{t("Early registration", "Inscription anticipée")}</span>
+                <span>{t("Late registration", "Inscription tardive")}</span>
+                {benefits.map(([label]) => (
+                  <span key={label}>{label}</span>
+                ))}
+              </div>
               {tiers.map((k) => {
                 const vip = k === "vip",
                   active = available(e, k);
                 return (
                   <article key={k} className={vip ? "vip" : ""}>
                     <h3>{title(k)}</h3>
-                    <div className="rates">
-                      {["early", "late"].map((phase) => (
-                        <div
-                          key={phase}
-                          className={e.phase === phase ? "current" : ""}
-                        >
+                    {["early", "late"].map((phase) => (
+                      <span
+                        key={phase}
+                        className={e.phase === phase ? "current" : ""}
+                      >
+                        <small>
                           {phase === "early"
                             ? t("Early registration", "Inscription anticipée")
                             : t("Late registration", "Inscription tardive")}
-                          <b>{price(prices[k][phase])}</b>
-                        </div>
-                      ))}
+                        </small>
+                        <b>{price(prices[k][phase])}</b>
+                      </span>
+                    ))}
+                    {benefits.map(([label, regular, premium]) => (
+                      <span key={label}>
+                        <small>{label}</small>
+                        {vip ? premium : regular}
+                      </span>
+                    ))}
+                    <div>
+                      {active && data?.payment?.payments_configured ? (
+                        <button
+                          className="go"
+                          disabled={busy}
+                          onClick={() => {
+                            pick(k);
+                            fail(false);
+                            requestAnimationFrame(() => {
+                              document
+                                .getElementById("delegate")
+                                ?.focus({ preventScroll: true });
+                              document
+                                .querySelector(".booking")
+                                ?.scrollIntoView({ block: "start" });
+                            });
+                          }}
+                        >
+                          {t("Choose ", "Choisir ") + title(k)}
+                          <ArrowRight size={18} />
+                        </button>
+                      ) : (
+                        <strong>
+                          {e.closed_tiers.includes(k)
+                            ? t("Sold out", "Complet")
+                            : active
+                              ? t(
+                                  "Payment unavailable",
+                                  "Paiement indisponible",
+                                )
+                              : ""}
+                        </strong>
+                      )}
                     </div>
-                    <ul>
-                      {[
-                        t(
-                          "Day 3 workshops and Day 4 summit",
-                          "Ateliers du jour 3 et sommet du jour 4",
-                        ),
-                        t(
-                          "Delegate community before and after the event",
-                          "Communauté des délégués avant et après l’événement",
-                        ),
-                        ...(vip
-                          ? [
-                              t(
-                                "Access to the Cultural & Awards Night",
-                                "Accès à la soirée culturelle et de remise des prix",
-                              ),
-                              t(
-                                "Priority check-in and fast entry",
-                                "Accueil et entrée prioritaires",
-                              ),
-                              t(
-                                "Reserved front-row seating",
-                                "Place réservée au premier rang",
-                              ),
-                              t(
-                                "VIP refreshments area",
-                                "Espace de rafraîchissements VIP",
-                              ),
-                              t(
-                                "Exclusive CIYES souvenirs",
-                                "Souvenirs exclusifs CIYES",
-                              ),
-                              t(
-                                "Printed certificate of participation",
-                                "Attestation de participation imprimée",
-                              ),
-                            ]
-                          : [
-                              t(
-                                "Digital certificate of participation",
-                                "Attestation de participation numérique",
-                              ),
-                              t("Refreshments", "Rafraîchissements"),
-                            ]),
-                        t(
-                          "Official CIYES 2027 " +
-                            (vip ? "VIP" : "Regular") +
-                            " delegate flyer",
-                          "Visuel officiel CIYES 2027 du délégué " +
-                            (vip ? "VIP" : "standard"),
-                        ),
-                      ].map((line) => (
-                        <li key={line}>
-                          <Check size={17} />
-                          {line}
-                        </li>
-                      ))}
-                    </ul>
-                    {active && data?.payment?.payments_configured ? (
-                      <button
-                        className="go"
-                        disabled={busy}
-                        onClick={() => {
-                          pick(k);
-                          fail(false);
-                          requestAnimationFrame(() =>
-                            document.getElementById("delegate")?.focus(),
-                          );
-                        }}
-                      >
-                        {t("Choose ", "Choisir ") + title(k)}
-                        <ArrowRight size={18} />
-                      </button>
-                    ) : (
-                      <strong>
-                        {e.closed_tiers.includes(k)
-                          ? t("Sold out", "Complet")
-                          : active
-                            ? t("Payment unavailable", "Paiement indisponible")
-                            : ""}
-                      </strong>
-                    )}
                   </article>
                 );
               })}
             </div>
             {!!amount && (
-              <form
-                onSubmit={async (ev) => {
-                  ev.preventDefault();
-                  if (busy) return;
-                  wait(true);
-                  fail(false);
-                  try {
-                    const res = await api({
-                      action: "initializeTicketPayment",
-                      eventSlug: summit,
-                      packageSlug: selected,
-                      lang,
-                      phase: e.phase,
-                      ...Object.fromEntries(new FormData(ev.currentTarget)),
-                    });
-                    location.assign(res.order.payment_link);
-                  } catch {
-                    wait(false);
-                    fail(true);
-                  }
-                }}
-              >
-                <h2>{title(selected)}</h2>
-                <strong>{dates}</strong>
-                <label>
-                  {t("Full name for your pass", "Nom complet sur votre pass")}
-                  <input
-                    id="delegate"
-                    name="buyerName"
-                    maxLength={90}
-                    required
-                  />
-                </label>
-                <label>
-                  Email
-                  <input type="email" name="buyerEmail" required />
-                </label>
-                <label>
-                  WhatsApp ({t("optional", "facultatif")})
-                  <input
-                    type="tel"
-                    name="buyerWhatsapp"
-                    pattern="[+]?[0-9 ]{9,18}"
-                    onChange={(ev) => {
-                      ev.currentTarget.form.querySelector<HTMLInputElement>(
-                        "[name=whatsappConsent]",
-                      ).required = !!ev.target.value;
-                    }}
-                  />
-                </label>
-                <label>
-                  <input type="checkbox" name="whatsappConsent" />{" "}
-                  {t(
-                    "I agree to receive ticket updates on WhatsApp",
-                    "J’accepte les messages WhatsApp concernant mon billet",
+              <section className="programme-split booking">
+                <div>
+                  <h2>{title(selected)}</h2>
+                  <b>{price(amount)}</b>
+                  <strong>{dates}</strong>
+                  <p>
+                    {t(
+                      "Enter the delegate’s name as it should appear on the pass. We’ll email the QR code after CamPay confirms payment.",
+                      "Indiquez le nom à afficher sur le pass. Nous vous enverrons le code QR par e-mail dès que CamPay aura confirmé le paiement.",
+                    )}
+                  </p>
+                  <a className="underline" href="#pass-options">
+                    {t("Change pass", "Changer de pass")}
+                  </a>
+                </div>
+                <form
+                  onSubmit={async (ev) => {
+                    ev.preventDefault();
+                    if (busy) return;
+                    wait(true);
+                    fail(false);
+                    try {
+                      const res = await api({
+                        action: "initializeTicketPayment",
+                        eventSlug: summit,
+                        packageSlug: selected,
+                        lang,
+                        phase: e.phase,
+                        ...Object.fromEntries(new FormData(ev.currentTarget)),
+                      });
+                      location.assign(res.order.payment_link);
+                    } catch {
+                      wait(false);
+                      fail(true);
+                    }
+                  }}
+                >
+                  <h2>{t("Delegate details", "Coordonnées du délégué")}</h2>
+                  <label>
+                    {t("Full name for your pass", "Nom complet sur votre pass")}
+                    <input
+                      id="delegate"
+                      name="buyerName"
+                      maxLength={90}
+                      required
+                    />
+                  </label>
+                  <label>
+                    Email
+                    <input type="email" name="buyerEmail" required />
+                  </label>
+                  <label>
+                    WhatsApp ({t("optional", "facultatif")})
+                    <input
+                      type="tel"
+                      name="buyerWhatsapp"
+                      pattern="[+]?[0-9 ]{9,18}"
+                      onChange={(ev) => {
+                        ev.currentTarget.form.querySelector<HTMLInputElement>(
+                          "[name=whatsappConsent]",
+                        ).required = !!ev.target.value;
+                      }}
+                    />
+                  </label>
+                  <label>
+                    <input type="checkbox" name="whatsappConsent" />{" "}
+                    {t(
+                      "I agree to receive ticket updates on WhatsApp",
+                      "J’accepte les messages WhatsApp concernant mon billet",
+                    )}
+                  </label>
+                  <p>{details}</p>
+                  <p>
+                    CamPay · Mobile Money{" "}
+                    {t("or card where available", "ou carte si disponible")}
+                  </p>
+                  {data.payment.demo_mode && (
+                    <b>DEMO · {price(data.payment.demo_payment_amount_xaf)}</b>
                   )}
-                </label>
-                <p>{details}</p>
-                <p>
-                  CamPay · Mobile Money{" "}
-                  {t("or card where available", "ou carte si disponible")}
-                </p>
-                {data.payment.demo_mode && (
-                  <b>DEMO · {price(data.payment.demo_payment_amount_xaf)}</b>
-                )}
-                <button className="go" disabled={busy}>
-                  {busy
-                    ? t("Opening CamPay…", "Ouverture de CamPay…")
-                    : t("Pay ", "Payer ") +
-                      price(
-                        data.payment.demo_mode
-                          ? data.payment.demo_payment_amount_xaf
-                          : amount,
-                      )}
-                </button>
-                {error && notice}
-              </form>
+                  <button className="go" disabled={busy}>
+                    {busy
+                      ? t("Opening CamPay…", "Ouverture de CamPay…")
+                      : t("Pay ", "Payer ") +
+                        price(
+                          data.payment.demo_mode
+                            ? data.payment.demo_payment_amount_xaf
+                            : amount,
+                        )}
+                  </button>
+                  {error && notice}
+                </form>
+              </section>
             )}
             <section className="faq">
+              <p>
+                {t(
+                  "Join 1,000+ young leaders, professionals, entrepreneurs and innovators from Cameroon and across Africa.",
+                  "Rejoignez plus de 1 000 jeunes leaders, professionnels, entrepreneurs et innovateurs du Cameroun et de toute l’Afrique.",
+                )}
+              </p>
               <h2>{t("Before you book", "Avant de réserver")}</h2>
               {[
                 [
@@ -536,27 +589,39 @@ export function Manager() {
   return (
     <div className="summit">
       <main>
-        <h1>Summit sales</h1>
-        <form
-          onSubmit={(ev) => {
-            ev.preventDefault();
-            load();
-          }}
-        >
-          <label>
-            Manager key
-            <input
-              required
-              type="password"
-              value={key}
-              onChange={(ev) => {
-                set(ev.target.value);
-                edit(undefined);
-              }}
-            />
-          </label>
-          <button className="go">Refresh sales and settings</button>
-        </form>
+        <section className="programme-split">
+          <div>
+            <h1>
+              Summit <em>sales</em>
+            </h1>
+            <p>
+              Check payments, update the venue and dates, or close a pass when
+              seats run out.
+            </p>
+          </div>
+          <form
+            onSubmit={(ev) => {
+              ev.preventDefault();
+              load();
+            }}
+          >
+            <label>
+              Manager key
+              <input
+                required
+                type="password"
+                value={key}
+                onChange={(ev) => {
+                  set(ev.target.value);
+                  edit(undefined);
+                }}
+              />
+            </label>
+            <button className="go">
+              {settings ? "Refresh sales and settings" : "Open Summit sales"}
+            </button>
+          </form>
+        </section>
         {settings && (
           <form
             onSubmit={(ev) => {
@@ -564,16 +629,44 @@ export function Manager() {
               load(true);
             }}
           >
+            <h2>Pass sales</h2>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left tabular-nums whitespace-nowrap">
+                <thead>
+                  <tr>
+                    {[
+                      "Pass",
+                      "Paid",
+                      "Pending",
+                      "Revenue (FCFA)",
+                      "Day 3",
+                      "Day 4",
+                    ].map((label) => (
+                      <th key={label} className="py-3 pr-4">
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {counts.map((row) => (
+                    <tr className="border-t" key={row.tier}>
+                      <th className="py-3 pr-4">{row.tier}</th>
+                      <td>{row.paid}</td>
+                      <td>{row.pending}</td>
+                      <td>{Number(row.revenue).toLocaleString("en-GB")}</td>
+                      <td>{row.day3}</td>
+                      <td>{row.day4}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <h2>Sales settings</h2>
             <p>
               Closing sales stops new orders. Delegates with pending payments
               can still finish paying at their original price.
             </p>
-            {counts.map((row) => (
-              <p key={row.tier}>
-                <b>{row.tier}</b> · {row.paid} paid · {row.pending} pending ·{" "}
-                {row.revenue} FCFA · Day 3: {row.day3} · Day 4: {row.day4}
-              </p>
-            ))}
             {["event_date", "day4", "venue"].map((k, i) => (
               <label key={k}>
                 {["Day 3", "Day 4", "Venue"][i]}

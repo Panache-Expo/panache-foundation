@@ -1,6 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
-import { Badge } from "@/components/ui/badge";
+
 import { Button } from "@/components/ui/button";
 import {
   PANACHE_SUPPORT_WHATSAPP_HREF,
@@ -13,6 +13,7 @@ const lastUpdated = "June 1, 2026";
 const privacySections = [
   {
     title: "Information We Collect",
+    question: "What information do we collect?",
     body: [
       "Registration and application details such as name, email address, phone number, city, country, competition category, social handles, portfolio links, experience, motivation, and related form answers.",
       "Voting and ticketing details such as nominee or contestant selected, vote count, ticket package, payment status, transaction reference, receipt email, and related support notes.",
@@ -23,6 +24,7 @@ const privacySections = [
   },
   {
     title: "How We Use Information",
+    question: "How do we use it?",
     body: [
       "To receive, review, and manage event registrations, competition applications, voting entries, ticket purchases, and participant records.",
       "To verify payments, issue receipts, reconcile successful transactions, prevent fraud, and resolve support issues.",
@@ -33,6 +35,7 @@ const privacySections = [
   },
   {
     title: "Payments",
+    question: "Who handles payments?",
     body: [
       "Payments are processed through third-party payment providers such as CamPay. Panache Foundation stores payment references, statuses, amounts, and receipts needed to confirm transactions, but does not intentionally collect full card or mobile money PIN details.",
       "Payment providers may process personal and transaction data under their own privacy and security practices.",
@@ -40,6 +43,7 @@ const privacySections = [
   },
   {
     title: "WhatsApp and Group Messages",
+    question: "How do we use WhatsApp messages?",
     body: [
       "If you send information through WhatsApp, Panache Foundation may use that information to provide support, register participants, confirm payments, or communicate event updates.",
       "Panache Foundation should only import or process WhatsApp group content when the relevant participants have been informed and the data is necessary for registration, voting, or event administration.",
@@ -48,6 +52,7 @@ const privacySections = [
   },
   {
     title: "Sharing Information",
+    question: "Who can receive your information?",
     body: [
       "We may share information with service providers that help operate the website, database, storage, email, payments, analytics, ticketing, and event administration.",
       "We may share limited public information for nominees, contestants, speakers, participants, winners, sponsors, or event listings when that publication is part of the program.",
@@ -56,6 +61,7 @@ const privacySections = [
   },
   {
     title: "Retention and Security",
+    question: "How long do we keep your information and how do we protect it?",
     body: [
       "We keep information for as long as needed to run programs, resolve disputes, maintain receipts and records, satisfy legal or accounting requirements, and protect the integrity of voting and ticketing systems.",
       "We use reasonable technical and organizational safeguards, including restricted admin access, database security controls, and secure service providers. No online system can be guaranteed to be completely secure.",
@@ -63,6 +69,7 @@ const privacySections = [
   },
   {
     title: "Your Choices",
+    question: "What can you ask us to change?",
     body: [
       "You may request access, correction, or deletion of your personal information, subject to records we need to keep for payments, fraud prevention, legal, accounting, voting integrity, or event safety reasons.",
       "You may ask us to stop non-essential communications. Operational messages about payments, applications, tickets, or event participation may still be sent when necessary.",
@@ -71,12 +78,14 @@ const privacySections = [
   },
   {
     title: "Children and Minors",
+    question: "What if the participant is a minor?",
     body: [
       "The website is intended for event, competition, voting, ticketing, and foundation program participation. If a participant is a minor, a parent, guardian, school, or authorized representative should provide consent where required.",
     ],
   },
   {
     title: "Updates",
+    question: "How will you know if this policy changes?",
     body: [
       "We may update this policy when website features, programs, laws, vendors, or operating practices change. The latest version will be posted on this page with the updated date.",
     ],
@@ -88,46 +97,63 @@ const PrivacyPolicyPage = () => {
     <div className="min-h-screen bg-canvas">
       <Header />
 
-      <main className="pb-20 pt-24 md:pb-24">
-        <section className="mx-auto max-w-5xl px-6 md:px-10">
-          <Badge className="rounded-full bg-raised px-4 py-2 text-primary hover:bg-raised">
-            Privacy Policy
-          </Badge>
+      <main className="programme">
+        <div className="flex items-center justify-between flex-wrap gap-4">
+          <h1 className="review-title">
+            Privacy <em>policy</em>
+          </h1>
+          <p>Updated {lastUpdated}</p>
+        </div>
+        <div>
+          <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink/70 md:text-lg">
+            This policy explains how Panache Foundation collects, uses, stores,
+            and protects personal information through the Panache Foundation,
+            Panache Expo, CYES, Panache 360, Panache D&apos;or, voting,
+            registration, ticketing, and related event websites.
+          </p>
+          <p className="mt-4 max-w-3xl font-sans text-sm leading-relaxed text-ink/62">
+            This page is an operational privacy notice for users of the site. It
+            should be reviewed by qualified legal counsel for formal legal
+            compliance.
+          </p>
+        </div>
 
-          <div className="mt-6 rounded-[20px] border border-black/8 bg-white p-6 shadow-soft md:p-10">
-            <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-              Last updated: {lastUpdated}
-            </p>
-            <h1 className="mt-4 font-sans text-[clamp(2.8rem,6vw,5.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-              Panache Foundation Privacy Policy
-            </h1>
-            <p className="mt-6 max-w-3xl font-sans text-base leading-relaxed text-ink/70 md:text-lg">
-              This policy explains how Panache Foundation collects, uses, stores,
-              and protects personal information through the Panache Foundation,
-              Panache Expo, CYES, Panache 360, Panache D&apos;or, voting,
-              registration, ticketing, and related event websites.
-            </p>
-            <p className="mt-4 max-w-3xl font-sans text-sm leading-relaxed text-ink/62">
-              This page is an operational privacy notice for users of the site.
-              It should be reviewed by qualified legal counsel for formal legal
-              compliance.
-            </p>
-          </div>
-
-          <div className="mt-8 space-y-5">
-            {privacySections.map((section) => (
+        <div className="mt-10 border-t pt-9 grid gap-8 lg:grid-cols-[1fr_2.6fr] items-start">
+          <nav
+            className="lg:sticky lg:top-28 grid gap-3"
+            aria-label="Policy contents"
+          >
+            {privacySections.map((section, i) => (
+              <a
+                key={section.title}
+                href={"#policy-" + i}
+                className="text-lg hover:underline"
+              >
+                {section.title}
+              </a>
+            ))}
+            <a
+              className="programme-link justify-self-start"
+              href="#privacy-contact"
+            >
+              Contact
+            </a>
+          </nav>
+          <div className="space-y-10">
+            {privacySections.map((section, i) => (
               <section
                 key={section.title}
-                className="rounded-[20px] border border-black/8 bg-white p-5 md:p-7"
+                id={"policy-" + i}
+                className="scroll-mt-32 max-w-[68ch]"
               >
                 <h2 className="font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
-                  {section.title}
+                  {section.question}
                 </h2>
                 <div className="mt-4 space-y-3">
                   {section.body.map((paragraph) => (
                     <p
                       key={paragraph}
-                      className="font-sans text-sm leading-relaxed text-ink/68 md:text-base"
+                      className="font-sans text-base leading-relaxed text-ink/80 md:text-lg"
                     >
                       {paragraph}
                     </p>
@@ -137,11 +163,14 @@ const PrivacyPolicyPage = () => {
             ))}
           </div>
 
-          <section className="mt-8 rounded-[20px] border border-primary/18 bg-white p-5 md:p-7">
+          <section
+            id="privacy-contact"
+            className="scroll-mt-28 mt-8 rounded-[20px] border border-primary/18 bg-white p-5 md:p-7"
+          >
             <h2 className="font-sans text-2xl font-semibold tracking-[-0.025em] text-ink">
               Contact
             </h2>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-ink/68 md:text-base">
+            <p className="mt-3 font-sans text-base leading-relaxed text-ink/80 md:text-lg">
               For privacy questions, corrections, or data requests, contact
               Panache Foundation support on WhatsApp at{" "}
               <span className="font-semibold text-ink">
@@ -154,7 +183,11 @@ const PrivacyPolicyPage = () => {
                 asChild
                 className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
-                <a href={PANACHE_SUPPORT_WHATSAPP_HREF} target="_blank" rel="noreferrer">
+                <a
+                  href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   Contact Support
                 </a>
               </Button>
@@ -167,7 +200,7 @@ const PrivacyPolicyPage = () => {
               </Button>
             </div>
           </section>
-        </section>
+        </div>
       </main>
 
       <Footer />

@@ -174,7 +174,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       perMonth: (amount) => `${amount} / month`,
       bestValue: "Best value",
       early: { label: "Early-user price", normally: "Normally", earlyPay: "Early users pay" },
-      note: "Minimum 3 months · pay with MTN MoMo or Orange Money. Join the waitlist to be among the first users and hear when Pro pre-orders open.",
+      note: "Join the waitlist for free. We’ll let you know when Pro pre-orders open. You can then pay with MTN MoMo or Orange Money.",
       cta: "Join the waitlist",
     },
     faq: {
@@ -192,7 +192,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     },
     waitlist: {
       title: "Join the waitlist",
-      text: "Leave your WhatsApp number. We'll send you the link the day the app opens.",
+      text: "We’ll send the download link to your WhatsApp number when CIYES launches in 2027.",
       name: "Full name",
       phone: "WhatsApp number",
       phonePlaceholder: "6 70 00 00 00",
@@ -341,7 +341,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       perMonth: (amount) => `${amount} / mois`,
       bestValue: "Meilleure offre",
       early: { label: "Prix premiers utilisateurs", normally: "Normalement", earlyPay: "Les premiers utilisateurs paient" },
-      note: "Minimum 3 mois · paiement par MTN MoMo ou Orange Money. Rejoins la liste d'attente pour faire partie des premiers utilisateurs et être prévenu dès l'ouverture des précommandes Pro.",
+      note: "L’inscription sur la liste d’attente est gratuite. On te préviendra à l’ouverture des précommandes Pro. Tu pourras alors payer par MTN MoMo ou Orange Money.",
       cta: "Rejoindre la liste d'attente",
     },
     faq: {
@@ -359,7 +359,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     },
     waitlist: {
       title: "Rejoins la liste d'attente",
-      text: "Laisse ton numéro WhatsApp. On t'envoie le lien le jour de l'ouverture de l'appli.",
+      text: "On t’enverra le lien de téléchargement sur WhatsApp dès la sortie de CIYES en 2027.",
       name: "Nom complet",
       phone: "Numéro WhatsApp",
       phonePlaceholder: "6 70 00 00 00",

@@ -17,7 +17,7 @@ const brandConfig = {
   cyes: {
     title: "CYES & Awards ticket confirmation",
     backHref: "/cyes/awards-night/2026",
-    backLabel: "Back to CYES & Awards tickets",
+    backLabel: "2026 CIYES ticket help",
     accent: "text-cyes-green",
     button: "bg-cyes-green hover:bg-cyes-green/92",
     bg: "bg-canvas",
@@ -25,7 +25,7 @@ const brandConfig = {
   "panache-dor": {
     title: "Panache D'or ticket confirmation",
     backHref: "/panache-expo/panache-dor/tickets",
-    backLabel: "Back to Panache D'or tickets",
+    backLabel: "2026 Panache D’or ticket help",
     accent: "text-primary",
     button: "bg-ink hover:bg-ink/92",
     bg: "bg-canvas",
@@ -285,6 +285,38 @@ export const EventTicketPaymentVerifyPage = ({
     result?.email?.error ||
     "Ticket was created, but the email was not sent.";
 
+  if (!txRef && !reference && !previewMode)
+    return (
+      <>
+        <Header />
+        <main className="programme-hero">
+          <div>
+            <h1 className="review-title">
+              We can’t verify <em>this ticket.</em>
+            </h1>
+            <p className="programme-copy">
+              The payment reference is missing. Reopen the original payment link or ask the team to check it.
+            </p>
+            <Link className="programme-cta" to={brand === "cyes" ? "/cyes/contact" : "/panache-expo/contact"}>
+              Contact ticket support
+            </Link>
+            <div>
+              <Link className="programme-link" to={config.backHref}>
+                {config.backLabel}
+              </Link>
+            </div>
+          </div>
+          <aside className="bg-primary/5 p-8 rounded-2xl">
+            <h2 className="text-3xl">Were you charged?</h2>
+            <p className="mt-4 text-lg">
+              Don’t pay again. Send the team your transaction reference, amount and payment date. Never share your
+              PIN.
+            </p>
+          </aside>
+        </main>
+        <Footer variant={brand === "cyes" ? "cyes" : undefined} />
+      </>
+    );
   return (
     <div className={`min-h-screen ${config.bg} text-ink`}>
       <Header />
@@ -341,7 +373,7 @@ export const EventTicketPaymentVerifyPage = ({
                 >
                   <Link to={config.backHref}>
                     <Ticket className="mr-2 h-4 w-4" />
-                    {brand === "cyes" ? "2026 Awards Night" : "Buy another ticket"}
+                    {brand === "cyes" ? "2026 Awards Night" : "2026 ticket help"}
                   </Link>
                 </Button>
               </div>

@@ -82,9 +82,9 @@ const eventTraffic = [
 
 const reasonsToBook = [
   "Reach 5,000+ potential customers across the full expo weekend.",
-  "Sell directly while people are already in discovery mode.",
+  "Let visitors try your products and buy on the spot.",
   "Put your brand in front of partners, guests, and entrepreneurs.",
-  "Stay visible across three days of different event traffic.",
+  "Meet a different audience each day.",
 ];
 
 export const ExhibitionStandsPage = () => {
@@ -195,13 +195,13 @@ export const ExhibitionStandsPage = () => {
             <span className="font-display text-[#f4e93f]">Business on the Floor</span>
           </>
         }
-        description={paymentConfig.description}
+        description="Request a stand here, then confirm availability and pricing with the Expo team on WhatsApp."
         panelLabel="Stand booking"
-        panelTitle="Save the request. Continue on WhatsApp."
-        panelDescription={paymentSettings.postSubmitCopy}
+        panelTitle="How to request a stand"
+        panelDescription="The rates below are from July 2026. Ask the team to confirm the current price and reserve your space."
         panelItems={[
-          { label: "Traffic expectation", value: "5,000+ visitors" },
-          { label: "Booking flow", value: "Request first, WhatsApp after" },
+          { label: "2026 attendance estimate", value: "5,000+ visitors" },
+          { label: "Confirmation", value: "WhatsApp" },
           { label: "Contact line", value: PANACHE_SUPPORT_WHATSAPP_NUMBER },
         ]}
       />
@@ -210,8 +210,8 @@ export const ExhibitionStandsPage = () => {
         <section className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.84fr,1.16fr]">
           <ExpoSidebarCard
             eyebrow="Why brands book"
-            title="Three days of real discovery."
-            description="The exhibition floor is strongest when the stand is more than decorative. Panache Expo gives brands a chance to sell, build visibility, and meet customers, partners, and collaborators in one weekend."
+            title="Meet customers at the Expo."
+            description="Show visitors your products, take orders and meet potential partners over three days."
             points={reasonsToBook}
             footer={
               <a
@@ -229,7 +229,7 @@ export const ExhibitionStandsPage = () => {
           <ExpoSurface>
             <div>
               <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
-                Stand options
+                2026 stand prices
               </p>
               <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
                 Choose the space that fits your brand.
@@ -275,7 +275,7 @@ export const ExhibitionStandsPage = () => {
                   Event traffic
                 </p>
                 <h2 className="mt-3 max-w-[10ch] font-sans text-[clamp(2rem,3.5vw,3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-                  Your stand stays visible across the biggest moments.
+                  Who you can meet each day.
                 </h2>
               </div>
 
@@ -315,8 +315,8 @@ export const ExhibitionStandsPage = () => {
             <div className="grid gap-8 lg:grid-cols-[0.82fr,1.18fr]">
               <ExpoSidebarCard
                 eyebrow="Quick registration"
-                title="Save your stand request here."
-                description="Complete the short form first so your details are recorded. Your booking is shared with the team, then you continue in WhatsApp to finalize your stand confirmation."
+                title="Request a stand."
+                description="Send your details here. The team will confirm dates, availability and the current price on WhatsApp."
                 points={[
                   "We need your full name, business name, WhatsApp number, and stand type.",
                   "Stand requests are processed after your WhatsApp confirmation with the team.",

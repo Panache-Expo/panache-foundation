@@ -2,15 +2,12 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { CompetitionPaymentRedirect } from "@/components/registration/CompetitionPaymentRedirect";
 import {
-  ExpoPageHero,
-  ExpoSidebarCard,
-  ExpoSurface,
   expoCheckboxClasses,
   expoInputClasses,
   expoSelectTriggerClasses,
   expoTextareaClasses,
 } from "@/components/registration/ExpoPageShell";
-import { Button } from "@/components/ui/button";
+import { ApplicationSteps } from "@/components/registration/ApplicationSteps";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -30,7 +27,7 @@ import {
   competitionRegistrationLinks,
   getCompetitionPaymentSettings,
 } from "@/lib/registration-links";
-import { ArrowUpRight, Sparkles } from "lucide-react";
+
 import { useEffect, useRef, useState } from "react";
 
 const categories = [
@@ -164,293 +161,243 @@ export const Panache360RegisterPage = () => {
     <div className="min-h-screen bg-canvas">
       <Header />
 
-      <ExpoPageHero
-        eyebrow="Panache 360 Beauty Contest"
-        title={
-          <>
-            Bring Your Craft
-            <br />
-            <span className="font-display text-[#f4e93f]">To The Floor</span>
-          </>
-        }
-        description={paymentConfig.description}
-        image={panache360Backdrop}
-        panelLabel="Application Notes"
-        panelTitle="Live creativity meets structure."
-        panelDescription="Choose your category, tell us about your work, and submit a clean profile we can review quickly."
-        panelItems={[
-          { label: "Categories", value: "8 live contest tracks" },
-          { label: "Registration flow", value: "Saved first, then WhatsApp" },
-          { label: "Review Status", value: "Saved as submitted" },
-        ]}
-      />
-
-      <section className="px-6 pb-20 pt-10 md:pb-24">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.84fr,1.16fr]">
-          <ExpoSidebarCard
-            eyebrow="Before you apply"
-            title="What to prepare."
-            description="A strong Panache 360 application is short, clear, and portfolio-driven. Use the form to show both your skill level and your creative angle."
-            points={[
-              "Select the category that best matches the live skill you want to compete in.",
-              "Add your Instagram or portfolio link so the review team can quickly assess your work.",
-              "Use the motivation field to explain why your style deserves a live Panache platform.",
-            ]}
-            footer={
-              <div className="rounded-[1.25rem] border border-black/10 bg-white/72 px-4 py-4">
-                <div className="flex items-start gap-3">
-                  <Sparkles className="mt-0.5 h-4 w-4 text-primary" />
-                  <div>
-                    <p className="font-sans text-sm font-semibold text-ink">
-                      After you submit
-                    </p>
-                    <p className="mt-1 font-sans text-sm leading-relaxed text-ink/64">
-                      Your application is saved first, then you are redirected to
-                      WhatsApp.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            }
+      <main className="programme programme-split !items-start">
+        <div className="lg:sticky lg:top-28">
+          <h1 className="review-title !text-[clamp(2.2rem,4.5vw,4.25rem)]" data-rise="">
+            Panache 360 <em>application</em>
+          </h1>
+          <p className="programme-copy">
+            Choose one of eight disciplines. Have a link to your work ready for the judges.
+          </p>
+          <img
+            src={panache360Backdrop}
+            alt=""
+            className="hidden lg:block w-full h-56 object-cover object-[center_20%] rounded-2xl"
           />
+          <p className="mt-6 text-base text-ink/75">
+            <strong>After you submit</strong>
+            <br />
+            Keep your application code. You’ll continue on WhatsApp for updates while the team reviews your entry.
+          </p>
+        </div>
+        {submittedApplicationCode ? (
+          <CompetitionPaymentRedirect
+            applicationCode={submittedApplicationCode}
+            paymentHref={paymentSettings.postSubmitHref}
+            title={paymentConfig.successTitle || "Panache 360 Application Received"}
+            description={
+              paymentConfig.successDescription || "Your details are now stored in the Panache registration system."
+            }
+            actionLabel={paymentSettings.ctaLabel}
+            postSubmitCopy={paymentSettings.postSubmitCopy}
+          />
+        ) : (
+          <ApplicationSteps
+            formRef={formRef}
+            titles={["Your discipline", "Work and experience", "Why you want to compete"]}
+            busy={submitCompetitionApplication.isPending || isFinalizingSubmission}
+            onSubmit={handleSubmit}
+          >
+            <div>
+              <div className="mt-5 grid gap-6 md:grid-cols-2">
+                <div className="md:col-span-2">
+                  <Label className="font-sans text-sm font-semibold text-ink">Competition Category</Label>
+                  <Select required value={selectedCategory} onValueChange={setSelectedCategory}>
+                    <SelectTrigger aria-label="Competition category" className={expoSelectTriggerClasses}>
+                      <SelectValue placeholder="Select your category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {categories.map((category) => (
+                        <SelectItem key={category} value={category}>
+                          {category}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div>
+                  <Label htmlFor="firstName" className="font-sans text-sm font-semibold text-ink">
+                    First Name
+                  </Label>
+                  <Input
+                    id="firstName"
+                    name="firstName"
+                    className={expoInputClasses}
+                    placeholder="Your first name"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="lastName" className="font-sans text-sm font-semibold text-ink">
+                    Last Name
+                  </Label>
+                  <Input
+                    id="lastName"
+                    name="lastName"
+                    className={expoInputClasses}
+                    placeholder="Your last name"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="email" className="font-sans text-sm font-semibold text-ink">
+                    Email Address
+                  </Label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    className={expoInputClasses}
+                    placeholder="your.email@example.com"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="phone" className="font-sans text-sm font-semibold text-ink">
+                    WhatsApp Number
+                  </Label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    className={expoInputClasses}
+                    placeholder="WhatsApp number e.g. +237 6XX XXX XXX"
+                    required
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="city" className="font-sans text-sm font-semibold text-ink">
+                    City
+                  </Label>
+                  <Input id="city" name="city" className={expoInputClasses} placeholder="Buea" required />
+                </div>
+                <div>
+                  <Label htmlFor="country" className="font-sans text-sm font-semibold text-ink">
+                    Country
+                  </Label>
+                  <Input
+                    id="country"
+                    name="country"
+                    className={expoInputClasses}
+                    placeholder="Cameroon"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
 
-          {submittedApplicationCode ? (
-            <CompetitionPaymentRedirect
-              applicationCode={submittedApplicationCode}
-              paymentHref={paymentSettings.postSubmitHref}
-              title={paymentConfig.successTitle || "Panache 360 Application Received"}
-              description={
-                paymentConfig.successDescription ||
-                "Your details are now stored in the Panache registration system."
-              }
-              actionLabel={paymentSettings.ctaLabel}
-              postSubmitCopy={paymentSettings.postSubmitCopy}
-            />
-          ) : (
-            <ExpoSurface>
-              <div className="mb-8">
-                <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
-                  Competition form
-                </p>
-                <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-                  Save your application.
-                </h2>
-                <p className="mt-3 max-w-2xl font-sans text-[0.98rem] leading-relaxed text-ink/68">
-                  Complete the essentials below. We&apos;ll store your profile first
-                  and then route you into WhatsApp.
-                </p>
+            <div className="pb-5">
+              <div className="mt-5 grid gap-6 md:grid-cols-2">
+                <div>
+                  <Label htmlFor="currentRole" className="font-sans text-sm font-semibold text-ink">
+                    Current Role
+                  </Label>
+                  <Input
+                    id="currentRole"
+                    name="currentRole"
+                    className={expoInputClasses}
+                    placeholder="Professional barber, student, salon owner..."
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="yearsExperience" className="font-sans text-sm font-semibold text-ink">
+                    Years of Experience
+                  </Label>
+                  <Input
+                    id="yearsExperience"
+                    name="yearsExperience"
+                    type="number"
+                    min="0"
+                    className={expoInputClasses}
+                    placeholder="e.g. 4"
+                  />
+                </div>
+                <div>
+                  <Label htmlFor="instagramHandle" className="font-sans text-sm font-semibold text-ink">
+                    Instagram Handle
+                  </Label>
+                  <Input
+                    id="instagramHandle"
+                    name="instagramHandle"
+                    className={expoInputClasses}
+                    placeholder="@yourhandle"
+                  />
+                </div>
+                <div className="md:col-span-2">
+                  <Label htmlFor="portfolioUrl" className="font-sans text-sm font-semibold text-ink">
+                    Portfolio / Work Link
+                  </Label>
+                  <Input
+                    id="portfolioUrl"
+                    name="portfolioUrl"
+                    type="url"
+                    className={expoInputClasses}
+                    placeholder="https://instagram.com/... or portfolio link"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <>
+              <div className="pb-5">
+                <div className="mt-5 space-y-6">
+                  <div>
+                    <Label htmlFor="motivation" className="font-sans text-sm font-semibold text-ink">
+                      Why do you want to compete?
+                    </Label>
+                    <Textarea
+                      id="motivation"
+                      name="motivation"
+                      className={expoTextareaClasses}
+                      placeholder="Tell us why you want to join Panache 360 and what makes your work stand out."
+                      required
+                    />
+                  </div>
+                  <div>
+                    <Label htmlFor="details" className="font-sans text-sm font-semibold text-ink">
+                      Additional Details
+                    </Label>
+                    <Textarea
+                      id="details"
+                      name="details"
+                      className={expoTextareaClasses}
+                      rows={4}
+                      placeholder="Anything else the Panache team should know before reviewing your application."
+                    />
+                  </div>
+                </div>
               </div>
 
-              <form ref={formRef} className="space-y-8" onSubmit={handleSubmit}>
-                <div>
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
-                    Personal details
-                  </p>
-                  <div className="mt-5 grid gap-6 md:grid-cols-2">
-                    <div>
-                      <Label htmlFor="firstName" className="font-sans text-sm font-semibold text-ink">
-                        First Name
-                      </Label>
-                      <Input id="firstName" name="firstName" className={expoInputClasses} placeholder="Your first name" required />
-                    </div>
-                    <div>
-                      <Label htmlFor="lastName" className="font-sans text-sm font-semibold text-ink">
-                        Last Name
-                      </Label>
-                      <Input id="lastName" name="lastName" className={expoInputClasses} placeholder="Your last name" required />
-                    </div>
-                    <div>
-                      <Label htmlFor="email" className="font-sans text-sm font-semibold text-ink">
-                        Email Address
-                      </Label>
-                      <Input id="email" name="email" type="email" className={expoInputClasses} placeholder="your.email@example.com" required />
-                    </div>
-                    <div>
-                      <Label htmlFor="phone" className="font-sans text-sm font-semibold text-ink">
-                        WhatsApp Number
-                      </Label>
-                      <Input id="phone" name="phone" type="tel" className={expoInputClasses} placeholder="WhatsApp number e.g. +237 6XX XXX XXX" required />
-                    </div>
-                    <div>
-                      <Label htmlFor="city" className="font-sans text-sm font-semibold text-ink">
-                        City
-                      </Label>
-                      <Input id="city" name="city" className={expoInputClasses} placeholder="Buea" required />
-                    </div>
-                    <div>
-                      <Label htmlFor="country" className="font-sans text-sm font-semibold text-ink">
-                        Country
-                      </Label>
-                      <Input id="country" name="country" className={expoInputClasses} placeholder="Cameroon" required />
-                    </div>
-                  </div>
+              <div className="space-y-4 border-t border-black/8 pt-5">
+                <div className="flex items-start space-x-3">
+                  <Checkbox
+                    id="terms"
+                    className={expoCheckboxClasses}
+                    checked={agreedToTerms}
+                    onCheckedChange={(checked) => setAgreedToTerms(checked === true)}
+                  />
+                  <Label htmlFor="terms" className="font-sans text-sm leading-6 text-ink/72">
+                    I confirm that my information is accurate and understand that registration continues on
+                    WhatsApp.
+                  </Label>
                 </div>
 
-                <div className="border-t border-black/8 pt-8">
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
-                    Competition profile
-                  </p>
-                  <div className="mt-5 grid gap-6 md:grid-cols-2">
-                    <div>
-                      <Label className="font-sans text-sm font-semibold text-ink">
-                        Competition Category
-                      </Label>
-                      <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                        <SelectTrigger className={expoSelectTriggerClasses}>
-                          <SelectValue placeholder="Select your category" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {categories.map((category) => (
-                            <SelectItem key={category} value={category}>
-                              {category}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <div>
-                      <Label htmlFor="currentRole" className="font-sans text-sm font-semibold text-ink">
-                        Current Role
-                      </Label>
-                      <Input
-                        id="currentRole"
-                        name="currentRole"
-                        className={expoInputClasses}
-                        placeholder="Professional barber, student, salon owner..."
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="yearsExperience" className="font-sans text-sm font-semibold text-ink">
-                        Years of Experience
-                      </Label>
-                      <Input
-                        id="yearsExperience"
-                        name="yearsExperience"
-                        type="number"
-                        min="0"
-                        className={expoInputClasses}
-                        placeholder="e.g. 4"
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="instagramHandle" className="font-sans text-sm font-semibold text-ink">
-                        Instagram Handle
-                      </Label>
-                      <Input
-                        id="instagramHandle"
-                        name="instagramHandle"
-                        className={expoInputClasses}
-                        placeholder="@yourhandle"
-                      />
-                    </div>
-                    <div className="md:col-span-2">
-                      <Label htmlFor="portfolioUrl" className="font-sans text-sm font-semibold text-ink">
-                        Portfolio / Work Link
-                      </Label>
-                      <Input
-                        id="portfolioUrl"
-                        name="portfolioUrl"
-                        type="url"
-                        className={expoInputClasses}
-                        placeholder="https://instagram.com/... or portfolio link"
-                      />
-                    </div>
-                  </div>
+                <div className="flex items-start space-x-3">
+                  <Checkbox
+                    id="newsletter"
+                    className={expoCheckboxClasses}
+                    checked={newsletterSubscription}
+                    onCheckedChange={(checked) => setNewsletterSubscription(checked === true)}
+                  />
+                  <Label htmlFor="newsletter" className="font-sans text-sm leading-6 text-ink/72">
+                    Keep me updated about Panache Expo announcements and competition information.
+                  </Label>
                 </div>
-
-                <div className="border-t border-black/8 pt-8">
-                  <p className="font-sans text-sm font-semibold uppercase tracking-[0.18em] text-ink/44">
-                    Creative statement
-                  </p>
-                  <div className="mt-5 space-y-6">
-                    <div>
-                      <Label htmlFor="motivation" className="font-sans text-sm font-semibold text-ink">
-                        Why do you want to compete?
-                      </Label>
-                      <Textarea
-                        id="motivation"
-                        name="motivation"
-                        className={expoTextareaClasses}
-                        placeholder="Tell us why you want to join Panache 360 and what makes your work stand out."
-                        required
-                      />
-                    </div>
-                    <div>
-                      <Label htmlFor="details" className="font-sans text-sm font-semibold text-ink">
-                        Additional Details
-                      </Label>
-                      <Textarea
-                        id="details"
-                        name="details"
-                        className={expoTextareaClasses}
-                        rows={4}
-                        placeholder="Anything else the Panache team should know before reviewing your application."
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="space-y-4 border-t border-black/8 pt-8">
-                  <div className="flex items-start space-x-3">
-                    <Checkbox
-                      id="terms"
-                      className={expoCheckboxClasses}
-                      checked={agreedToTerms}
-                      onCheckedChange={(checked) => setAgreedToTerms(checked === true)}
-                    />
-                    <Label htmlFor="terms" className="font-sans text-sm leading-6 text-ink/72">
-                      I confirm that the information provided is accurate and I understand that registration continues in WhatsApp after this form is submitted.
-                    </Label>
-                  </div>
-
-                  <div className="flex items-start space-x-3">
-                    <Checkbox
-                      id="newsletter"
-                      className={expoCheckboxClasses}
-                      checked={newsletterSubscription}
-                      onCheckedChange={(checked) => setNewsletterSubscription(checked === true)}
-                    />
-                    <Label htmlFor="newsletter" className="font-sans text-sm leading-6 text-ink/72">
-                      Keep me updated about Panache Expo announcements and competition information.
-                    </Label>
-                  </div>
-                </div>
-
-                <div className="flex flex-col gap-4 border-t border-black/8 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="font-sans text-sm text-ink/56">
-                    Saved applications immediately continue in WhatsApp.
-                  </p>
-                  <div className="flex flex-col gap-3 sm:flex-row">
-                    <Button
-                      type="submit"
-                      size="lg"
-                      className="h-12 rounded-full bg-ink px-7 font-sans text-sm font-semibold text-white shadow-none hover:bg-ink/92"
-                      disabled={
-                        submitCompetitionApplication.isPending || isFinalizingSubmission
-                      }
-                    >
-                      {submitCompetitionApplication.isPending || isFinalizingSubmission
-                        ? "Saving application..."
-                        : "Save Application & Continue"}
-                    </Button>
-                    <Button
-                      asChild
-                      size="lg"
-                      variant="outline"
-                      className="h-12 rounded-full border-black/12 bg-white/72 px-6 font-sans text-sm font-semibold text-ink hover:bg-white"
-                    >
-                      <a href={paymentSettings.postSubmitHref} target="_blank" rel="noopener noreferrer">
-                        {paymentSettings.ctaLabel}
-                        <ArrowUpRight className="h-4 w-4" />
-                      </a>
-                    </Button>
-                  </div>
-                </div>
-              </form>
-            </ExpoSurface>
-          )}
-        </div>
-      </section>
+              </div>
+            </>
+          </ApplicationSteps>
+        )}
+      </main>
 
       <Footer />
     </div>

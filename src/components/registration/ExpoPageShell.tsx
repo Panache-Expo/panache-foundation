@@ -37,7 +37,7 @@ export const ExpoPageHero = ({
   panelItems,
 }: ExpoPageHeroProps) => {
   return (
-    <section className="web-wash px-6 py-14 md:py-24 text-center">
+    <section className="px-6 py-14 md:py-24 text-center">
       <p className="font-medium text-primary">{eyebrow}</p>
       <h1 className="expo-heading my-5 text-[clamp(2.7rem,7vw,7rem)] font-bold tracking-tight leading-none">
         {title}

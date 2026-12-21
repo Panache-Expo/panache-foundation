@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import PrivateVoteCountPage from "./PrivateVoteCountPage";
 
@@ -18,7 +18,7 @@ const NotFound = () => {
     if (!isPanacheDorPrivateCount && !isPanache360PrivateCount) {
       console.error(
         "404 Error: User attempted to access non-existent route:",
-        pathname
+        pathname,
       );
     }
   }, [isPanacheDorPrivateCount, isPanache360PrivateCount, pathname]);
@@ -48,15 +48,30 @@ const NotFound = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold mb-4">404</h1>
-        <p className="text-xl text-gray-600 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+    <main className="programme-hero min-h-screen">
+      <div>
+        <h1 className="review-title">
+          We can’t find <em>that page.</em>
+        </h1>
+        <p className="programme-copy">
+          The link may be incomplete or the page may have moved. (404)
+        </p>
+        <Link to="/" className="programme-cta">
+          Go to the CIYES app homepage
+        </Link>
       </div>
-    </div>
+      <div>
+        <Link className="programme-row" to="/cyes">
+          CIYES Summit 2027
+        </Link>
+        <Link className="programme-row" to="/panache-expo">
+          Panache Expo
+        </Link>
+        <Link className="programme-row" to="/cyes/contact">
+          Ticket support
+        </Link>
+      </div>
+    </main>
   );
 };
 

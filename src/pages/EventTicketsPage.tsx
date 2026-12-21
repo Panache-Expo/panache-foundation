@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Button } from "@/components/ui/button";
@@ -122,6 +123,40 @@ const TicketPackageCard = ({
 );
 
 export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
+  if (eventSlug === "panache-dor-awards-night")
+    return (
+      <>
+        <Header />
+        <main className="programme-hero">
+          <div>
+            <h1 className="review-title" data-rise="">
+              2026 Awards <em>Night tickets</em>
+            </h1>
+            <p className="programme-copy">
+              Panache D’or took place on 11 July 2026 at Chariot Hotel, Buea. Ticket sales for this edition have
+              ended.
+            </p>
+            <Link className="programme-cta" to="/panache-expo/contact">
+              Get help with a 2026 ticket
+            </Link>
+            <p className="programme-row mt-8">
+              <span>
+                Have a payment question?
+                <small>Keep your payment reference and the email used for your booking.</small>
+              </span>
+            </p>
+            <Link className="programme-link" to="/panache-expo/panache-dor">
+              Explore the awards
+            </Link>
+          </div>
+          <img className="programme-photo" src={pageThemes[eventSlug].heroImage} alt="Panache D’or trophy" />
+        </main>
+        <Footer />
+      </>
+    );
+  return <TicketSales eventSlug={eventSlug} />;
+};
+const TicketSales = ({ eventSlug }: EventTicketsPageProps) => {
   const theme = pageThemes[eventSlug];
   const [payload, setPayload] = useState<Awaited<
     ReturnType<typeof eventTicketsService.getEvent>
