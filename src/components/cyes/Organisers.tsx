@@ -1,66 +1,97 @@
-// Sender's photo order. The second copy of photo 11 was byte-identical.
+// Keep the sender’s photo order, with the repeated registration portrait shown once.
 const team = [
-  { photo: 8, name: "Clotilde Ameck" },
-  { photo: 11, name: "Mbiydzela Regina Mbumenyuy" },
-  { photo: 15, name: "Bantar-Shey" },
-  { photo: 18, name: "" },
-  { photo: 21, name: "" },
-  { photo: 25, name: "" },
-  {
-    photo: 22,
-    name: "Ngalle Ndumbe",
-    en: "Director of Awards & Recognitions",
-    fr: "Directeur des prix et distinctions",
-  },
-  { photo: 23, name: "" },
-  { photo: 24, name: "Awa Bryan Nji" },
-  { photo: 26, name: "Awa Brandon Azie" },
-  { photo: 30, name: "" },
-];
+  [
+    8,
+    "Clotilde Ameck",
+    "Director of Marketing & Brand Strategy",
+    "Directrice du marketing et de la stratégie de marque",
+  ],
+  [
+    11,
+    "Mbiydzela Regina Mbumenyuy",
+    "Director of Registrations & Delegates Experience",
+    "Directrice des inscriptions et de l’accueil des délégués",
+  ],
+  [
+    15,
+    "Bantar-Shey",
+    "Director of Strategic Partnerships & Sponsorships",
+    "Directeur des partenariats stratégiques et du sponsoring",
+  ],
+  [18, "Felix Fomengia", "Advisor", "Conseiller"],
+  [
+    21,
+    "Nkopi Lucia Ibe",
+    "Director of Finance & Administration",
+    "Directrice des finances et de l’administration",
+  ],
+  [25, "Nana Lynn", "Advisor", "Conseillère"],
+  [
+    22,
+    "Ngalle Ndumbe",
+    "Director of Awards & Recognitions",
+    "Directeur des prix et distinctions",
+  ],
+  [
+    23,
+    "Ikome Fonderson",
+    "Director of Logistics & Operations",
+    "Directeur de la logistique et des opérations",
+  ],
+  [
+    24,
+    "Awa Bryan Nji",
+    "Director of Programmes & Summit Management",
+    "Directeur des programmes et de l’organisation du sommet",
+  ],
+  [
+    26,
+    "Awa Brandon Azie",
+    "Director of Project Coordination",
+    "Directeur de la coordination des projets",
+  ],
+  [
+    30,
+    "Britney Fonki",
+    "Director of Corporate Communications & Public Relations",
+    "Directrice de la communication institutionnelle et des relations publiques",
+  ],
+] as const;
 
 export function Organisers({ lang }: { lang: "en" | "fr" }) {
   const fr = lang === "fr";
   return (
-    <section
-      id="organisers"
-      className="mx-auto mt-24 max-w-[1520px] scroll-mt-10 px-6 md:px-24"
-    >
+    <section id="organisers" className="summit-section scroll-mt-10">
       <h2 className="web-heading">
-        {fr ? "Équipe d’organisation" : "Organising team"}{" "}
-        <span className="font-display text-cyes-green">2027</span>
+        {fr ? "Équipe d’organisation" : "Organising team"} <em>2027</em>
       </h2>
       <div
         data-sequence=""
-        className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6"
+        className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6"
       >
-        {team.map((person, i) => (
-          <figure key={person.photo}>
-            <div className="aspect-[4/5] overflow-hidden rounded-[20px] bg-raised">
+        {team.map(([photo, name, role, roleFr]) => (
+          <figure key={photo}>
+            <div className="aspect-[.94] overflow-hidden rounded-xl bg-raised">
               <img
-                src={`/ciyes/team/${person.photo}.webp`}
+                src={`/ciyes/team/${photo}.webp`}
                 loading="lazy"
-                alt={
-                  person.name
-                    ? ""
-                    : (fr ? "Membre de l’équipe" : "Team member") +
-                      " " +
-                      (i + 1)
-                }
+                alt=""
                 className="h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105"
+                style={
+                  photo === 22
+                    ? { scale: 1.23, transformOrigin: "50% 6%" }
+                    : undefined
+                }
               />
             </div>
-            {person.name && (
-              <figcaption className="mt-4">
-                <strong className="block text-base font-semibold leading-tight tracking-tight md:text-xl">
-                  {person.name}
-                </strong>
-                {person[lang] && (
-                  <span className="mt-1 block text-sm text-ink/70">
-                    {person[lang]}
-                  </span>
-                )}
-              </figcaption>
-            )}
+            <figcaption className="mt-4">
+              <strong className="block text-balance text-base font-semibold leading-tight tracking-tight md:text-xl">
+                {name}
+              </strong>
+              <span className="mt-1 block text-pretty text-sm leading-snug text-ink/75 md:text-base">
+                {fr ? roleFr : role}
+              </span>
+            </figcaption>
           </figure>
         ))}
       </div>

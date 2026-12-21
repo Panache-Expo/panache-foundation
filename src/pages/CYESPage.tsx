@@ -20,75 +20,110 @@ import bulb from "@/assets/mediliv/bulb.svg";
 import sound from "@/assets/mediliv/sound.svg";
 import people from "@/assets/mediliv/people.svg";
 import check from "@/assets/mediliv/check.svg";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
+
+import keynote from "@/assets/speaker1.jpeg";
+import conversation from "@/assets/CYES.jpeg";
+import workshop from "@/assets/BraidingWorkshop.jpeg";
+import awards from "@/assets/CYESCDAwards.jpeg";
+import stageLeft from "@/assets/speaker2.jpeg";
+import stageRight from "@/assets/speaker4.jpeg";
 
 const highlights = [
   {
     icon: sound,
-    title: "Keynote Sessions",
+    photo: keynote,
+    title: "Keynotes",
     frTitle: "Conférences",
-    frDescription:
-      "Des dirigeants et des entrepreneurs racontent comment ils ont lancé leur activité au Cameroun.",
     description:
-      "Direct insight from builders, business leaders, and voices shaping the next generation of enterprise in Cameroon.",
-    tint: "bg-[#eff7f2]",
+      "Hear how founders in Cameroon found their first customers and grew their businesses.",
+    frDescription:
+      "Des entrepreneurs du Cameroun racontent comment ils ont trouvé leurs premiers clients et développé leur activité.",
   },
   {
     icon: people,
-    title: "Real Networking",
+    photo: conversation,
+    title: "Networking",
     frTitle: "Rencontres",
-    frDescription:
-      "Échangez avec des fondateurs, des étudiants, des partenaires et des mentors.",
     description:
-      "Founders, students, operators, partners, and mentors in one room with enough structure to create useful connections.",
-    tint: "bg-[#eaf3fb]",
+      "Meet founders, students and mentors. Tell them what you’re working on and where you could use a hand.",
+    frDescription:
+      "Présentez votre projet à des entrepreneurs, des étudiants et des mentors. Dites-leur de quelle aide vous avez besoin.",
   },
   {
     icon: bulb,
-    title: "Practical Workshops",
+    photo: workshop,
+    title: "Workshops",
     frTitle: "Ateliers pratiques",
-    frDescription:
-      "Travaillez sur la croissance et la visibilité de votre entreprise.",
     description:
-      "Focused conversations around growth, visibility, digital opportunity, and what it takes to turn ideas into traction.",
-    tint: "bg-[#fdf0f2]",
+      "Practise explaining your offer and explore ways to reach customers online.",
+    frDescription:
+      "Apprenez à présenter votre offre et à trouver des clients en ligne.",
   },
   {
     icon: check,
-    title: "Recognition on Stage",
+    photo: awards,
+    title: "Awards night",
     frTitle: "Remise des prix",
-    frDescription:
-      "Les prix saluent les jeunes entrepreneurs et leurs contributions à la communauté.",
     description:
-      "The summit culminates in awards that spotlight youth entrepreneurship, community leadership, and impact.",
-    tint: "bg-[#fff8e8]",
+      "Celebrate young entrepreneurs and community leaders whose work is making a difference across Cameroon.",
+    frDescription:
+      "Célébrez les jeunes entrepreneurs et les responsables associatifs qui font avancer leur communauté au Cameroun.",
   },
 ];
 
-const spotlightPhotos = [
-  {
-    image: victor,
-    alt: "Featured speaker portrait",
-    className: "left-[18%] top-[7%] z-20 w-[44%] rotate-[-4deg] rounded-[20px]",
-  },
-  {
-    image: yannick,
-    alt: "Young entrepreneur portrait",
-    className: "left-[60%] top-[20%] z-10 w-[31%] rotate-[6deg] rounded-[20px]",
-  },
-  {
-    image: sharon,
-    alt: "Portrait from the Panache community",
-    className:
-      "left-[31%] top-[60%] z-30 w-[24%] rotate-[-8deg] rounded-[20px]",
-  },
-  {
-    image: nana,
-    alt: "Industry leader portrait",
-    className: "left-[53%] top-[54%] z-20 w-[35%] rotate-[9deg] rounded-[20px]",
-  },
-];
+function SummitHighlights({ fr }: { fr: boolean }) {
+  const [active, setActive] = useState(0);
+  return (
+    <section id="highlights" className="summit-section">
+      <h2 className="web-heading">
+        {fr ? (
+          <>
+            Temps forts <em>du sommet</em>
+          </>
+        ) : (
+          <>
+            Summit <em>highlights</em>
+          </>
+        )}
+      </h2>
+      <div className="summit-programme">
+        <div className="programme-photo" aria-hidden="true">
+          {highlights.map(({ photo }, i) => (
+            <img
+              key={photo}
+              src={photo}
+              alt=""
+              loading="lazy"
+              className={active === i ? "shown" : ""}
+            />
+          ))}
+        </div>
+        <div data-sequence="">
+          {highlights.map((item, i) => (
+            <button
+              key={item.title}
+              type="button"
+              aria-pressed={active === i}
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setActive(i);
+              }}
+              onFocus={() => setActive(i)}
+              onClick={() => setActive(i)}
+            >
+              <img src={item.icon} alt="" width="30" height="30" />
+              <span>
+                <strong>{fr ? item.frTitle : item.title}</strong>
+                {fr ? item.frDescription : item.description}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 const statementCards = [
   {
@@ -129,39 +164,33 @@ const CYESPage = () => {
   const [lang, setLang] = useState(detectCiyesLang);
   const fr = lang === "fr";
   return (
-    <div className="min-h-screen bg-canvas text-ink">
+    <div className="calm-site min-h-screen bg-[#fcfcf9] text-ink">
       <Header onChange={setLang} />
 
       <main data-summit-home="" className="pb-20 pt-2 md:pb-24">
-        <div className="web-wash">
+        <div className="bg-[#fcfcf9]">
           <section className="summit-poster">
             <div className="invitation">
-              <div className="flex items-center gap-2 font-semibold">
-                <span className="h-4 w-4 rounded-full bg-[#ffb200]" />
-                CIYES 2027
-              </div>
               <h1>
-                Cameroon <span className="text-[#1875d2]">Youth</span>
+                Cameroon Youth
                 <br />
-                <span className="font-display text-[#156d3b]">
-                  Summit <span className="text-[#cc2129]">&amp;</span>{" "}
-                  <span className="text-[#ffb200]">Awards</span>
-                </span>
+                <em>Summit &amp; Awards</em>
               </h1>
               <p>
                 {fr
-                  ? "Rencontrez des entrepreneurs du Cameroun, trouvez un mentor et faites connaître votre travail."
-                  : "Meet entrepreneurs from across Cameroon, find a mentor and get your work recognised."}
+                  ? "Rencontrez des entrepreneurs du Cameroun, trouvez un mentor et présentez votre travail au sommet CIYES 2027."
+                  : "Meet entrepreneurs from across Cameroon, find a mentor and share your work at CIYES 2027."}
               </p>
               <div className="actions">
                 <Link className="web-pill" to="/cyes/tickets">
                   {fr ? "Billets du sommet" : "Summit tickets"}
                 </Link>
                 <Link
-                  className="px-2 py-3 font-medium hover:underline"
+                  className="inline-flex items-center gap-1 py-3 font-medium hover:underline"
                   to="/cyes/nominations"
                 >
-                  {fr ? "Candidatures 2027" : "2027 nominations"} ↗
+                  {fr ? "Candidatures 2027" : "2027 nominations"}{" "}
+                  <ArrowUpRight size={19} aria-hidden />
                 </Link>
               </div>
             </div>
@@ -245,98 +274,54 @@ const CYESPage = () => {
           </div>
         </section>
 
-        <section className="mx-auto mt-20 max-w-[90rem] px-6 md:px-24">
-          <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
-            <div>
-              <h2 data-rise="" className="text-ink">
-                <span className="block font-sans text-[clamp(2.8rem,5vw,4.9rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-                  {fr ? "Temps forts" : "Summit"}
-                </span>
-                <span className="block font-display text-[clamp(2.8rem,5vw,5rem)] leading-[1.06] tracking-[-0.025em]">
-                  {fr ? "du sommet" : "Highlights"}
-                </span>
-              </h2>
-            </div>
-
-            <p className="max-w-[42rem] font-sans text-[clamp(1.25rem,2vw,1.75rem)] font-medium leading-[1.34] tracking-[-0.04em] text-ink lg:ml-auto">
+        <SummitHighlights fr={fr} />
+        <section className="summit-section summit-speakers" id="speakers">
+          <div>
+            <h2 className="web-heading">
+              {fr ? (
+                <>
+                  Sur <em>scène</em>
+                </>
+              ) : (
+                <>
+                  Featured <em>speakers</em>
+                </>
+              )}
+            </h2>
+            <InkText className="mt-5 max-w-md text-pretty text-lg leading-snug text-ink/80 md:text-xl">
               {fr
-                ? "Découvrez le parcours des fondateurs, participez aux ateliers et rencontrez de futurs partenaires."
-                : "Hear how founders built their businesses, practise new skills in workshops and meet people who can help you take the next step."}
-            </p>
-          </div>
-
-          <div
-            data-sequence=""
-            className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4"
-          >
-            {highlights.map((highlight) => {
-              return (
-                <article
-                  key={fr ? highlight.frTitle : highlight.title}
-                  className={highlight.tint + " rounded-[20px] px-6 py-7"}
-                >
-                  <img className="h-10 w-10" alt="" src={highlight.icon} />
-                  <h3 className="mt-8 font-sans text-[1.2rem] font-semibold leading-[1.08] tracking-[-0.045em] text-ink md:text-[1.35rem]">
-                    {fr ? highlight.frTitle : highlight.title}
-                  </h3>
-                  <p className="mt-6 font-sans text-[1.02rem] leading-[1.42] tracking-[-0.02em] text-ink/82">
-                    {fr ? highlight.frDescription : highlight.description}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </section>
-
-        <section className="mx-auto mt-24 grid w-full gap-12 px-6 md:px-24 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <div className="max-w-[31rem]">
-            <p className="font-sans text-[0.92rem] font-semibold uppercase tracking-[0.08em] text-cyes-green">
-              {fr ? "Intervenants" : "Featured Speakers"}
-            </p>
-            <h2
-              data-rise=""
-              className="mt-5 font-sans text-[clamp(1.95rem,4vw,3.7rem)] font-semibold leading-[1.1] tracking-[-0.03em] text-ink"
+                ? "Qu’auraient-ils aimé savoir à leurs débuts ? Des entrepreneurs racontent les décisions qui ont changé le cours de leur activité."
+                : "What do founders wish they’d known when they started? Hear them talk about the decisions that changed their businesses."}
+            </InkText>
+            <Link
+              to="/cyes/contact"
+              className="mt-6 inline-flex items-center gap-2 border-b border-current pb-1 font-medium text-cyes-green hover:text-ink"
             >
               {fr
-                ? "Qui prend la parole au sommet ?"
-                : "Who’s speaking at the Summit?"}
-            </h2>
-
-            <p className="mt-6 max-w-[28rem] font-sans text-[1rem] leading-[1.42] tracking-[-0.025em] text-ink/76 md:text-[1.5rem]">
-              {fr
-                ? "Des entrepreneurs et des dirigeants partagent leurs expériences."
-                : "Hear entrepreneurs and industry leaders share what they learned while building their businesses."}
-            </p>
-
-            <Link to="/cyes/contact" className="mt-8 inline-flex">
-              <Button className="h-12 rounded-full bg-black px-7 font-sans text-base font-semibold text-white hover:bg-ink/85">
-                <span className="mr-2 text-lg leading-none">↳</span>
-                {fr ? "Contacter l’équipe" : "Ask about speakers"}
-              </Button>
+                ? "Contacter l’équipe du sommet"
+                : "Ask the team about speakers"}
+              <ArrowUpRight size={20} aria-hidden />
             </Link>
           </div>
-
-          <div
-            data-portraits=""
-            className="relative mx-auto w-full aspect-[1.11] max-w-[48rem]"
-          >
-            {spotlightPhotos.map((photo) => (
-              <img
-                key={photo.alt}
-                className={
-                  "absolute aspect-[.86] object-cover object-top " +
-                  photo.className
-                }
-                src={photo.image}
-                alt={photo.alt}
-              />
-            ))}
-          </div>
+          <figure>
+            <div data-portraits="" className="speaker-strip">
+              {[stageLeft, stageRight, speaker].map((src) => (
+                <div key={src} data-photo="">
+                  <img src={src} loading="lazy" alt="" />
+                </div>
+              ))}
+            </div>
+            <figcaption className="mt-3 text-sm text-ink/70">
+              {fr
+                ? "Photos des éditions précédentes."
+                : "Photos from past events."}
+            </figcaption>
+          </figure>
         </section>
 
         <Organisers lang={lang} />
         <section className="px-6 md:px-24">
-          <div className="mx-auto mt-20 grid max-w-6xl gap-8 rounded-[20px] web-wash px-6 py-8 md:grid-cols-[0.72fr_1.28fr] md:px-8">
+          <div className="mx-auto mt-20 grid max-w-6xl gap-8 rounded-[20px] bg-[#eef4ed] px-6 py-8 md:grid-cols-[0.72fr_1.28fr] md:px-8">
             <div>
               <h2
                 data-rise=""
@@ -357,11 +342,14 @@ const CYESPage = () => {
               </p>
 
               <div className="mt-6 flex flex-wrap gap-3">
-                <Link to="/cyes/tickets">
-                  <Button className="h-11 rounded-full bg-black px-6 font-sans text-sm font-semibold text-white hover:bg-ink/85">
+                <Button
+                  asChild
+                  className="h-11 rounded-full bg-cyes-green px-6 font-sans text-sm font-semibold text-white hover:bg-ink/85"
+                >
+                  <Link to="/cyes/tickets">
                     {fr ? "Billets du sommet 2027" : "2027 Summit tickets"}
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
 
                 <a
                   href={CYES_WHATSAPP_CHANNEL_URL}

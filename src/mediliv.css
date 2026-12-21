@@ -22,7 +22,11 @@
       rgba(255, 255, 255, 0.86),
       rgba(255, 255, 255, 0.5)
     ),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.2), hsl(var(--primary) / 0.08));
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.2),
+      hsl(var(--primary) / 0.08)
+    );
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     inset 0 -8px 18px rgb(0 0 0 / 7%),
@@ -285,36 +289,218 @@
   isolation: isolate;
   container-type: inline-size;
 }
+.calm-site .liquid-nav,
+.calm-site .liquid-nav__indicator {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  filter: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.calm-site .liquid-nav::before {
+  display: none;
+}
+.calm-site .liquid-nav__item {
+  font-weight: 500;
+}
+.calm-site .liquid-nav__indicator {
+  background: hsl(var(--primary) / 0.09);
+}
+.calm-site .ciyes-nav {
+  max-width: 1200px;
+  width: 90%;
+}
 .summit-poster .invitation {
   position: absolute;
-  left: 8%;
-  top: 7%;
-  width: 56%;
+  left: 8.3%;
+  top: 10%;
+  width: 58%;
   z-index: 1;
 }
 .summit-poster h1 {
   font:
-    700 5.32cqw/0.91 Matter,
+    600 5.8cqw/1.01 Matter,
     sans-serif;
   letter-spacing: -0.04em;
-  margin: 1.5cqw 0 2cqw;
+  margin: 1.5cqw 0 25px;
 }
-.summit-poster h1 .font-display {
-  letter-spacing: -0.045em;
+.summit-poster em,
+.summit-section em {
+  font:
+    italic 500 1.07em/0.99 "Reckless Neue",
+    serif;
+  color: #11643c;
+  letter-spacing: -0.04em;
 }
 .summit-poster p {
-  font-size: 1.72cqw;
-  line-height: 1.2;
-  max-width: 42cqw;
-  font-weight: 500;
+  font-size: min(1.78cqw, 21px);
+  line-height: 1.43;
+  color: #3c453f;
+  max-width: min(42cqw, 530px);
+  text-wrap: balance;
 }
 .summit-poster .actions {
   display: flex;
-  gap: 12px;
+  gap: clamp(10px, 2.1cqw, 30px);
   flex-wrap: wrap;
   align-items: center;
   margin-top: 2.4cqw;
-  font-size: clamp(14px, 1.35cqw, 20px);
+  font-size: clamp(14px, 1.35cqw, 17px);
+}
+.summit-poster .web-pill {
+  padding: 0.95em 1.45em;
+  background: #11643c;
+}
+.summit-poster .web-pill:hover {
+  background: #0a482c;
+}
+.summit-section {
+  width: min(1272px, 88%);
+  margin: clamp(72px, 8vw, 128px) auto 0;
+  font-variant-numeric: normal;
+}
+.summit-section .web-heading {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.summit-programme,
+.summit-speakers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(36px, 6vw, 96px);
+}
+.summit-programme {
+  margin-top: 36px;
+}
+.programme-photo {
+  position: relative;
+  align-self: stretch;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.programme-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+}
+.programme-photo .shown {
+  opacity: 1;
+}
+.summit-programme button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  width: 100%;
+  align-items: start;
+  text-align: left;
+  color: #46514a;
+  padding: 24px 0;
+  border-top: 1px solid #cbd3cc;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.summit-programme button:last-child {
+  border-bottom: 1px solid #cbd3cc;
+}
+.summit-programme button img {
+  filter: brightness(0);
+  opacity: 0.7;
+}
+.summit-programme strong {
+  display: block;
+  font-size: clamp(24px, 2vw, 32px);
+  letter-spacing: -0.03em;
+  color: #141914;
+  line-height: 1.1;
+  margin-bottom: 9px;
+  font-weight: 600;
+}
+.summit-programme button[aria-pressed="true"] {
+  border-top-color: #11643c;
+}
+.summit-programme button[aria-pressed="true"] strong {
+  color: #11643c;
+}
+.summit-speakers {
+  grid-template-columns: 2fr 3fr;
+}
+.speaker-strip {
+  display: flex;
+  gap: 12px;
+  aspect-ratio: 1.9;
+}
+.speaker-strip > div {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  border-radius: 14px;
+}
+.speaker-strip > div:first-child {
+  flex: 1.5;
+}
+.speaker-strip img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.speaker-strip > div:nth-child(2) img {
+  object-position: 37% center;
+}
+.speaker-strip > div:last-child img {
+  object-position: 55% center;
+}
+@media (hover: hover) and (min-width: 781px) {
+  .speaker-strip:has(> div:hover) > div {
+    flex: 1;
+  }
+  .speaker-strip:has(> div:hover) > div:hover {
+    flex: 2.3;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .programme-photo img {
+    transition: opacity 0.38s ease;
+  }
+  .speaker-strip > div {
+    transition: flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (max-width: 780px) {
+  #root:has([data-summit-home]) > a.fixed {
+    display: none;
+  }
+  .summit-programme,
+  .summit-speakers {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .programme-photo {
+    aspect-ratio: 1.65;
+  }
+  .summit-programme button {
+    padding: 19px 0;
+    gap: 14px;
+  }
+  .summit-programme button img {
+    width: 23px;
+  }
+  .speaker-strip {
+    gap: 6px;
+    aspect-ratio: 1.66;
+  }
+  .speaker-strip > div {
+    border-radius: 10px;
+  }
+  .calm-site .ciyes-nav {
+    width: 94%;
+  }
 }
 .web-pill {
   background: black;
@@ -343,55 +529,56 @@
   aspect-ratio: 0.88;
 }
 .summit-collage img:nth-child(1) {
-  left: 66.7%;
-  top: 10%;
-  width: 18%;
-  transform: rotate(-4deg);
+  width: 19%;
+  left: 66%;
+  top: 4%;
+  transform: rotate(-5deg);
 }
 .summit-collage img:nth-child(2) {
+  top: 25%;
   left: 75%;
-  top: 24%;
-  width: 24%;
+  width: 19%;
   aspect-ratio: 0.82;
   object-position: center 25%;
+  transform: rotate(4deg);
 }
 .summit-collage img:nth-child(3) {
-  left: 51%;
   top: 37%;
-  width: 16%;
-  transform: rotate(7deg);
+  left: 51.5%;
+  width: 19.5%;
+  transform: rotate(-3deg);
   object-position: 65%;
 }
 .summit-collage img:nth-child(4) {
-  left: 22%;
-  top: 48%;
+  top: 54%;
+  left: 25%;
   width: 18%;
   transform: rotate(-9deg);
   object-position: 66%;
 }
 .summit-collage img:nth-child(5) {
-  left: 3%;
-  top: 52%;
-  width: 9%;
+  width: 14%;
+  left: 7%;
+  top: 58%;
   transform: rotate(-12deg);
 }
 .summit-collage img:nth-child(6) {
-  left: 10%;
-  top: 65%;
+  left: 17%;
+  top: 67%;
   width: 13%;
   transform: rotate(6deg);
 }
 .summit-collage img:nth-child(7) {
-  left: 37%;
-  top: 60%;
-  width: 20%;
+  top: 68%;
+  left: 41%;
+  width: 17%;
   transform: rotate(-5deg);
-  aspect-ratio: 0.76;
   object-position: 73%;
+  aspect-ratio: 0.76;
 }
 .summit-collage img:nth-child(8) {
-  left: 69%;
-  top: 63%;
+  top: 61%;
+  left: 73%;
   width: 19%;
   transform: rotate(7deg);
 }
@@ -431,16 +618,7 @@
   display: grid;
   gap: 4px;
 }
-.editorial-form :is(input, textarea, select),
-.nomination-fields
-  :is(
-    input:not([type]),
-    input[type="text"],
-    input[type="email"],
-    input[type="tel"],
-    select,
-    textarea
-  ) {
+.editorial-form :is(input, textarea, select) {
   width: 100%;
   border: none;
   border-bottom: 2px solid #161616;

@@ -107,7 +107,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     hero: {
       headline: ["Show your work.", "Find customers.", "Get paid."],
       text: "Open a shop, sell event tickets and take Mobile Money payments. Reach customers across Cameroon with one link.",
-      meta: "Coming 2027 · iPhone & Android",
+      meta: "Coming to iPhone and Android in 2027",
       primary: "Join the waitlist",
       secondary: "Watch the video",
       pillars: [
@@ -274,7 +274,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     hero: {
       headline: ["Montre ton talent.", "Trouve tes clients.", "Fais-toi payer."],
       text: "Ouvre ta boutique, vends tes billets et encaisse par Mobile Money. Un seul lien pour toucher tes clients partout au Cameroun.",
-      meta: "Disponible en 2027 · iPhone & Android",
+      meta: "Disponible sur iPhone et Android en 2027",
       primary: "Rejoindre la liste d'attente",
       secondary: "Voir la vidéo",
       pillars: [

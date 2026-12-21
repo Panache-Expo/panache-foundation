@@ -254,17 +254,15 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
   };
 
   return (
-    <div className="min-h-screen bg-canvas text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
+    <div className="calm-site min-h-screen bg-white text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
       <SiteNav lang={lang} onSwitchLang={switchLang} />
       <main data-app-home="" className="relative overflow-x-clip">
-        <div className="pointer-events-none absolute inset-0 web-wash" />
 
         <div className="relative mx-auto w-full">
           <div className="max-w-full px-5 sm:px-14 lg:px-18">
             <div ref={heroRef} className="app-intro">
               <section className="app-launch">
                 <div className="app-pitch">
-                  <p className="app-release">{t.hero.meta}</p>
                   <h1 data-sequence="">
                     {t.hero.headline.map(line => <span key={line}>{line}</span>)}
                   </h1>
@@ -279,6 +277,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                       {t.hero.secondary}
                     </button>
                   </div>
+                  <p className="app-release">{t.hero.meta}</p>
                 </div>
                 <PhonePreview lang={lang} />
               </section>

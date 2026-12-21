@@ -1,0 +1,304 @@
+.nominations {
+  width: min(1200px, 90%);
+  margin: clamp(32px, 5vw, 64px) auto;
+  font-variant-numeric: normal;
+}
+.nominations h1,
+.nom-flow h2 {
+  font-size: clamp(35px, 4vw, 53px);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+}
+.nom-start {
+  display: grid;
+  grid-template-columns: 1.07fr 1fr;
+  gap: min(5vw, 76px);
+  align-items: center;
+}
+.nom-start h1 {
+  font-size: clamp(38px, 5.8vw, 80px);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+.nom-start em {
+  font:
+    italic 500 0.85em/1.02 "Reckless Neue",
+    serif;
+  color: #11643c;
+}
+.nom-start [data-ink] {
+  margin: 24px 0 32px;
+  max-width: 525px;
+  color: #38433b;
+  line-height: 1.48;
+  font-size: clamp(17px, 1.6vw, 21px);
+  text-wrap: balance;
+}
+.nom-start > img {
+  width: 100%;
+  height: clamp(560px, 49vw, 660px);
+  object-fit: cover;
+  object-position: 54% 50%;
+  border-radius: 16px;
+}
+.nom-start button {
+  border-top: 1px solid #bbc5bb;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  text-align: left;
+  padding: clamp(18px, 2vw, 26px) 0;
+}
+.nom-start button:last-of-type {
+  border-bottom: 1px solid #bbc5bb;
+}
+.nom-start button strong {
+  display: block;
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 8px;
+}
+.nom-start button small {
+  display: block;
+  color: #505950;
+  font-size: clamp(15px, 1.32vw, 17px);
+  max-width: 400px;
+  line-height: 1.36;
+  text-wrap: balance;
+}
+.nom-start button svg {
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: #11643c;
+  color: white;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+}
+.nom-start button:is(:hover, :focus-visible) strong {
+  color: #11643c;
+}
+.nom-start button:is(:hover, :focus-visible) svg {
+  background: #0a482c;
+}
+.nom-flow {
+  width: min(1120px, 100%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 28% 1fr;
+  gap: 8%;
+}
+.nom-flow aside {
+  border-right: 1px solid #d9ded8;
+  padding-right: 30px;
+  color: #505950;
+}
+.nom-flow h2 {
+  font-size: 26px;
+  margin: 6px 0 9px;
+  color: #141914;
+}
+.nom-flow ol {
+  margin: 44px 0 60px;
+}
+.nom-flow li {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-size: 18px;
+  min-height: 64px;
+  position: relative;
+}
+.nom-flow li span {
+  background: #fcfcf9;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  border: 1px solid #c3cbc2;
+  z-index: 1;
+  flex-shrink: 0;
+}
+.nom-flow li:not(:last-child):after {
+  content: "";
+  width: 1px;
+  height: 100%;
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  background: #d9ded8;
+}
+.nom-flow [aria-current] {
+  font-weight: 600;
+  color: #11643c;
+}
+.nom-flow [aria-current] span {
+  background: #11643c;
+  color: white;
+  border-color: transparent;
+}
+.nom-flow [data-done="true"] span {
+  color: #11643c;
+  background: #e3efe6;
+  border-color: transparent;
+}
+.nom-flow section {
+  min-width: 0;
+  max-width: 640px;
+}
+.entry-form {
+  font-size: clamp(16px, 1.25vw, 17px);
+}
+.entry-form label {
+  font-weight: 500;
+}
+.entry-form label:not(.flex, .nom-upload) {
+  display: block;
+}
+.entry-form
+  :is(
+    input:not([type="file"], [type="radio"], [type="checkbox"]),
+    textarea,
+    select
+  ) {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 1px solid #838f85;
+  background: white;
+  border-radius: 10px;
+  min-height: 50px;
+  padding: 12px 15px;
+  font:
+    400 1em/1.4 Matter,
+    sans-serif;
+}
+.entry-form :is(input, textarea)::placeholder {
+  color: #5c675d;
+}
+.entry-form :is(input,textarea,select)[aria-invalid="true"] {
+  border-color: #9f2323;
+}
+.entry-form :focus-visible,
+.nom-upload:focus-within {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+.nom-upload {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border-block: 1px solid #d9ded8;
+  padding: 22px 0;
+  cursor: pointer;
+}
+.nom-upload + .nom-upload {
+  border-top: 0;
+}
+.nom-upload svg {
+  color: #11643c;
+  flex-shrink: 0;
+}
+.nom-upload strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.nom-upload > span:last-of-type {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#root:has(.nom-flow) > a.fixed {
+  display: none;
+}
+@media (max-width: 1023px) {
+  .nom-flow {
+    display: block;
+    max-width: 640px;
+  }
+  .nom-flow aside {
+    border: 0;
+    padding: 0;
+    font-size: 14px;
+    color: #11643c;
+    font-weight: 500;
+  }
+  .nom-flow h2,
+  .nom-flow li span,
+  .nom-flow li::after {
+    display: none;
+  }
+  .nom-flow ol {
+    display: flex;
+    gap: 6px;
+    margin: 11px 0 26px;
+  }
+  .nom-flow li {
+    font-size: 0;
+    min-height: 3px;
+    border-radius: 4px;
+    flex: 1;
+    background: #d9e0d9;
+  }
+  .nom-flow li:is([aria-current], [data-done="true"]) {
+    background: #11643c;
+  }
+}
+@media (max-width: 780px) {
+  .nom-start {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .nom-start h1 {
+    font-size: min(11.5vw, 60px);
+  }
+  .nom-start [data-ink] {
+    font-size: 16px;
+    margin: 16px 0 24px;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .nom-start button {
+    gap: 11px;
+  }
+  .nom-start button small {
+    font-size: 14px;
+    text-wrap: pretty;
+  }
+  .nom-start button svg {
+    width: 40px;
+    height: 40px;
+    padding: 10px;
+  }
+  .nom-start > img {
+    height: auto;
+    aspect-ratio: 1.45;
+    border-radius: 10px;
+  }
+  #root:has(.nominations, .entry-form) > a.fixed {
+    display: none;
+  }
+  .nom-upload {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nom-upload > span:last-of-type {
+    margin: 4px 0 0;
+  }
+  .nom-upload svg {
+    display: none;
+  }
+  .nom-upload > span:first-of-type {
+    width: 100%;
+  }
+}

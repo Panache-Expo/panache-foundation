@@ -14,29 +14,18 @@
 }
 .app-pitch {
   z-index: 1;
-  padding-block: 3rem;
+  padding: 3rem 0 3rem 2%;
 }
 .app-release {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: hsl(var(--primary));
-  margin-bottom: 1.6rem;
-}
-.app-release::before {
-  content: "";
-  border-radius: 50%;
-  width: 8px;
-  height: 8px;
-  background: currentColor;
+  margin-top: 1.5rem;
+  font-size: 1rem;
+  color: #505950;
 }
 .app-launch h1 {
   font-size: clamp(46px, 5.65vw, 90px);
   font-weight: 600;
   line-height: 1.01;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.04em;
 }
 .app-launch h1 span {
   display: block;
@@ -48,7 +37,7 @@
   color: hsl(var(--primary));
 }
 .app-description {
-  max-width: 29em;
+  max-width: 445px;
   margin-top: 1.65rem;
   font-size: clamp(17px, 1.4vw, 21px);
   line-height: 1.5;
@@ -85,13 +74,21 @@
 }
 .app-emblem {
   position: absolute;
-  width: 102%;
+  width: 89%;
   max-height: 91%;
   object-fit: contain;
   max-width: none;
   opacity: 0.94;
   transform: rotate(-12deg);
   z-index: -1;
+}
+.app-stage::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  background: #e8efe7;
+  border-radius: 22px;
+  z-index: -2;
 }
 .app-stage::after {
   content: "";
@@ -211,6 +208,11 @@
     }
   }
 }
+@media (min-width: 1024px) and (max-width: 1180px) {
+  .app-launch h1 {
+    font-size: 5.22vw;
+  }
+}
 @media (max-width: 1023px) {
   .app-actions {
     gap: 0.9rem;
@@ -242,7 +244,7 @@
   }
   .app-release {
     font-size: 0.86rem;
-    margin-bottom: 1rem;
+    margin-top: 1rem;
   }
   .app-launch h1 {
     font-size: min(10.55vw, 66px);
@@ -265,7 +267,7 @@
     height: min(108vw, 540px);
   }
   .app-emblem {
-    width: min(96%, 430px);
+    width: min(89%, 430px);
   }
   .feature-photos {
     flex-direction: column;

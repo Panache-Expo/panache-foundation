@@ -9,7 +9,7 @@ import {
   PANACHE_SUPPORT_WHATSAPP_HREF,
   PANACHE_SUPPORT_WHATSAPP_NUMBER,
 } from "@/lib/registration-links";
-import turn from "@/assets/mediliv/turn.svg";
+import { ArrowUpRight } from "lucide-react";
 
 const email = "thepanacheexpo@gmail.com";
 
@@ -37,22 +37,50 @@ export const ContactPage = () => {
     });
   }
   return (
-    <>
+    <div className="calm-site bg-[#fcfcf9]">
       <Header onChange={setLang} />
-      <main className="editorial-form">
-        <h1>
-          {t("Let’s Stay", "Restons en")}{" "}
-          <span>{t("Connected", "contact")}</span>
-        </h1>
-        <InkText intro className="intro">
-          {cyes
-            ? t(
-                "Questions about the Summit, nominations or tickets? Write to our team.",
-                "Une question sur le sommet, les candidatures ou les billets ? Écrivez-nous.",
-              )
-            : "Reach out to the Panache Expo team. We’d love to hear from you."}
-        </InkText>
-        <form onSubmit={submit}>
+      <main
+        data-editorial=""
+        className="mx-auto grid w-[88%] max-w-[1120px] items-start gap-9 py-12 md:grid-cols-[.88fr_1.12fr] md:gap-16 md:py-20"
+      >
+        <div>
+          <h1 className="text-[clamp(2.75rem,5.4vw,5rem)] font-semibold leading-none tracking-[-.04em]">
+            {t("Contact", "Contacter")}
+            <br />
+            <em className="font-display font-medium text-primary">
+              {cyes ? "CIYES" : "Panache Expo"}
+            </em>
+          </h1>
+          <InkText
+            intro
+            className="my-6 max-w-sm text-lg leading-snug text-ink/80 md:text-xl"
+          >
+            {cyes
+              ? t(
+                  "Ask the team about speakers, tickets or award nominations.",
+                  "Posez vos questions sur les intervenants, les billets ou les candidatures.",
+                )
+              : "Ask our team about the Expo, registration or the Panache D’or Awards."}
+          </InkText>
+          <address className="not-italic flex flex-col items-start gap-3 border-t pt-6 text-base break-all">
+            <span>{t("Buea, Cameroon", "Buéa, Cameroun")}</span>
+            <a className="underline" href={"mailto:" + email}>
+              {email}
+            </a>
+            <a href={PANACHE_SUPPORT_WHATSAPP_HREF}>
+              WhatsApp {PANACHE_SUPPORT_WHATSAPP_NUMBER}
+            </a>
+            <Link
+              className="font-medium text-primary hover:underline"
+              to={cyes ? "/cyes/tickets" : "/panache-expo/register"}
+            >
+              {cyes
+                ? t("Summit tickets", "Billets du sommet")
+                : "Register for an event"}
+            </Link>
+          </address>
+        </div>
+        <form className="entry-form space-y-5" onSubmit={submit}>
           <label>
             {t("Full name", "Nom complet")}
             <input name="name" autoComplete="name" required />
@@ -69,32 +97,19 @@ export const ContactPage = () => {
             {t("Message", "Message")}
             <textarea name="message" rows={3} required />
           </label>
-          <div className="flex gap-3 items-center">
-            <img alt="" src={turn} />
-            <button className="web-pill">
-              {t("Open email draft", "Préparer le courriel")}
-            </button>
-          </div>
+          <p className="text-sm text-ink/75">
+            {t(
+              "Your email app will open with a draft. Send it there to reach the team.",
+              "Votre messagerie ouvrira un brouillon. Envoyez-le pour joindre l’équipe.",
+            )}
+          </p>
+          <button className="inline-flex items-center gap-3 rounded-full bg-primary px-6 py-4 font-medium text-white hover:bg-primary/90">
+            {t("Open email draft", "Préparer le courriel")}{" "}
+            <ArrowUpRight size={19} aria-hidden />
+          </button>
         </form>
-        <address className="not-italic mt-24 flex flex-wrap justify-center gap-x-8 gap-y-3">
-          <span>{t("Buea, Cameroon", "Buéa, Cameroun")}</span>
-          <a className="underline" href={"mailto:" + email}>
-            {email}
-          </a>
-          <a href={PANACHE_SUPPORT_WHATSAPP_HREF}>
-            WhatsApp {PANACHE_SUPPORT_WHATSAPP_NUMBER}
-          </a>
-          <Link
-            className="underline"
-            to={cyes ? "/cyes/tickets" : "/panache-expo/register"}
-          >
-            {cyes
-              ? t("Summit tickets", "Billets du sommet")
-              : "Register for an event"}
-          </Link>
-        </address>
       </main>
       <Footer variant={cyes ? "cyes" : "panache"} />
-    </>
+    </div>
   );
 };
