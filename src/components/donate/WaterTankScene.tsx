@@ -1,5 +1,4 @@
 import { useId, type CSSProperties } from "react";
-import { Kid } from "@/components/donate/Kid";
 import { INK, KID_CREW } from "@/components/donate/kid-crew";
 
 // The donate page's progress: a water tank that fills as money comes in, with CIYES kids around it.
@@ -38,7 +37,6 @@ export const WaterTankScene = ({ level, cheering, percentLabel, label }: Props) 
   const lvl = Math.max(0, Math.min(1, level));
   const surfaceY = INNER.y + INNER.h * (1 - lvl);
   const depth = INNER.y + INNER.h - surfaceY;
-  const pose = cheering ? "cheer" : undefined;
   const motion = cheering ? "jump" : "bob";
 
   return (
@@ -108,11 +106,43 @@ export const WaterTankScene = ({ level, cheering, percentLabel, label }: Props) 
       <rect x="374" y="222" width="12" height="7" rx="2" fill="#CC2129" stroke={INK} strokeWidth="2.5" />
       <path className="tank-drip" d="M390 254 q-3.5 5 0 7.5 q3.5 -2.5 0 -7.5 Z" fill="#1875D2" stroke={INK} strokeWidth="1.5" />
 
-      {/* the kids */}
-      <Kid x={62} y={GROUND} size={124} {...KID_CREW.junior} pose={pose ?? "stand"} motion={motion} delay={0.4} />
-      <Kid x={146} y={GROUND} size={140} {...KID_CREW.amara} pose={pose ?? "wave"} motion={motion} prop="bucket" delay={0} />
-      <Kid x={432} y={GROUND} size={136} {...KID_CREW.nadia} pose={pose ?? "stand"} motion={motion} prop="jerrycan" flip delay={0.9} />
-      <Kid x={510} y={GROUND} size={118} {...KID_CREW.kofi} pose={pose ?? "wave"} motion={motion} flip delay={1.3} />
+      {[KID_CREW.amara, KID_CREW.junior, KID_CREW.nadia, KID_CREW.kofi].map((kid, i) => {
+        const { skin, top, bottom, hair } = kid;
+        const outer = i === 0 || i === 3;
+        const scale = outer ? 1 : 0.82;
+        const hairColor = "hairColor" in kid ? kid.hairColor : INK;
+        return (
+          <g key={hair} transform={`translate(${[52, 141, 433, 514][i]} ${GROUND}) scale(${scale})`}>
+            <g className={`kid-${motion}`} style={{ animationDelay: `${i * 0.1}s` }}>
+              {[-1, 1].map(side => {
+                const raised = cheering || (outer && (i === 0 ? side === 1 : side === -1));
+                return (
+                  <g key={side} transform={`scale(${side} 1)`}>
+                    <rect x="1" y="-47" width="19" height="43" rx="2" fill={bottom} />
+                    <rect x="1" y="-10" width="19" height="10" rx="2" fill="#e8f3f5" />
+                    <g transform={`translate(30 -78) rotate(${raised ? -169 : -3})`}>
+                      <rect x="-8" y="3" width="16" height="33" rx="2" fill={skin} />
+                      <rect x="-9" y="-8" width="18" height="20" rx="2" fill={top} />
+                      <rect x="-8" y="23" width="16" height="3" fill="white" />
+                    </g>
+                  </g>
+                );
+              })}
+              <rect x="-21" y="-88" width="42" height="43" rx="2" fill={top} />
+              <path d="M0 -75 C-24 -49 24 -49 0 -75" fill="white" />
+              <rect x="-22" y="-126" width="44" height="39" rx="7" fill={skin} />
+              <g fill={hairColor}>
+                <rect x="-24" y="-131" width="48" height="15" rx="5" />
+                {hair === "afro" && <rect x="-27" y="-139" width="54" height="22" rx="8" />}
+                {hair === "puffs" && <path d="M-31 -141h20v19h-20zM11 -141h20v19h-20z" />}
+                {hair === "braids" && <path d="M-26 -124h8v39h-8zM18 -124h8v39h-8z" />}
+                {hair === "cap" && <path d="M-24 -116v-17h48v13h8v6h-56z" fill={top} />}
+              </g>
+              <path d="M-9 -109v3M9 -109v3M-6 -100q6 8 12 0" stroke="#160f13" strokeWidth="3" strokeLinecap="round" fill="none" />
+            </g>
+          </g>
+        );
+      })}
     </svg>
   );
 };

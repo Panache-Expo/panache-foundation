@@ -56,3 +56,34 @@ test("private requests require dashboard access", async () => {
       },
     );
 });
+
+test("CIYES Awards sender and titles for nomination receipts and committee alerts", async (t) => {
+  const { default: nodemailer } = await import("nodemailer");
+  const transport = nodemailer.createTransport({ streamTransport: true, buffer: true });
+  const messages = [];
+  t.mock.method(nodemailer, "createTransport", () => ({
+    verify: async () => true,
+    sendMail: async (mail) => {
+      const { message } = await transport.sendMail(mail);
+      messages.push({ subject: mail.subject, headers: message.toString().split(/\r?\n\r?\n/)[0] });
+    },
+  }));
+  const oldFrom = process.env.SMTP_FROM;
+  t.after(() => {
+    if (oldFrom === undefined) delete process.env.SMTP_FROM;
+    else process.env.SMTP_FROM = oldFrom;
+  });
+  for (const [lang, from, subject] of [
+    ["en", "Panache Expo <mail@example.org>", "CIYES Awards 2027 • Nomination received"],
+    ["fr", "mail@example.org", "Prix CIYES 2027 • Candidature reçue"],
+  ]) {
+    process.env.SMTP_FROM = from;
+    const { notifyNomination } = await import("../server/api/send-registration-email.js?test=" + lang);
+    messages.length = 0;
+    assert.equal(await notifyNomination("demo", { lang, email: "sender@example.org" }), true);
+    assert.deepEqual(messages.map((m) => m.subject).sort(), [subject, "CIYES Awards 2027 • New nomination"].sort());
+    for (const { headers } of messages) {
+      assert.match(headers, /^From: CIYES Awards <mail@example\.org>$/m);
+    }
+  }
+});

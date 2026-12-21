@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import addressparser from "nodemailer/lib/addressparser/index.js";
 
 const envValue = (...names) => {
   for (const name of names) {
@@ -432,15 +433,32 @@ export default async function handler(req, res) {
   });
 }
 
-export async function notifyNomination(id, {lang, email}) {
- const fr=lang==='fr'
- const mail=await createVerifiedTransporter()
- const subject=fr?'CIYES 2027 • Candidature reçue':'CIYES 2027 • Nomination received'
- const text=fr?'Merci. Le comité examinera votre dossier. Cette confirmation ne garantit pas une présélection.':'Thank you. The committee will review your submission. This receipt does not guarantee shortlisting.'
- const results=await Promise.allSettled([
- mail.sendMail({from:SMTP_FROM,to:email,subject,text:text+'\n\n'+(fr?'Référence':'Reference')+' · '+id}),
- mail.sendMail({from:SMTP_FROM,to:normalizeAdminEmails(ADMIN_NOTIFICATION_EMAILS),subject:'CIYES 2027 • New nomination',text:'Reference '+id+'\nReview in the CIYES 2027 tab at https://panache-foundation.org/admin/participants'})
- ])
- if(results[1].status==='rejected') console.error('Committee notification failed',id)
- return results[0].status==='fulfilled'
+export async function notifyNomination(id, { lang, email }) {
+  const fr = lang === "fr";
+  const address = addressparser(SMTP_FROM)[0]?.address;
+  if (!address) throw new Error("Missing nomination sender address.");
+  const from = { name: "CIYES Awards", address };
+  const mail = await createVerifiedTransporter();
+  const subject = fr
+    ? "Prix CIYES 2027 • Candidature reçue"
+    : "CIYES Awards 2027 • Nomination received";
+  const text = fr
+    ? "Merci. Le comité examinera votre dossier. Cette confirmation ne garantit pas une présélection."
+    : "Thank you. The committee will review your submission. This receipt does not guarantee shortlisting.";
+  const results = await Promise.allSettled([
+    mail.sendMail({
+      from,
+      to: email,
+      subject,
+      text: text + "\n\n" + (fr ? "Référence" : "Reference") + " · " + id,
+    }),
+    mail.sendMail({
+      from,
+      to: normalizeAdminEmails(ADMIN_NOTIFICATION_EMAILS),
+      subject: "CIYES Awards 2027 • New nomination",
+      text: "Reference " + id + "\nReview in the CIYES 2027 tab at https://panache-foundation.org/admin/participants",
+    }),
+  ]);
+  if (results[1].status === "rejected") console.error("Committee notification failed", id);
+  return results[0].status === "fulfilled";
 }
