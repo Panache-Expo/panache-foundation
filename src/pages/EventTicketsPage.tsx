@@ -230,7 +230,7 @@ export const EventTicketsPage = ({ eventSlug }: EventTicketsPageProps) => {
             <p className={`font-sans text-xs font-semibold uppercase tracking-[0.24em] ${theme.accent}`}>
               {theme.eyebrow}
             </p>
-            <h1 className="mt-4 max-w-3xl font-sans text-[clamp(2.7rem,7vw,5.6rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
+            <h1 data-rise="" className="mt-4 max-w-3xl font-sans text-[clamp(2.7rem,7vw,5.6rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
               {theme.headline}
             </h1>
             <p className="mt-6 max-w-2xl font-sans text-lg leading-relaxed text-ink/68">

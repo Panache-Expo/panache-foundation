@@ -1,21 +1,16 @@
+import { InkText } from "@/components/InkText";
 import type { ReactNode } from "react";
-import { motion } from "motion/react";
 import { CheckCircle2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const revealTransition = {
-  duration: 0.72,
-  ease: [0.22, 1, 0.36, 1] as const,
-};
-
 export const expoInputClasses =
-  "mt-2 h-12 rounded-[1.35rem] border border-black/10 bg-white/88 px-4 text-[15px] text-ink shadow-none placeholder:text-ink/42 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
+  "mt-2 h-12 rounded-none border-0 border-b-2 border-ink bg-transparent px-0 text-[15px] text-ink shadow-none placeholder:text-ink/42 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
 
 export const expoTextareaClasses =
-  "mt-2 min-h-[120px] rounded-[1.35rem] border border-black/10 bg-white/88 px-4 py-3 text-[15px] text-ink shadow-none placeholder:text-ink/42 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
+  "mt-2 min-h-[120px] rounded-none border-0 border-b-2 border-ink bg-transparent px-0 py-3 text-[15px] text-ink shadow-none placeholder:text-ink/42 focus-visible:ring-2 focus-visible:ring-primary/25 focus-visible:ring-offset-0";
 
 export const expoSelectTriggerClasses =
-  "mt-2 h-12 rounded-[1.35rem] border border-black/10 bg-white/88 px-4 text-left text-[15px] text-ink shadow-none focus:ring-2 focus:ring-primary/25 focus:ring-offset-0";
+  "mt-2 h-12 rounded-none border-0 border-b-2 border-ink bg-transparent px-0 text-left text-[15px] text-ink shadow-none focus:ring-2 focus:ring-primary/25 focus:ring-offset-0";
 
 export const expoCheckboxClasses =
   "mt-1 h-5 w-5 rounded-md border-black/20 data-[state=checked]:border-ink data-[state=checked]:bg-ink data-[state=checked]:text-white";
@@ -42,68 +37,43 @@ export const ExpoPageHero = ({
   panelItems,
 }: ExpoPageHeroProps) => {
   return (
-    <section className="relative overflow-hidden bg-[#161311] text-white">
-      {image ? (
-        <img
-          src={image}
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-        />
-      ) : null}
-
-      <div className="absolute inset-0 bg-gradient-to-br from-black/80 via-black/66 to-[#271a18]/88" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(244,233,63,0.22),transparent_28%),radial-gradient(circle_at_bottom_left,rgba(21,109,59,0.22),transparent_30%)]" />
-
-      <div className="relative mx-auto max-w-6xl px-6 pb-14 pt-28 sm:pb-16 sm:pt-32 lg:grid lg:grid-cols-[1.12fr,0.88fr] lg:gap-10 lg:pb-20">
-        <motion.div
-          initial={{ opacity: 0, y: 34 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={revealTransition}
-          className="max-w-3xl"
-        >
-          <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.28em] text-[#f4e93f]/90">
-            {eyebrow}
-          </p>
-          <h1 className="mt-5 font-sans text-[clamp(3rem,7vw,6.3rem)] font-bold leading-[1.06] tracking-[-0.025em] text-white">
-            {title}
-          </h1>
-          <p className="mt-5 max-w-2xl font-sans text-[clamp(1rem,1.8vw,1.3rem)] leading-[1.45] text-white/80">
-            {description}
-          </p>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 42, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ ...revealTransition, delay: 0.08 }}
-          className="mt-10 lg:mt-0 lg:self-end"
-        >
-          <div className="rounded-[20px] border border-white/14 bg-white/10 p-6 shadow-[0_24px_60px_rgba(0,0,0,0.22)] backdrop-blur-xl">
-            <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-white/62">
-              {panelLabel}
-            </p>
-            <h2 className="mt-3 font-sans text-[1.7rem] font-semibold leading-tight tracking-[-0.045em] text-white">
-              {panelTitle}
-            </h2>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-white/74">
-              {panelDescription}
-            </p>
-            <div className="mt-7 space-y-3">
-              {panelItems.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-start justify-between gap-4 rounded-[1.2rem] border border-white/10 bg-black/10 px-4 py-3"
-                >
-                  <span className="font-sans text-sm text-white/66">{item.label}</span>
-                  <span className="text-right font-sans text-sm font-semibold text-white">
-                    {item.value}
-                  </span>
-                </div>
-              ))}
-            </div>
+    <section className="web-wash px-6 py-14 md:py-24 text-center">
+      <p className="font-medium text-primary">{eyebrow}</p>
+      <h1 className="expo-heading my-5 text-[clamp(2.7rem,7vw,7rem)] font-bold tracking-tight leading-none">
+        {title}
+      </h1>
+      <InkText intro className="mx-auto max-w-3xl text-xl md:text-3xl leading-tight font-medium">
+        {description}
+      </InkText>
+      <div
+        data-hero-panel=""
+        className="mx-auto mt-14 flex max-w-4xl text-left bg-white"
+      >
+        {image && (
+          <div className="hidden md:block relative w-2/5 shrink-0">
+            <img
+              className="absolute inset-0 object-cover w-full h-full"
+              src={image}
+              alt=""
+            />
           </div>
-        </motion.div>
+        )}
+        <div className="flex-1 p-6 md:p-9">
+          <p className="font-medium text-primary">{panelLabel}</p>
+          <h2 className="mt-3 text-3xl font-display">{panelTitle}</h2>
+          <p className="my-4">{panelDescription}</p>
+          <dl>
+            {panelItems.map((item) => (
+              <div
+                className="flex flex-wrap justify-between gap-2 py-2 border-t"
+                key={item.label}
+              >
+                <dt>{item.label}</dt>
+                <dd className="font-medium">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
     </section>
   );
@@ -127,20 +97,16 @@ export const ExpoSidebarCard = ({
   className,
 }: ExpoSidebarCardProps) => {
   return (
-    <motion.aside
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={revealTransition}
-      className={cn(
-        "rounded-[20px] border border-black/10 bg-white/82 p-6 shadow-soft backdrop-blur-sm md:p-7 lg:sticky lg:top-28",
-        className,
-      )}
+    <aside
+      className={cn("bg-[#f4f8fb] p-6 md:p-7 lg:sticky lg:top-28", className)}
     >
       <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.26em] text-primary">
         {eyebrow}
       </p>
-      <h2 className="mt-4 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
+      <h2
+        data-rise=""
+        className="mt-4 font-sans text-[clamp(2rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink"
+      >
         {title}
       </h2>
       <p className="mt-4 font-sans text-[0.98rem] leading-relaxed text-ink/70">
@@ -148,14 +114,19 @@ export const ExpoSidebarCard = ({
       </p>
       <div className="mt-7 space-y-3">
         {points.map((point) => (
-          <div key={point} className="flex items-start gap-3 rounded-[1.15rem] bg-raised px-4 py-3">
+          <div
+            key={point}
+            className="flex items-start gap-3 rounded-[1.15rem] bg-raised px-4 py-3"
+          >
             <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-            <p className="font-sans text-sm leading-relaxed text-ink/78">{point}</p>
+            <p className="font-sans text-sm leading-relaxed text-ink/78">
+              {point}
+            </p>
           </div>
         ))}
       </div>
       {footer ? <div className="mt-7">{footer}</div> : null}
-    </motion.aside>
+    </aside>
   );
 };
 
@@ -166,17 +137,14 @@ interface ExpoSurfaceProps {
 
 export const ExpoSurface = ({ children, className }: ExpoSurfaceProps) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={revealTransition}
+    <div
+      data-expo-surface=""
       className={cn(
         "relative rounded-[20px] border border-black/10 bg-white/84 p-6 shadow-soft backdrop-blur-sm md:p-8",
         className,
       )}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };

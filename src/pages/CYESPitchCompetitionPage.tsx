@@ -301,7 +301,7 @@ const CYESPitchCompetitionPage = () => {
             <>
               <a
                 href="#cyes-pitch-application"
-                className="inline-flex h-12 items-center justify-center rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-black px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-ink/85"
               >
                 Start application
               </a>
@@ -348,7 +348,7 @@ const CYESPitchCompetitionPage = () => {
             description="This is more than a stage moment. It is a route into visibility, proof of momentum, and a stronger business narrative in front of the right audience."
           />
 
-          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          <div data-sequence="" className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {prizeCards.map((card) => {
               const Icon = card.icon;
 
@@ -857,7 +857,7 @@ const CYESPitchCompetitionPage = () => {
 
                   <Button
                     type="submit"
-                    className="h-12 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 w-full rounded-full bg-black font-sans text-sm font-semibold text-white hover:bg-ink/85"
                     disabled={
                       submitCompetitionApplication.isPending || isFinalizingSubmission
                     }

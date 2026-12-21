@@ -107,7 +107,7 @@ const MissPanachePage = () => {
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
                 <Button
                   asChild
-                  className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                  className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                 >
                   <Link to="/panache-expo/miss-panache/vote">
                     Vote now
@@ -135,7 +135,7 @@ const MissPanachePage = () => {
               Four moments shape the final stage.
             </h2>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div data-sequence="" className="mt-8 grid gap-4 md:grid-cols-2">
               {stages.map((stage) => (
                 <div
                   key={stage.number}
@@ -186,7 +186,7 @@ const MissPanachePage = () => {
               The title carries more than one moment.
             </h2>
 
-            <div className="mt-8 grid gap-4">
+            <div data-sequence="" className="mt-8 grid gap-4">
               {crownBenefits.map((item) => {
                 const Icon = item.icon;
 
@@ -222,7 +222,7 @@ const MissPanachePage = () => {
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                   >
                     <Link to="/panache-expo/miss-panache/vote">
                       Open voting

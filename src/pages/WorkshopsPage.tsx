@@ -92,7 +92,7 @@ export const WorkshopsPage = () => {
                 </h2>
               </div>
 
-              <div className="grid gap-4">
+              <div data-sequence="" className="grid gap-4">
                 {valuePoints.map((item) => (
                   <div
                     key={item}
@@ -109,7 +109,7 @@ export const WorkshopsPage = () => {
         </section>
 
         <section className="mx-auto mt-10 max-w-6xl">
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div data-sequence="" className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {workshops.map((workshop) => (
               <ExpoSurface key={workshop.title} className="h-full">
                 <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-primary">
@@ -159,7 +159,7 @@ export const WorkshopsPage = () => {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                   >
                     <Link to="/panache-expo/register">Register for workshops</Link>
                   </Button>

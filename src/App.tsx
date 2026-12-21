@@ -4,6 +4,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import React, { Suspense, useEffect } from "react";
+import { usePageMotion } from "./hooks/usePageMotion";
 import FoundationHome from "./pages/FoundationHome";
 import CiyesAppHome from "./pages/CiyesAppHome";
 import DonatePage from "./pages/DonatePage";
@@ -79,10 +80,21 @@ const LoadingFallback = () => (
 );
 
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
+  // Theme the document so menus rendered in portals inherit the page brand.
+  React.useLayoutEffect(() => {
+    const panache = pathname.startsWith("/panache-expo") || pathname === "/foundation" || pathname === "/admin/panache-dor-revenue";
+    document.documentElement.dataset.brand = panache ? "panache" : "ciyes";
+  }, [pathname]);
+  usePageMotion(pathname);
 
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    const section = document.getElementById(hash.slice(1));
+    if (section) section.scrollIntoView({ block: "start", behavior: "instant" });
+    else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, hash]);
+
+  useEffect(() => {
     initGoogleAnalytics();
     trackPageView(pathname);
   }, [pathname]);

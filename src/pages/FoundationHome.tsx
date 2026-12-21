@@ -1,6 +1,7 @@
+import { InkText } from "@/components/InkText";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+
 import { Footer } from "@/components/Footer";
 import {
   PANACHE_SUPPORT_WHATSAPP_HREF,
@@ -21,7 +22,6 @@ const flagshipEvents = [
       "Panache Expo is a charitable organization dedicated to celebrating and advancing the beauty industry through education, recognition, and community empowerment.",
     ctaLabel: "Explore Expo",
     to: "/panache-expo",
-    accentClassName: "from-[#f4e93f]/28 to-primary/12",
   },
   {
     eyebrow: "Panache",
@@ -31,22 +31,6 @@ const flagshipEvents = [
       "Empowering the next generation of Cameroonian entrepreneurs through mentorship, networking, and recognition of outstanding achievements.",
     ctaLabel: "Explore CYES",
     to: "/cyes",
-    accentClassName: "from-[#1875D2]/16 to-cyes-green/12",
-  },
-];
-
-const foundationPillars = [
-  {
-    label: "Beauty Excellence",
-    description: "Competitions, workshops, and recognition built with taste and structure.",
-  },
-  {
-    label: "Youth Enterprise",
-    description: "Programs that make entrepreneurship more visible, useful, and reachable.",
-  },
-  {
-    label: "Direct Access",
-    description: "Website routes and WhatsApp support designed for fast decision-making.",
   },
 ];
 
@@ -55,252 +39,98 @@ const officialPanacheSponsors = [
   { name: "KEM", logo: kemLogo, className: "bg-ink" },
 ];
 
-const FoundationHome = () => {
+export default function FoundationHome() {
   return (
-    <div className="min-h-screen bg-canvas text-[#14110f]">
-      <main className="relative overflow-hidden">
-        <a
-          href={PANACHE_SUPPORT_WHATSAPP_HREF}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-3 rounded-full bg-ink px-5 py-3 font-sans text-sm font-semibold text-white shadow-[0_18px_42px_rgba(17,16,14,0.24)] transition-transform duration-200 hover:-translate-y-0.5 hover:bg-ink/92"
-        >
-          <MessageCircle className="h-5 w-5 text-[#25D366]" />
-          Chat on WhatsApp
-        </a>
-
-        <div className="pointer-events-none absolute inset-0 bg-canvas" />
-
-        <div className="mx-auto w-full bg-canvas">
-          <div className="max-w-full px-10 sm:px-14 lg:px-18">
-            <div className="flex items-start justify-start pt-6 sm:pt-8">
-              <div className="inline-flex items-center gap-4 rounded-[20px] border border-black/8 bg-white/78 px-4 py-3 shadow-soft backdrop-blur-sm sm:px-5 sm:py-4">
-                <img
-                  src={foundationLogo}
-                  alt="Panache Foundation logo"
-                  className="h-16 w-auto object-contain sm:h-20"
-                />
-                <div className="hidden min-w-[12rem] text-left sm:block">
-                  <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-ink/52">
-                    Panache Foundation
-                  </p>
-                  <p className="mt-1 font-sans text-sm font-medium leading-snug text-ink/70">
-                    Beauty, culture, and youth enterprise under one foundation.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <section className="relative pb-16 pt-4 sm:pb-20 lg:pt-8">
-              
-
-              <div className="relative grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-end">
-                <div className="max-w-[42rem]">
-                  <p className="font-sans text-[0.76rem] font-semibold uppercase tracking-[0.24em] text-ink/56">
-                    Panache Foundation
-                  </p>
-                  <h1 className="mt-4 text-ink">
-                    <span className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-                      Beauty, culture,
-                    </span>
-                    <span className="block font-display text-[clamp(3rem,6.4vw,5.8rem)] font-bold leading-[1.06] tracking-[-0.025em]">
-                      and youth enterprise
-                    </span>
-                    <span className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-                      under one foundation.
-                    </span>
-                  </h1>
-
-                  <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.04rem,1.9vw,1.32rem)] leading-[1.5] text-ink/72">
-                    Panache Foundation brings together platforms that celebrate
-                    beauty excellence, entrepreneurial ambition, and community
-                    impact through experiences that feel thoughtful, visible, and
-                    useful.
-                  </p>
-
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <Link to="/panache-expo" className="inline-flex">
-                      <Button className="h-12 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/92">
-                        Explore Panache Expo
-                        <ArrowRight className="ml-1.5 h-4 w-4" />
-                      </Button>
-                    </Link>
-
-                    <a
-                      href={PANACHE_SUPPORT_WHATSAPP_HREF}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex"
-                    >
-                      <Button
-                        variant="outline"
-                        className="h-12 rounded-full border-black/10 bg-white/80 px-6 font-sans text-sm font-semibold text-ink hover:bg-white"
-                      >
-                        <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
-                        Talk on WhatsApp
-                      </Button>
-                    </a>
-                  </div>
-
-                  <div className="mt-9 grid gap-3 sm:grid-cols-3">
-                    {foundationPillars.map((pillar) => (
-                      <div
-                        key={pillar.label}
-                        className="rounded-[1.45rem] border border-black/8 bg-white/72 px-4 py-4 shadow-soft"
-                      >
-                        <p className="font-sans text-sm font-semibold tracking-[-0.03em] text-ink">
-                          {pillar.label}
-                        </p>
-                        <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
-                          {pillar.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="grid gap-4">
-                  <div className="rounded-[20px] border border-black/8 bg-white/76 p-6 shadow-soft">
-                    <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-primary">
-                      Official Panache Expo Sponsors
-                    </p>
-                    <p className="mt-3 max-w-[28rem] font-sans text-sm leading-relaxed text-ink/66">
-                      The brands directly backing the Panache Expo 2026 experience.
-                    </p>
-
-                    <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                      {officialPanacheSponsors.map((sponsor) => (
-                        <div
-                          key={sponsor.name}
-                          className={`flex overflow-hidden min-h-[7rem] max-h-[20rem] items-center justify-center rounded-[20px] border border-black/8 ${sponsor.className}`}
-                        >
-                          <img
-                            src={sponsor.logo}
-                            alt={sponsor.name}
-                            className=" w-full object-contain "
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="rounded-[20px] border border-black/8 bg-ink px-6 py-6 text-white shadow-[0_20px_48px_rgba(17,16,14,0.1)]">
-                    <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-white/56">
-                      Prefer the fast route?
-                    </p>
-                    <h2 className="mt-3 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]">
-                      Go straight to the WhatsApp bot.
-                    </h2>
-                    <p className="mt-4 max-w-[28rem] font-sans text-sm leading-relaxed text-white/72 md:text-base">
-                      If someone does not want to browse, they can still register,
-                      ask questions, and get directed quickly through WhatsApp.
-                    </p>
-                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-                      <a
-                        href={PANACHE_SUPPORT_WHATSAPP_HREF}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex"
-                      >
-                        <Button className="h-11 rounded-full bg-white px-5 font-sans text-sm font-semibold text-ink hover:bg-white/92">
-                          <MessageCircle className="mr-2 h-4 w-4 text-[#25D366]" />
-                          Open WhatsApp bot
-                        </Button>
-                      </a>
-                      <span className="font-sans text-sm font-medium text-white/68">
-                        {PANACHE_SUPPORT_WHATSAPP_NUMBER}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <section className="relative py-6 sm:py-10">
-              <img
-                src={flagshipLeftArt}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute left-[-4rem] top-[6rem] hidden h-[34rem] w-auto opacity-28 lg:block xl:h-[39rem]"
-              />
-              <img
-                src={flagshipRightArt}
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-[2rem] top-[7rem] hidden h-[24rem] w-auto opacity-40 lg:block xl:h-[30rem]"
-              />
-              <div className="text-center">
-                <p className="font-sans text-[0.76rem] font-semibold uppercase tracking-[0.24em] text-ink/54">
-                  Flagship Platforms
+    <>
+      <main data-editorial="" className="text-center overflow-hidden">
+        <section className="web-wash px-6 pt-8 pb-28 md:pb-52">
+          <img
+            src={foundationLogo}
+            className="w-44 h-24 object-contain mx-auto mix-blend-multiply"
+            alt="Panache Foundation"
+          />
+          <h1 className="mt-20 md:mt-44 text-5xl md:text-[4rem] font-bold tracking-tight leading-none">
+            Panache Expo <span className="font-display">Foundation</span>
+          </h1>
+          <InkText
+            intro
+            className="mx-auto mt-8 max-w-[1050px] text-[clamp(1.5rem,3.2vw,3rem)] font-medium leading-[1.16] tracking-tight"
+          >
+            Empowering communities through excellence in beauty, fashion, and
+            youth entrepreneurship. Choose your path to discover our
+            initiatives.
+          </InkText>
+        </section>
+        <section className="relative px-6 py-16 md:py-24">
+          <img
+            className="absolute left-0 top-1/4 w-[13%] hidden lg:block"
+            src={flagshipLeftArt}
+            alt=""
+          />
+          <img
+            className="absolute right-0 top-1/4 w-[13%] hidden lg:block"
+            src={flagshipRightArt}
+            alt=""
+          />
+          <h2 className="web-heading">
+            Our Flagship <span className="font-display">Events</span>
+          </h2>
+          <div
+            data-sequence=""
+            className="mx-auto mt-16 grid md:grid-cols-2 gap-14 max-w-3xl"
+          >
+            {flagshipEvents.map((event) => (
+              <article
+                data-reveal=""
+                key={event.to}
+                className="flex flex-col items-center"
+              >
+                <h3 className="text-6xl font-bold leading-none">
+                  <span className="block text-lg">{event.eyebrow}</span>
+                  {event.title}
+                </h3>
+                <p className="mt-4 md:min-h-12 font-semibold">{event.meta}</p>
+                <Link className="web-pill mt-6 gap-3" to={event.to}>
+                  {event.ctaLabel}
+                  <ArrowRight size={17} />
+                </Link>
+                <p data-detail="" className="mt-5 leading-snug">
+                  {event.description}
                 </p>
-                <h2 className="mt-3 font-display text-[clamp(2.1rem,4.4vw,4.2rem)] font-bold leading-[1.06] tracking-[-0.025em] text-ink">
-                  Our flagship events
-                </h2>
-                <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-ink/70 sm:text-base">
-                  Two distinct routes, one shared ambition: build visibility,
-                  opportunity, and a stronger creative and entrepreneurial ecosystem.
-                </p>
-              </div>
-
-              <div className="mt-12 grid gap-6 lg:grid-cols-2">
-                {flagshipEvents.map((event) => (
-                  <article
-                    key={event.title}
-                    className="relative overflow-hidden rounded-[20px] border border-black/8 bg-white/80 p-7 shadow-soft"
-                  >
-                    <div
-                      className={`absolute inset-x-6 top-0 h-24 rounded-b-[1.75rem] bg-gradient-to-b ${event.accentClassName} opacity-90`}
-                    />
-                    <div className="relative">
-                      <p className="font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-ink/54">
-                        {event.eyebrow}
-                      </p>
-                      <h3 className="mt-2 font-sans text-[clamp(2.2rem,4.8vw,4.1rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-                        {event.title}
-                      </h3>
-                      <p className="mt-2 max-w-[24rem] font-sans text-[0.84rem] font-medium leading-snug text-ink/70 sm:text-sm">
-                        {event.meta}
-                      </p>
-                      <p className="mt-5 max-w-[30rem] font-sans text-sm leading-relaxed text-ink/74 sm:text-[0.98rem]">
-                        {event.description}
-                      </p>
-
-                      <Link to={event.to} className="mt-6 inline-flex">
-                        <Button className="h-11 rounded-[14px] bg-primary px-5 font-sans text-sm font-semibold text-white hover:bg-primary/92">
-                          {event.ctaLabel}
-                          <ArrowRight className="ml-1.5 h-4 w-4" />
-                        </Button>
-                      </Link>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            </section>
-
-            <section className="relative py-16 sm:py-24">
-              <div className="rounded-[2.4rem] border border-black/8 bg-ink px-6 py-10 text-center text-white shadow-[0_26px_70px_rgba(17,16,14,0.14)] md:px-10 md:py-12">
-                <p className="font-sans text-[0.76rem] font-semibold uppercase tracking-[0.22em] text-white/54">
-                  Our Mission
-                </p>
-                <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4.6rem)] font-bold leading-[1.06] tracking-[-0.025em]">
-                  Panache Expo Foundation
-                </h2>
-                <p className="mx-auto mt-5 max-w-4xl font-sans text-[clamp(1.05rem,2vw,1.45rem)] font-medium leading-[1.4] tracking-[-0.02em] text-white/74">
-                  The Panache Expo Foundation is dedicated to fostering excellence,
-                  creativity, and entrepreneurship across Cameroon and beyond.
-                  Through our flagship events, we create platforms that celebrate
-                  talent, provide education, and build communities that drive
-                  positive change.
-                </p>
-              </div>
-            </section>  
+              </article>
+            ))}
           </div>
-
-          <Footer variant="cyes" />
-        </div>
+        </section>
+        <section className="px-6 py-20 md:py-36">
+          <h2 className="web-heading">
+            Our <span className="font-display">Mission</span>
+          </h2>
+          <InkText className="mx-auto mt-8 max-w-[1040px] text-2xl md:text-4xl font-medium leading-tight tracking-tight">
+            The Panache Expo Foundation brings beauty professionals, designers
+            and young entrepreneurs together across Cameroon. Our workshops
+            teach practical skills, our competitions recognise talent and our
+            events connect people with mentors and customers.
+          </InkText>
+          <div className="flex justify-center gap-6 mt-16 mb-6">
+            {officialPanacheSponsors.map((s) => (
+              <img
+                key={s.name}
+                className={"h-16 w-32 object-contain p-3 " + s.className}
+                src={s.logo}
+                alt={s.name}
+              />
+            ))}
+          </div>
+          <a
+            className="inline-flex items-center gap-2 underline"
+            href={PANACHE_SUPPORT_WHATSAPP_HREF}
+          >
+            <MessageCircle size={18} />
+            WhatsApp {PANACHE_SUPPORT_WHATSAPP_NUMBER}
+          </a>
+        </section>
       </main>
-    </div>
+      <Footer />
+    </>
   );
-};
-
-export default FoundationHome;
+}

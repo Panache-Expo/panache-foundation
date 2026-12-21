@@ -362,7 +362,7 @@ const PanacheDorPaymentVerifyPage = () => {
                   </p>
                   <Button
                     asChild
-                    className="mt-4 h-11 rounded-[14px] bg-primary px-6 text-white hover:bg-primary/92"
+                    className="mt-4 h-11 rounded-full bg-black px-6 text-white hover:bg-ink/85"
                   >
                     <a
                       href={PANACHE_DOR_WHATSAPP_CHANNEL_URL}
@@ -380,7 +380,7 @@ const PanacheDorPaymentVerifyPage = () => {
           {/* <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button
               asChild
-              className="h-12 rounded-[14px] bg-primary px-7 text-white hover:bg-primary/92"
+              className="h-12 rounded-full bg-black px-7 text-white hover:bg-ink/85"
             >
               <Link to="/panache-expo/panache-dor/leaderboard">
                 View leaderboard

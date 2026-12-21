@@ -152,7 +152,7 @@ const PrivacyPolicyPage = () => {
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
                 <a href={PANACHE_SUPPORT_WHATSAPP_HREF} target="_blank" rel="noreferrer">
                   Contact Support

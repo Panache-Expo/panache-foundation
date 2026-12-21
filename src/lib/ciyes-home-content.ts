@@ -105,9 +105,9 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     },
     nav: { waitlist: "Join the waitlist", switchTo: "Français", by: "by Panache Foundation", tagline: "The app for young entrepreneurs in Cameroon." },
     hero: {
-      headline: ["Show your business,", "find customers", "and get paid."],
-      text: "One app for young entrepreneurs in Cameroon: your own shop page, Mobile Money payments, tickets for your events and voting, all year long.",
-      meta: "Coming 2027 · iPhone & Android · free to start",
+      headline: ["Show your work.", "Find customers.", "Get paid."],
+      text: "Open a shop, sell event tickets and take Mobile Money payments. Reach customers across Cameroon with one link.",
+      meta: "Coming to iPhone and Android in 2027",
       primary: "Join the waitlist",
       secondary: "Watch the video",
       pillars: [
@@ -115,7 +115,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
         { title: "Mobile Money", text: "Customers pay you with MTN MoMo or Orange Money." },
         { title: "Tickets & voting", text: "Sell tickets and run free or paid votes for your events." },
       ],
-      videoLabel: "CIYES app video",
+      videoLabel: "Christmas with CIYES, 90-second app preview",
     },
     problem: {
       title: "Selling is hard work.",
@@ -272,9 +272,9 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     },
     nav: { waitlist: "Rejoindre la liste d'attente", switchTo: "English", by: "par Panache Foundation", tagline: "L'appli des jeunes entrepreneurs au Cameroun." },
     hero: {
-      headline: ["Montre ton business,", "trouve des clients", "et fais-toi payer."],
-      text: "Une seule appli pour les jeunes entrepreneurs au Cameroun : ta boutique, les paiements Mobile Money, les billets de tes événements et les votes, toute l'année.",
-      meta: "Disponible en 2027 · iPhone & Android · gratuit pour commencer",
+      headline: ["Montre ton talent.", "Trouve tes clients.", "Fais-toi payer."],
+      text: "Ouvre ta boutique, vends tes billets et encaisse par Mobile Money. Un seul lien pour toucher tes clients partout au Cameroun.",
+      meta: "Disponible sur iPhone et Android en 2027",
       primary: "Rejoindre la liste d'attente",
       secondary: "Voir la vidéo",
       pillars: [
@@ -282,7 +282,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
         { title: "Mobile Money", text: "Tes clients te paient avec MTN MoMo ou Orange Money." },
         { title: "Billets & votes", text: "Vends des billets et organise des votes gratuits ou payants." },
       ],
-      videoLabel: "Vidéo de l'appli CIYES",
+      videoLabel: "Noël avec CIYES, aperçu de 90 secondes",
     },
     problem: {
       title: "Vendre, c'est dur.",

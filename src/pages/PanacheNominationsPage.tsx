@@ -1,8 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import {
-  ExpoPageHero,
-  ExpoSidebarCard,
   ExpoSurface,
   expoInputClasses,
   expoSelectTriggerClasses,
@@ -29,7 +27,7 @@ import nkafu from "@/assets/nkafu.png";
 import nkeng from "@/assets/nkeng.jpeg";
 import prince from "@/assets/prince.jpeg";
 import victor from "@/assets/victor.png";
-import { ArrowRight, Award, Sparkles, User } from "lucide-react";
+import { ArrowRight, Sparkles, User } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 
@@ -247,159 +245,62 @@ const PanacheNominationsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-canvas">
+    <div className="calm-site min-h-screen bg-[#fdfbf9]">
       <Header />
-
-      <ExpoPageHero
-        eyebrow="Panache D'or nominations"
-        title={
-          <>
-            Panache D&apos;or
-            <br />
-            <span className="font-display text-[#f4e93f]">Nominations</span>
-          </>
-        }
-        description="Public nominations for the Panache D'or Awards 2026 are now closed. Submitted entries continue through review as the awards programme moves into the next stage."
-        image={PanacheAwards}
-        panelLabel="Nominations closed"
-        panelTitle="The submission window has ended."
-        panelDescription="No new public nominations are being accepted through the website or email draft flow. Existing entries remain part of the review cycle."
-        panelItems={[
-          { label: "Status", value: "Closed" },
-          { label: "Next stage", value: "Review + shortlist" },
-          { label: "Review", value: "Panache jury committee" },
-        ]}
-      />
-
-      <main className="px-6 pb-20 pt-10 md:pb-24">
-        <section className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.84fr,1.16fr]">
-          <ExpoSidebarCard
-            eyebrow="Nominations closed"
-            title="No new Panache D'or nominations are being accepted."
-            description="The public nomination window has ended. Submitted entries can still move through internal review, shortlist confirmation, and the wider awards cycle."
-            points={[
-              "The website form no longer opens email nomination drafts.",
-              "Previously submitted nominations remain under Panache team review.",
-              "Shortlisted nominees may still be contacted for confirmation or supporting material.",
-              "For urgent award clarification, contact the Panache team directly.",
-            ]}
-            footer={
-              <div className="space-y-3">
-                <div className="rounded-[1.25rem] border border-black/10 bg-white/74 px-4 py-4">
-                  <p className="font-sans text-sm font-semibold text-ink">
-                    Current status
-                  </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
-                    Public nominations are closed for the Panache D&apos;or
-                    Awards 2026 cycle.
-                  </p>
-                </div>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-12 w-full rounded-full border-black/12 bg-white/74 font-sans text-sm font-semibold text-ink hover:bg-white"
-                >
-                  <Link to="/panache-expo/panache-dor">
-                    View winners archive
-                    <ArrowRight className="h-4 w-4" />
+      <main className="px-6 pb-20 md:pb-24">
+        <section className="mx-auto grid max-w-[1180px] items-center gap-10 py-10 md:grid-cols-[1.16fr_1fr] md:py-16 lg:gap-20">
+          <div>
+            <h1
+              data-rise=""
+              className="text-[clamp(2.75rem,6.2vw,5.6rem)] font-semibold leading-none tracking-[-.04em]"
+            >
+              Panache D’or
+              <br />
+              <em className="font-display font-medium text-[#65358d]">
+                Awards 2026
+              </em>
+            </h1>
+            {PANACHE_DOR_NOMINATIONS_CLOSED && (
+              <>
+                <h2 className="mt-10 text-3xl font-semibold tracking-tight">
+                  Nominations are closed
+                </h2>
+                <p className="mt-3 max-w-[480px] text-lg leading-relaxed text-ink/80 lg:text-xl">
+                  The committee is reviewing submitted entries. See past winners
+                  or contact the team about your nomination.
+                </p>
+                <div className="mt-8 flex flex-wrap items-center gap-6 font-medium">
+                  <Link
+                    className="inline-flex items-center gap-3 rounded-full bg-[#65358d] px-6 py-4 text-white hover:bg-[#50246e]"
+                    to="/panache-expo/panache-dor"
+                  >
+                    View winners archive <ArrowRight size={19} aria-hidden />
                   </Link>
-                </Button>
-                <Button
-                  asChild
-                  variant="outline"
-                  className="h-12 w-full rounded-full border-black/12 bg-white/74 font-sans text-sm font-semibold text-ink hover:bg-white"
-                >
-                  <Link to="/panache-expo/contact">Contact the team</Link>
-                </Button>
-              </div>
-            }
-          />
-
-          <ExpoSurface>
-            <div>
-              <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
-                Nomination status
-              </p>
-              <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.9rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-                The Panache D&apos;or nomination window is closed.
+                  <Link className="hover:underline" to="/panache-expo/contact">
+                    Contact the team
+                  </Link>
+                </div>
+              </>
+            )}
+            <div className="mt-12 border-t pt-6">
+              <h2 className="text-xl font-semibold tracking-tight">
+                How winners are chosen
               </h2>
+              <p className="mt-2 max-w-[480px] text-lg text-ink/80">
+                Public votes account for 70% of the result. The jury awards the
+                remaining 30%.
+              </p>
             </div>
-
-            {PANACHE_DOR_NOMINATIONS_CLOSED ? (
-              <div className="mt-8 space-y-5">
-                <div className="rounded-[1.45rem] border border-primary/18 bg-raised px-5 py-5">
-                  <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.22em] text-primary">
-                    Closed
-                  </p>
-                  <p className="mt-3 font-sans text-[1.1rem] font-semibold leading-relaxed tracking-[-0.03em] text-ink">
-                    Public nominations for Panache D&apos;or Awards 2026 are no
-                    longer open.
-                  </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/66">
-                    The team will continue reviewing submitted names and may
-                    contact shortlisted nominees for confirmation, profile
-                    material, or awards communication.
-                  </p>
-                </div>
-
-                <div className="grid gap-4 md:grid-cols-3">
-                  {[
-                    {
-                      label: "1",
-                      title: "Entries under review",
-                      description:
-                        "Existing nominations can still be checked by the Panache team.",
-                    },
-                    {
-                      label: "2",
-                      title: "Shortlist follow-up",
-                      description:
-                        "Nominees may be contacted if more information is needed.",
-                    },
-                    {
-                      label: "3",
-                      title: "Awards cycle continues",
-                      description:
-                        "Follow Panache D'or updates through the main awards pages.",
-                    },
-                  ].map((step) => (
-                    <div
-                      key={step.title}
-                      className="rounded-[1.3rem] border border-black/8 bg-white/74 px-4 py-4"
-                    >
-                      <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.2em] text-primary">
-                        Step {step.label}
-                      </p>
-                      <h3 className="mt-3 font-sans text-base font-semibold leading-tight tracking-[-0.04em] text-ink">
-                        {step.title}
-                      </h3>
-                      <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">
-                        {step.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex flex-col gap-3 border-t border-black/8 pt-5 sm:flex-row">
-                  <Button
-                    asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
-                  >
-                    <Link to="/panache-expo/panache-dor">
-                      View Panache D&apos;or
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="h-12 rounded-full border-black/12 bg-white/74 px-7 font-sans text-sm font-semibold text-ink hover:bg-white"
-                  >
-                    <Link to="/panache-expo/contact">Contact the team</Link>
-                  </Button>
-                </div>
-              </div>
-            ) : (
+          </div>
+          <img
+            data-rise=""
+            src={PanacheAwards}
+            className="aspect-[.75] w-full rounded-2xl object-cover"
+            alt="Panache D’or 2026 trophy"
+          />
+        </section>
+        {!PANACHE_DOR_NOMINATIONS_CLOSED && (
+          <ExpoSurface className="mx-auto max-w-3xl">
             <form className="mt-8 space-y-7" onSubmit={handleSubmit}>
               <div>
                 <Label
@@ -530,7 +431,8 @@ const PanacheNominationsPage = () => {
                       placeholder="Nominee's WhatsApp number"
                     />
                     <p className="mt-2 font-sans text-xs leading-relaxed text-ink/56">
-                      Use the nominee's active WhatsApp number in case they are shortlisted.
+                      Use the nominee's active WhatsApp number in case they are
+                      shortlisted.
                     </p>
                   </div>
                 </div>
@@ -625,7 +527,8 @@ const PanacheNominationsPage = () => {
                       placeholder="Your WhatsApp number"
                     />
                     <p className="mt-2 font-sans text-xs leading-relaxed text-ink/56">
-                      The team may use this WhatsApp number for nomination clarification or follow-up.
+                      The team may use this WhatsApp number for nomination
+                      clarification or follow-up.
                     </p>
                   </div>
                 </div>
@@ -656,20 +559,21 @@ const PanacheNominationsPage = () => {
                 <div className="flex items-start gap-3 text-sm text-ink/58">
                   <Sparkles className="mt-0.5 h-4 w-4 text-primary" />
                   <span>
-                    This form opens your email client to complete the submission. Include names exactly as they should appear publicly.
+                    This form opens your email client to complete the
+                    submission. Include names exactly as they should appear
+                    publicly.
                   </span>
                 </div>
                 <Button
                   type="submit"
-                  className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                  className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                 >
                   Prepare nomination email
                 </Button>
               </div>
             </form>
-            )}
           </ExpoSurface>
-        </section>
+        )}
 
         <section className="mx-auto mt-10 max-w-6xl">
           <ExpoSurface className="overflow-hidden">
@@ -679,10 +583,13 @@ const PanacheNominationsPage = () => {
                   Voting & selection criteria
                 </p>
                 <h2 className="mt-3 font-sans text-[clamp(2rem,3vw,2.85rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-                  Panache D&apos;or Awards 2026 winners combine public support and jury evaluation.
+                  Panache D&apos;or Awards 2026 winners combine public support
+                  and jury evaluation.
                 </h2>
                 <p className="mt-4 font-sans text-[1rem] leading-relaxed text-ink/68">
-                  Winners of the Panache D&apos;or Awards 2026 will be determined through a transparent process that combines online public paid votes with the decision of the jury committee.
+                  Winners of the Panache D&apos;or Awards 2026 will be
+                  determined through a transparent process that combines online
+                  public paid votes with the decision of the jury committee.
                 </p>
               </div>
 
@@ -695,7 +602,9 @@ const PanacheNominationsPage = () => {
                     70%
                   </p>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-ink/68">
-                    Online public paid votes. Each online vote costs 100 CFA and there is no limit to the number of votes a nominee can receive.
+                    Online public paid votes. Each online vote costs 100 CFA and
+                    there is no limit to the number of votes a nominee can
+                    receive.
                   </p>
                 </div>
 
@@ -707,7 +616,9 @@ const PanacheNominationsPage = () => {
                     30%
                   </p>
                   <p className="mt-2 font-sans text-sm leading-relaxed text-ink/68">
-                    Jury committee evaluation based on professional merit, documented work, and contribution to the industry or community.
+                    Jury committee evaluation based on professional merit,
+                    documented work, and contribution to the industry or
+                    community.
                   </p>
                 </div>
 
@@ -726,7 +637,9 @@ const PanacheNominationsPage = () => {
                     ))}
                   </div>
                   <p className="mt-4 font-sans text-sm leading-relaxed text-ink/66">
-                    Nominees are encouraged to actively campaign, promote their nomination, and mobilize their audience throughout the voting period.
+                    Nominees are encouraged to actively campaign, promote their
+                    nomination, and mobilize their audience throughout the
+                    voting period.
                   </p>
                 </div>
               </div>

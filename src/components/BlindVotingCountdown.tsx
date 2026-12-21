@@ -91,7 +91,7 @@ export const BlindVotingCountdown = ({
     <section className="rounded-[20px] border border-primary/18 bg-white p-5 shadow-soft md:p-6">
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <Badge className="rounded-[14px] bg-primary text-white hover:bg-primary">
+          <Badge className="rounded-full bg-black text-white hover:bg-primary">
             <Clock3 className="mr-2 h-4 w-4" />
             {badgeText}
           </Badge>

@@ -123,7 +123,7 @@ const PanacheDorPage = () => {
             </div>
             <Button
               asChild
-              className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+              className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
             >
               <Link to="/panache-expo/panache-dor/tickets">Buy tickets</Link>
             </Button>
@@ -131,7 +131,7 @@ const PanacheDorPage = () => {
         </section>
 
         <section className="mx-auto max-w-6xl">
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div data-sequence="" className="grid gap-6 lg:grid-cols-3">
             {recognitionCards.map((card) => {
               const Icon = card.icon;
 
@@ -332,7 +332,7 @@ const PanacheDorPage = () => {
               </p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div data-sequence="" className="grid gap-3 sm:grid-cols-2">
               {peoplesChoiceHighlights.map((item) => (
                 <div
                   key={item.title}
@@ -379,7 +379,7 @@ const PanacheDorPage = () => {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                   >
                     <Link to="/panache-expo/panache-dor/vote">
                       View nominees

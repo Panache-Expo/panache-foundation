@@ -100,7 +100,7 @@ const FashionNightPage = () => {
             footer={
               <Button
                 asChild
-                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
                 <Link to={competitionRegistrationLinks.fashionNight.path}>
                   Apply as a designer
@@ -110,7 +110,7 @@ const FashionNightPage = () => {
             }
           />
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div data-sequence="" className="grid gap-4 md:grid-cols-2">
             {runwayHighlights.map((item) => {
               const Icon = item.icon;
 
@@ -141,7 +141,7 @@ const FashionNightPage = () => {
                 </h2>
               </div>
 
-              <div className="grid gap-4">
+              <div data-sequence="" className="grid gap-4">
                 {runwayFlow.map((item) => (
                   <div
                     key={item.step}
@@ -218,7 +218,7 @@ const FashionNightPage = () => {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                   >
                     <Link to={competitionRegistrationLinks.fashionNight.path}>
                       Start application

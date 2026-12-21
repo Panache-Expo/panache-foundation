@@ -98,7 +98,7 @@ const CharityNightPage = () => {
             footer={
               <Button
                 asChild
-                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
                 <Link to="/panache-expo/register">
                   Reserve your seat
@@ -108,7 +108,7 @@ const CharityNightPage = () => {
             }
           />
 
-          <div className="grid gap-4 md:grid-cols-2">
+          <div data-sequence="" className="grid gap-4 md:grid-cols-2">
             {highlightCards.map((item) => {
               const Icon = item.icon;
 
@@ -139,7 +139,7 @@ const CharityNightPage = () => {
                 </h2>
               </div>
 
-              <div className="grid gap-4">
+              <div data-sequence="" className="grid gap-4">
                 {eveningFlow.map((item) => (
                   <div
                     key={item.step}
@@ -183,7 +183,7 @@ const CharityNightPage = () => {
                 <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                   >
                     <Link to="/panache-expo/register">
                       Reserve your seat

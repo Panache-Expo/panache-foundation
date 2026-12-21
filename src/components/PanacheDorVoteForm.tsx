@@ -174,7 +174,7 @@ export const PanacheDorVoteForm = ({
                     onClick={() => setVoteCount(String(option))}
                     className={`relative h-auto min-h-10 overflow-visible rounded-full border px-2 py-2 font-sans text-sm font-semibold ${
                       isPopular
-                        ? "border-primary bg-primary text-white shadow-[0_10px_24px_rgba(21,109,59,0.22)] hover:bg-primary/92 hover:text-white"
+                        ? "border-primary bg-primary text-white hover:bg-primary/90 hover:text-white"
                         : isSelected
                           ? "border-ink bg-ink text-white hover:bg-ink/92 hover:text-white"
                           : "border-black/10 bg-white text-ink hover:bg-white"
@@ -217,7 +217,7 @@ export const PanacheDorVoteForm = ({
         <Button
           type="submit"
           disabled={isBusy || !backendPaymentsConfigured}
-          className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+          className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
         >
           {isBusy ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />

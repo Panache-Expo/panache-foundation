@@ -75,9 +75,7 @@ type FooterProps = {
 
 export const Footer = ({ variant = "panache" }: FooterProps) => {
   const isCyesVariant = variant === "cyes";
-  const outerBackgroundClassName = isCyesVariant
-    ? "bg-canvas"
-    : "bg-accent";
+
   const innerBackgroundClassName = isCyesVariant
     ? "bg-[linear-gradient(180deg,#f8faf5_0%,#f7f8f3_54%,#eef5fb_100%)]"
     : "bg-[linear-gradient(180deg,#f6f8f5_0%,#f5f5f2_52%,#f4f7fd_100%)]";
@@ -87,13 +85,13 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
   const primaryRegisterTo = isCyesVariant ? "/cyes/tickets" : "/panache-expo/register";
 
   return (
-    <footer className={`relative px-0 pb-4 pt-14 md:px-4 md:pt-16 ${outerBackgroundClassName}`}>
-      <div className={`relative overflow-hidden rounded-[2.75rem] px-6  pt-8 md:px-10 md: md:pt-10 lg:px-14 lg: lg:pt-12 ${innerBackgroundClassName}`}>
+    <footer className="relative px-0 pb-4 pt-14 md:px-4 md:pt-16 bg-white">
+      <div className={`relative overflow-hidden rounded-[20px] px-6 pt-8 md:px-10 md:pt-10 lg:px-14 lg:pt-12 ${innerBackgroundClassName}`}>
         <div className={`pointer-events-none absolute inset-0 ${glowBackgroundClassName}`} />
 
         <div className="relative grid gap-8 text-center lg:grid-cols-[0.95fr_1.1fr_0.95fr] lg:items-start lg:text-left">
           <div className="flex items-center justify-center lg:justify-start">
-            <h2 className="font-sans text-[clamp(2rem,4.3vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
+            <h2 className="font-sans text-[clamp(1.4rem,2.15vw,2.3rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               PANACHE FOUNDATION
             </h2>
           </div>
@@ -102,11 +100,11 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
             <img
               src={panacheScriptLogo}
               alt="Panache signature logo"
-              className="h-20 w-auto invert md:h-24"
+              className="h-14 w-auto invert md:h-16"
             />
           </div>
 
-          <p className="mx-auto max-w-[32rem] font-sans text-[clamp(1.2rem,2vw,1.8rem)] font-medium leading-[1.18] tracking-[-0.03em] text-ink/92 lg:mx-0 lg:text-right">
+          <p className="mx-auto max-w-[32rem] font-sans text-[clamp(1.05rem,1.5vw,1.4rem)] font-medium leading-[1.18] tracking-[-0.03em] text-ink/92 lg:mx-0 lg:text-right">
             Empowering communities through excellence in beauty, fashion, and
             youth entrepreneurship. Choose your path to discover our impactful
             initiatives.
@@ -119,12 +117,12 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
               Quick Links
             </p>
 
-            <div className="mt-5 flex flex-col gap-4">
+            <div className="mt-5 flex flex-col gap-3">
               {quickLinks.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
-                  className="font-sans text-[clamp(1.55rem,3.8vw,2.3rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink transition-opacity hover:opacity-60"
+                  className="font-sans text-[clamp(1.35rem,2vw,2rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink transition-opacity hover:opacity-60"
                 >
                   {link.label}
                 </Link>
@@ -173,14 +171,14 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
               <img
                 src={footerMuse}
                 alt="Panache Foundation muse"
-                className="relative h-[32rem] w-auto select-none object-cover overflow-visible drop-shadow-[0_24px_50px_rgba(17,16,14,0.18)] md:h-[40rem] lg:h-[54rem]"
+                className="relative h-[23rem] w-auto select-none object-contain object-bottom overflow-visible drop-shadow-[0_24px_50px_rgba(17,16,14,0.18)] md:h-[30rem] lg:h-[44rem]"
               />
             </div>
           </div>
 
           <div className="order-3 text-center lg:text-right">
             <div>
-              <p className="font-sans text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.04em] text-ink">
+              <p className="font-sans text-[clamp(1.25rem,1.65vw,1.6rem)] font-semibold leading-tight tracking-[-0.04em] text-ink">
                 Follow Us - Panache Expo
               </p>
 
@@ -205,7 +203,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
             </div>
 
             <div className="mt-10">
-              <p className="font-sans text-[clamp(1.35rem,2.2vw,1.9rem)] font-semibold leading-tight tracking-[-0.04em] text-ink">
+              <p className="font-sans text-[clamp(1.25rem,1.65vw,1.6rem)] font-semibold leading-tight tracking-[-0.04em] text-ink">
                 Follow Us - CYES
               </p>
 

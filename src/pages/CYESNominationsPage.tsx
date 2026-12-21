@@ -1,13 +1,20 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { SummitNav } from "@/components/cyes/SummitNav";
+import { InkText } from "@/components/InkText";
+import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import {
-  cyesInputClasses,
-  cyesTextareaClasses,
-  cyesSurfaceClasses,
-} from "@/components/cyes/CYESPageShell";
+  ArrowLeft,
+  ArrowRight,
+  Check,
+  FileText,
+  Image,
+  Info,
+  Search,
+} from "lucide-react";
+import { PANACHE_SUPPORT_WHATSAPP_HREF } from "@/lib/registration-links";
+import "./nominations.css";
 import {
   groups,
   fields,
@@ -18,17 +25,18 @@ import {
   types,
   validFiles,
 } from "../../shared/nominations.js";
-import photo from "@/assets/CYESCDAwards.jpeg";
+import photo from "@/assets/speaker3.jpeg";
 
 const api = "/api/ciyes-nominations";
 const primary =
-  "rounded-[14px] bg-primary text-white font-semibold px-6 py-3 disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-[#11643c] px-5 py-3.5 font-medium text-white hover:bg-[#0a482c] disabled:opacity-50";
 type Answers = Record<string, string>;
 export default function Nominations() {
   const [lang, setLang] = useState(detectCiyesLang),
     fr = lang === "fr",
     t = (en: string, f: string) => (fr ? f : en);
   const [a, set] = useState<Answers>({}),
+    [editing, edit] = useState(false),
     [step, go] = useState(0),
     [open, status] = useState<boolean | null>(null),
     [error, fail] = useState(""),
@@ -148,15 +156,23 @@ export default function Nominations() {
   );
   const yes = t("Yes", "Oui"),
     no = t("No", "Non");
+  useEffect(() => {
+    if (step)
+      document
+        .querySelector<HTMLElement>(".nominations h1")
+        ?.focus({ preventScroll: true });
+  }, [step, receipt]);
   const move = (n: number) => {
+    if (n === 0 || n === 5) edit(false);
     fail("");
     go(n);
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
   const change = (k: string, v: string) => {
     set({ ...a, [k]: v });
     fail("");
     pending.current = "";
+    agree(false);
   };
   const goodFiles = () =>
     validFiles(
@@ -184,9 +200,16 @@ export default function Nominations() {
     if (step >= 4 && !goodFiles()) {
       go(4);
       fail("files");
+      setTimeout(
+        () =>
+          document
+            .querySelector<HTMLInputElement>(".nom-upload input")
+            ?.focus(),
+        0,
+      );
       return;
     }
-    if (step < 5) return move(step + 1);
+    if (step < 5) return move(editing ? 5 : step + 1);
     if (!consent) return fail("consent");
     wait(true);
     fail("");
@@ -208,47 +231,169 @@ export default function Nominations() {
         pending.current = id;
       }
       done(await post({ action: "finish", id: pending.current }));
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
     } catch {
       fail("network");
     } finally {
       wait(false);
     }
   }
-  const upload = (title: string, accept: string, index: number) => (
-    <label className="block mt-6">
-      {title}
+  const upload = (
+    title: string,
+    hint: string,
+    accept: string,
+    index: number,
+  ) => (
+    <label className="nom-upload">
+      {index === 0 ? <FileText aria-hidden /> : <Image aria-hidden />}
+      <span>
+        <strong>{title}</strong>
+        <span className="text-base font-normal text-ink/75">{hint}</span>
+        {(other ? files : [files[index]]).map(
+          (f) =>
+            f && (
+              <small className="block break-all" key={f.name}>
+                {f.name}
+              </small>
+            ),
+        )}
+      </span>
+      <span className="rounded-full border border-ink/40 px-4 py-2 text-base text-cyes-green">
+        {other
+          ? t("Choose files", "Choisir des fichiers")
+          : index === 0
+            ? t("Choose PDF", "Choisir un PDF")
+            : t("Choose photo", "Choisir une photo")}
+      </span>
       <input
-        className="block mt-3 w-full text-sm file:rounded-full file:border-0 file:px-4 file:py-2"
+        className="sr-only"
         type="file"
         multiple={other}
         accept={accept}
         onChange={(e) => {
-          const chosen = Array.from(e.target.files || []);
+          const selected = Array.from(e.target.files || []);
+          if (!selected.length) return;
+          e.target.value = "";
           const updated = files.slice();
-          updated[index] = chosen[0];
-          attach(other ? chosen : updated);
+          updated[index] = selected[0];
+          attach(other ? selected : updated);
           pending.current = "";
+          agree(false);
           fail("");
         }}
       />
-      {(other ? files : [files[index]]).map(
-        (f, i) =>
-          f && (
-            <small key={i} className="block break-all">
-              {f.name}
-            </small>
-          ),
-      )}
     </label>
   );
+  const instructions = [
+    "",
+    other
+      ? t(
+          "We’ll contact you to reach the nominee if they’re shortlisted.",
+          "Si cette personne est présélectionnée, nous passerons par vous pour la joindre.",
+        )
+      : t(
+          "The committee will use these details to contact you about your nomination.",
+          "Le comité utilisera ces coordonnées pour vous contacter au sujet de votre candidature.",
+        ),
+    t(
+      "Search all 30 awards or browse by category. Choose one award for this nomination.",
+      "Recherchez un prix parmi les 30 proposés ou parcourez les catégories. Choisissez un seul prix.",
+    ),
+    other
+      ? t(
+          "Describe the nominee’s work, who benefited and what changed.",
+          "Décrivez le travail de cette personne, les bénéficiaires et les résultats.",
+        )
+      : t(
+          "Tell the committee what you do, who you serve and what changed because of your work.",
+          "Présentez vos activités, les personnes concernées et les résultats obtenus.",
+        ),
+    other
+      ? t(
+          "Evidence is optional. Add up to five files, 10 MB each.",
+          "Les justificatifs sont facultatifs. Ajoutez jusqu’à cinq fichiers de 10 Mo maximum chacun.",
+        )
+      : t(
+          "Add both files to continue. Each file can be up to 10 MB.",
+          "Joignez les deux fichiers pour continuer. Taille maximale de 10 Mo par fichier.",
+        ),
+    t(
+      "Check each section before you submit your nomination.",
+      "Vérifiez chaque rubrique avant l’envoi.",
+    ),
+  ];
+  const pathLabel = other
+    ? t("For someone else", "Pour une autre personne")
+    : t("Self-nomination", "Ma candidature");
+  const input = (k: string) => {
+    const props = {
+      id: k,
+      value: a[k] || "",
+      onChange: (e: { target: { value: string } }) => change(k, e.target.value),
+      "aria-invalid": error === k,
+    };
+    const long = limits[k] || k === "links";
+    return (
+      <div key={k}>
+        <label
+          htmlFor={k}
+          className={k.startsWith("achievement") ? "sr-only" : undefined}
+        >
+          {limits[k] && (
+            <small className="float-right ml-3 font-normal text-ink/70">
+              {a[k] ? words(a[k]) + " / " : ""}
+              {limits[k].join("–")} {t("words", "mots")}
+            </small>
+          )}
+          {labels[k]}
+        </label>
+        {hints[k] && <p className="mt-1 text-base text-ink/75">{hints[k]}</p>}
+        {k === "recognition" ? (
+          <select {...props}>
+            <option value="">{t("Choose", "Choisir")}</option>
+            <option value="yes">{yes}</option>
+            <option value="no">{no}</option>
+          </select>
+        ) : long ? (
+          <textarea {...props} rows={4} />
+        ) : (
+          <input
+            {...props}
+            type={k === "email" ? "email" : k === "phone" ? "tel" : "text"}
+            placeholder={
+              k === "phone"
+                ? "+237 6 XX XX XX XX"
+                : k === "location"
+                  ? t("e.g. Douala, Cameroon", "Ex. Douala, Cameroun")
+                  : k.startsWith("achievement")
+                    ? labels[k]
+                    : undefined
+            }
+            autoComplete={
+              k === "name" || k === "email" ? k : k === "phone" ? "tel" : "off"
+            }
+          />
+        )}
+        {error === k && (
+          <p role="alert" className="text-red-800">
+            {limits[k]
+              ? t("Check the word count.", "Vérifiez le nombre de mots.")
+              : t(
+                  "Please enter a valid answer.",
+                  "Veuillez saisir une réponse valide.",
+                )}
+          </p>
+        )}
+      </div>
+    );
+  };
   return (
-    <div className="min-h-screen bg-canvas text-ink">
-      <SummitNav onChange={setLang} />
-      <main className="mx-auto max-w-6xl px-6 py-12 md:py-20">
+    <div className="calm-site min-h-screen bg-[#fcfcf9] text-ink">
+      <Header onChange={setLang} />
+      <main data-editorial="" className="nominations">
         {receipt ? (
           <section>
-            <h1 className="text-5xl">
+            <h1 tabIndex={-1} className="text-5xl">
               {t("Nomination received", "Candidature reçue")}
             </h1>
             <p className="my-5 break-all">
@@ -268,65 +413,76 @@ export default function Nominations() {
             </Link>
           </section>
         ) : !step ? (
-          <div className="grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+          <section className="nom-start">
             <div>
-              <h1 className="text-5xl md:text-7xl leading-none tracking-[-.04em]">
-                <span className="font-sans font-semibold">CIYES 2027</span>
+              <h1>
+                {t("CIYES 2027", "Prix CIYES 2027")}
                 <br />
-                <span className="text-cyes-green">
-                  {t("Award nominations", "Candidatures aux prix")}
-                </span>
+                <em>{t("Award nominations", "Candidatures")}</em>
               </h1>
-              <p className="my-6 text-lg">
+              <InkText intro>
                 {t(
-                  "Choose one of 30 awards across 13 categories. Tell the committee who benefited from the work and what changed.",
-                  "Choisissez un des 30 prix répartis en 13 catégories. Expliquez au comité qui a bénéficié du travail et ce qui a changé.",
+                  "Whose work has made a difference in your community? Choose from 30 awards in 13 categories.",
+                  "Qui a fait la différence dans votre communauté ? Choisissez parmi 30 prix dans 13 catégories.",
                 )}
-              </p>
+              </InkText>
               {open ? (
                 <>
-                  {[
-                    t("Nominate yourself", "Présenter ma candidature"),
-                    t("Nominate someone else", "Proposer une autre personne"),
-                  ].map((s, i) => (
-                    <div key={s} className="mt-6">
-                      <button
-                        className={primary}
-                        onClick={() => {
-                          const path = i ? "other" : "self";
-                          if (path !== a.path) {
-                            set({ path });
-                            attach([]);
-                            agree(false);
-                            pending.current = "";
-                          }
-                          move(1);
-                        }}
-                      >
-                        {s} →
-                      </button>
-                      <p className="mt-2 text-sm">
-                        {i
-                          ? t(
-                              "Supporting files are optional. We’ll contact you to reach the nominee.",
-                              "Justificatifs facultatifs. Nous passerons par vous pour joindre la personne.",
-                            )
-                          : t(
-                              "Have a portrait and PDF portfolio ready.",
-                              "Préparez un portrait et un portfolio PDF.",
-                            )}
-                      </p>
-                    </div>
+                  {["self", "other"].map((path, i) => (
+                    <button
+                      type="button"
+                      key={path}
+                      onClick={() => {
+                        if (path !== a.path) {
+                          set({ path });
+                          attach([]);
+                          agree(false);
+                          pending.current = "";
+                        }
+                        move(1);
+                      }}
+                    >
+                      <span>
+                        <strong>
+                          {i
+                            ? t(
+                                "Nominate someone else",
+                                "Proposer une autre personne",
+                              )
+                            : t(
+                                "Nominate yourself",
+                                "Présenter ma candidature",
+                              )}
+                        </strong>
+                        <small>
+                          {i
+                            ? t(
+                                "Evidence is optional. We’ll contact you to reach the nominee.",
+                                "Les justificatifs sont facultatifs. Nous passerons par vous pour la joindre.",
+                              )
+                            : t(
+                                "You’ll need a portrait and a PDF portfolio.",
+                                "Préparez un portrait et un portfolio PDF.",
+                              )}
+                        </small>
+                      </span>
+                      <ArrowRight aria-hidden />
+                    </button>
                   ))}
-                  <p className="mt-7">
+                  <p className="mt-6 flex gap-2 text-pretty text-[15px] text-ink/75">
+                    <Info
+                      className="mt-0.5 shrink-0 text-cyes-green"
+                      size={18}
+                      aria-hidden
+                    />
                     {t(
-                      "Only shortlisted nominees will be asked for a 30–60 second video.",
+                      "Only shortlisted nominees need to send a 30–60 second video.",
                       "Seules les personnes présélectionnées devront fournir une vidéo de 30 à 60 secondes.",
                     )}
                   </p>
                 </>
               ) : (
-                <p>
+                <p role="status">
                   {error
                     ? t(
                         "Unable to load nominations. Please reload.",
@@ -337,245 +493,426 @@ export default function Nominations() {
                           "Nominations are closed.",
                           "Les candidatures sont closes.",
                         )
-                      : "…"}
+                      : t("Checking availability…", "Vérification en cours…")}
                 </p>
               )}
             </div>
-            <img
-              src={photo}
-              alt=""
-              className="w-full rounded-[20px] aspect-[4/5] object-cover"
-            />
-          </div>
+            <img data-rise="" src={photo} alt="" />
+          </section>
         ) : !open ? (
           <p>
             {t("Nominations have closed.", "Les candidatures sont closes.")}
           </p>
         ) : (
-          <div className="mx-auto max-w-2xl">
-            <p className="text-cyes-green font-semibold">
-              CIYES 2027 ·{" "}
-              {other
-                ? t("For someone else", "Pour une autre personne")
-                : t("For yourself", "Pour vous")}{" "}
-              · {step}/5
-            </p>
-            <h1 className="text-4xl md:text-5xl mt-3 mb-7">{titles[step]}</h1>
-            <form
-              noValidate
-              onSubmit={(e) => {
-                e.preventDefault();
-                next();
-              }}
-              className={cyesSurfaceClasses + " p-5 md:p-8 space-y-6"}
-            >
-              {keys
-                .filter((k) => stage(k) === step)
-                .map((k) => {
-                  const props = {
-                    id: k,
-                    value: a[k] || "",
-                    onChange: (e: { target: { value: string } }) =>
-                      change(k, e.target.value),
-                    "aria-invalid": error === k,
-                  };
-                  return (
-                    <div key={k}>
-                      <label htmlFor={k} className="font-semibold">
-                        {labels[k]}
-                      </label>
-                      {hints[k] && <p className="text-sm">{hints[k]}</p>}
-                      {["award", "recognition"].includes(k) ? (
-                        <select
-                          {...props}
-                          className={cyesInputClasses + " w-full px-3 border"}
-                        >
-                          <option value="">{t("Choose", "Choisir")}</option>
-                          {k === "award" ? (
-                            groups.map((g) => (
-                              <optgroup key={g[0]} label={g[Number(fr)]}>
-                                {g[2].map((x) => (
-                                  <option key={x[0]} value={x[0]}>
-                                    {names[x[0]]}
-                                  </option>
-                                ))}
-                              </optgroup>
-                            ))
-                          ) : (
-                            <>
-                              <option value="yes">{yes}</option>
-                              <option value="no">{no}</option>
-                            </>
-                          )}
-                        </select>
-                      ) : limits[k] || k === "links" ? (
-                        <textarea
-                          {...props}
-                          className={cyesTextareaClasses + " w-full border p-3"}
-                        />
+          <div className="nom-flow">
+            <aside>
+              <h2>{t("CIYES Awards 2027", "Prix CIYES 2027")}</h2>
+              <div className="flex justify-between gap-2">
+                {pathLabel}
+                <span className="shrink-0 lg:hidden">
+                  {fr ? `Étape ${step} sur 5` : `Step ${step} of 5`}
+                </span>
+              </div>
+              <ol>
+                {titles.slice(1).map((title, i) => (
+                  <li
+                    key={title}
+                    data-done={step > i + 1}
+                    aria-current={step === i + 1 ? "step" : undefined}
+                  >
+                    <span>
+                      {step > i + 1 ? <Check size={17} aria-hidden /> : i + 1}
+                    </span>
+                    {title}
+                  </li>
+                ))}
+              </ol>
+              <a
+                className="hidden font-medium text-cyes-green underline underline-offset-4 lg:inline"
+                href={PANACHE_SUPPORT_WHATSAPP_HREF}
+              >
+                {t("Get help on WhatsApp", "Aide sur WhatsApp")}
+              </a>
+            </aside>
+            <section key={step}>
+              <h1 tabIndex={-1}>{titles[step]}</h1>
+              <p className="mb-7 mt-3 text-pretty text-ink/75 lg:mb-9 lg:text-lg">
+                {instructions[step]}
+              </p>
+              <form
+                noValidate
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (!busy) next();
+                }}
+                className="entry-form space-y-5"
+              >
+                {step === 1 && (
+                  <>
+                    <div
+                      className={
+                        other ? "grid gap-5 sm:grid-cols-2" : "space-y-5"
+                      }
+                    >
+                      {input("name")}
+                      {input("email")}
+                    </div>
+                    {input("phone")}
+                    {other ? (
+                      <>
+                        <h3 className="border-t pt-6 text-2xl font-semibold tracking-tight">
+                          {t("About the nominee", "La personne proposée")}
+                        </h3>
+                        <div className="grid gap-5 sm:grid-cols-2">
+                          {input("nominee")}
+                          {input("location")}
+                        </div>
+                        {input("relationship")}
+                      </>
+                    ) : (
+                      input("location")
+                    )}
+                  </>
+                )}
+                {step === 2 && (
+                  <>
+                    <AwardPicker
+                      fr={fr}
+                      value={a.award}
+                      names={names}
+                      onSelect={(value) => change("award", value)}
+                    />
+                    {error === "award" && (
+                      <p className="text-red-800" role="alert">
+                        {t(
+                          "Choose an award to continue.",
+                          "Choisissez un prix pour continuer.",
+                        )}
+                      </p>
+                    )}
+                    {keys.includes("organisation") && input("organisation")}
+                  </>
+                )}
+                {step === 3 && (
+                  <>
+                    {input("about")}
+                    {!other && input("experience")}
+                    <fieldset className="space-y-3">
+                      <legend className="font-medium">
+                        {t(
+                          "Three key achievements",
+                          "Trois réalisations majeures",
+                        )}
+                      </legend>
+                      <p className="text-base text-ink/75">
+                        {t(
+                          "Give a specific example for each one.",
+                          "Donnez un exemple précis pour chacune.",
+                        )}
+                      </p>
+                      {[1, 2, 3].map((n) => input("achievement" + n))}
+                    </fieldset>
+                    {input("impact")}
+                    {other ? (
+                      input("why")
+                    ) : (
+                      <>
+                        {input("recognition")}
+                        {keys.includes("details") && input("details")}
+                      </>
+                    )}
+                  </>
+                )}
+                {step === 4 && (
+                  <>
+                    <div>
+                      {other ? (
+                        upload(
+                          t("Optional evidence", "Justificatifs facultatifs"),
+                          "PDF, JPG, PNG, WebP",
+                          types.join(","),
+                          0,
+                        )
                       ) : (
-                        <input
-                          {...props}
-                          type={
-                            k === "email"
-                              ? "email"
-                              : k === "phone"
-                                ? "tel"
-                                : "text"
-                          }
-                          className={cyesInputClasses + " w-full border px-3"}
-                        />
-                      )}
-                      {limits[k] && (
-                        <small>
-                          {words(a[k] || "")} / {limits[k].join("–")}{" "}
-                          {t("words", "mots")}
-                        </small>
-                      )}
-                      {error === k && (
-                        <p role="alert" className="text-red-800">
-                          {limits[k]
-                            ? t(
-                                "Check the word count.",
-                                "Vérifiez le nombre de mots.",
-                              )
-                            : t(
-                                "Please enter a valid answer.",
-                                "Veuillez saisir une réponse valide.",
-                              )}
-                        </p>
+                        <>
+                          {upload(
+                            t("Portfolio", "Portfolio"),
+                            t(
+                              "PDF with examples of your work",
+                              "PDF présentant vos réalisations",
+                            ),
+                            types[0],
+                            0,
+                          )}
+                          {upload(
+                            t("Portrait", "Portrait"),
+                            "JPG, PNG, WebP",
+                            types.slice(1).join(","),
+                            1,
+                          )}
+                        </>
                       )}
                     </div>
-                  );
-                })}
-              {step === 4 && (
-                <>
-                  <p>
-                    {t(
-                      "PDF, JPG, PNG or WebP. Up to 10 MB per file.",
-                      "PDF, JPG, PNG ou WebP. 10 Mo maximum par fichier.",
+                    {error === "files" && (
+                      <p className="text-red-800" role="alert">
+                        {t(
+                          "Check the file types, number of files and 10 MB limit per file.",
+                          "Vérifiez les formats, le nombre de fichiers et la limite de 10 Mo par fichier.",
+                        )}
+                      </p>
                     )}
-                  </p>
-                  {other ? (
-                    upload(
-                      t(
-                        "Optional evidence (up to 5 files)",
-                        "Justificatifs facultatifs (5 fichiers maximum)",
-                      ),
-                      types.join(","),
-                      0,
-                    )
-                  ) : (
-                    <>
-                      {upload(
-                        t(
-                          "PDF portfolio with evidence of your work",
-                          "Portfolio PDF avec preuves de vos réalisations",
-                        ),
-                        types[0],
-                        0,
-                      )}
-                      {upload(
-                        t("Your portrait", "Votre portrait"),
-                        types.slice(1).join(","),
-                        1,
-                      )}
-                    </>
-                  )}
-                  {error === "files" && (
-                    <p role="alert" className="text-red-800">
+                    {other && files.length > 0 && (
+                      <button
+                        type="button"
+                        className="text-cyes-green underline"
+                        onClick={() => {
+                          attach([]);
+                          agree(false);
+                          pending.current = "";
+                          fail("");
+                        }}
+                      >
+                        {t("Remove files", "Retirer les fichiers")}
+                      </button>
+                    )}
+                    {input("links")}
+                    <p className="flex gap-2 text-sm text-ink/75">
+                      <Info size={18} aria-hidden />
                       {t(
-                        "Check required files, formats and limits.",
-                        "Vérifiez les fichiers requis, les formats et les limites.",
+                        "No video needed unless shortlisted.",
+                        "Vidéo uniquement en cas de présélection.",
                       )}
                     </p>
-                  )}
-                </>
-              )}
-              {step === 5 && (
-                <>
-                  <dl className="break-words">
-                    {keys.map((k) => (
-                      <div key={k} className="mb-4">
-                        <dt className="font-semibold">{labels[k]}</dt>
-                        <dd className="whitespace-pre-wrap">
-                          {k === "award"
-                            ? names[a[k]]
-                            : k === "recognition"
-                              ? a[k] === "yes"
-                                ? yes
-                                : no
-                              : a[k] || "—"}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <p className="break-all">
-                    {files.map((f) => f.name).join(", ")}
-                  </p>
-                  <p>
+                  </>
+                )}
+                {step === 5 && (
+                  <>
+                    <div className="divide-y border-y">
+                      {[1, 2, 3, 4].map((n) => (
+                        <div key={n} className="relative py-4">
+                          <button
+                            className="absolute right-0 top-3 z-10 px-1 py-2 font-medium text-cyes-green underline underline-offset-4"
+                            type="button"
+                            disabled={busy}
+                            aria-label={t("Edit ", "Modifier ") + titles[n]}
+                            onClick={() => {
+                              edit(true);
+                              move(n);
+                            }}
+                          >
+                            {t("Edit", "Modifier")}
+                          </button>
+                          <details>
+                            <summary className="cursor-pointer pr-20 font-medium">
+                              {n === 2 ? t("Award", "Prix") : titles[n]}
+                              <p className="mt-1 break-words text-base font-normal text-ink/75">
+                                {
+                                  [
+                                    null,
+                                    a.name + " · " + a.location,
+                                    names[a.award],
+                                    t(
+                                      "Achievements and impact",
+                                      "Réalisations et impact",
+                                    ),
+                                    files.map((f) => f.name).join(", ") ||
+                                      a.links ||
+                                      "—",
+                                  ][n]
+                                }
+                              </p>
+                            </summary>
+                            <dl className="mt-5 space-y-3">
+                              {keys
+                                .filter((k) => stage(k) === n)
+                                .map((k) => (
+                                  <div key={k}>
+                                    <dt className="font-medium">{labels[k]}</dt>
+                                    <dd className="whitespace-pre-wrap break-words">
+                                      {k === "award"
+                                        ? names[a[k]]
+                                        : k === "recognition"
+                                          ? a[k] === "yes"
+                                            ? yes
+                                            : no
+                                          : a[k] || "—"}
+                                    </dd>
+                                  </div>
+                                ))}
+                            </dl>
+                          </details>
+                        </div>
+                      ))}
+                    </div>
+                    <p>
+                      {t(
+                        "Submitting does not guarantee shortlisting or an award.",
+                        "Le dépôt ne garantit ni présélection ni prix.",
+                      )}
+                    </p>
+                    <label className="flex items-start gap-3 text-base">
+                      <input
+                        className="mt-1 h-5 w-5 shrink-0"
+                        type="checkbox"
+                        checked={consent}
+                        onChange={(e) => {
+                          agree(e.target.checked);
+                          fail("");
+                        }}
+                      />{" "}
+                      {declarations[Number(other)][Number(fr)]}
+                    </label>
+                    <Link
+                      to="/privacy-policy"
+                      target="_blank"
+                      className="underline"
+                    >
+                      {t("Privacy policy", "Confidentialité")}
+                    </Link>
+                  </>
+                )}
+                {error === "consent" && (
+                  <p role="alert">
                     {t(
-                      "Submitting does not guarantee shortlisting or an award.",
-                      "Le dépôt ne garantit ni présélection ni prix.",
+                      "Please confirm the declaration.",
+                      "Confirmez la déclaration.",
                     )}
                   </p>
-                  <label className="block">
-                    <input
-                      type="checkbox"
-                      checked={consent}
-                      onChange={(e) => {
-                        agree(e.target.checked);
-                        fail("");
-                      }}
-                    />{" "}
-                    {declarations[Number(other)][Number(fr)]}
-                  </label>
-                  <Link
-                    to="/privacy-policy"
-                    target="_blank"
-                    className="underline"
+                )}
+                {error === "network" && (
+                  <p role="alert">
+                    {t(
+                      "Could not confirm submission. Check your connection and retry.",
+                      "Envoi non confirmé. Vérifiez votre connexion et réessayez.",
+                    )}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3">
+                  <button
+                    className="inline-flex items-center gap-2 py-3 font-medium"
+                    type="button"
+                    disabled={busy}
+                    onClick={() => move(editing ? 5 : step - 1)}
                   >
-                    {t("Privacy policy", "Confidentialité")}
-                  </Link>
-                </>
-              )}
-              {error === "consent" && (
-                <p role="alert">
-                  {t(
-                    "Please confirm the declaration.",
-                    "Confirmez la déclaration.",
-                  )}
-                </p>
-              )}
-              {error === "network" && (
-                <p role="alert">
-                  {t(
-                    "Could not confirm submission. Check your connection and retry.",
-                    "Envoi non confirmé. Vérifiez votre connexion et réessayez.",
-                  )}
-                </p>
-              )}
-              <div className="flex justify-between">
-                <button
-                  type="button"
-                  disabled={busy}
-                  onClick={() => move(step - 1)}
+                    <ArrowLeft size={19} aria-hidden />
+                    {t("Back", "Retour")}
+                  </button>
+                  <button type="submit" className={primary} disabled={busy}>
+                    {busy
+                      ? t("Sending…", "Envoi…")
+                      : step === 5
+                        ? t("Submit nomination", "Envoyer")
+                        : editing
+                          ? t("Return to review", "Vérifier")
+                          : titles[step + 1]}
+                    <ArrowRight size={19} aria-hidden />
+                  </button>
+                </div>
+                <a
+                  className="block text-sm text-cyes-green underline lg:hidden"
+                  href={PANACHE_SUPPORT_WHATSAPP_HREF}
                 >
-                  ← {t("Back", "Retour")}
-                </button>
-                <button className={primary} disabled={busy}>
-                  {busy
-                    ? t("Sending…", "Envoi…")
-                    : step === 5
-                      ? t("Submit nomination", "Envoyer")
-                      : t("Continue", "Continuer")}
-                </button>
-              </div>
-            </form>
+                  {t("Get help on WhatsApp", "Aide sur WhatsApp")}
+                </a>
+              </form>
+            </section>
           </div>
         )}
       </main>
       <Footer variant="cyes" />
+    </div>
+  );
+}
+
+function AwardPicker({
+  fr,
+  value,
+  names,
+  onSelect,
+}: {
+  fr: boolean;
+  value?: string;
+  names: Record<string, string>;
+  onSelect: (v: string) => void;
+}) {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState(
+    Math.max(
+      0,
+      groups.findIndex((g) => g[2].some(([id]) => id === value)),
+    ),
+  );
+  const norm = (x: string) =>
+    x.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
+  const q = norm(query);
+  const options = q
+    ? groups.flatMap((g) =>
+        g[2].filter(([id]) =>
+          norm(names[id] + " " + g[Number(fr)]).includes(q),
+        ),
+      )
+    : groups[category][2];
+  return (
+    <div>
+      <label className="relative">
+        <Search
+          className="absolute left-4 top-4 text-ink/60"
+          size={20}
+          aria-hidden
+        />
+        <input
+          id="award"
+          type="search"
+          style={{ paddingLeft: 48 }}
+          placeholder={fr ? "Rechercher un prix" : "Search by award name"}
+          aria-label={fr ? "Rechercher un prix" : "Search by award name"}
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+      </label>
+      {!q && (
+        <select
+          aria-label={fr ? "Catégorie" : "Category"}
+          value={category}
+          onChange={(e) => setCategory(Number(e.target.value))}
+        >
+          {groups.map((g, i) => (
+            <option key={g[0]} value={i}>
+              {g[Number(fr)]}
+            </option>
+          ))}
+        </select>
+      )}
+      <fieldset className="mt-4 divide-y border-y">
+        <legend className="sr-only">{fr ? "Prix" : "Award"}</legend>
+        {options.map(([id]) => (
+          <label
+            key={id}
+            className="flex cursor-pointer items-center gap-3 py-4 has-[:checked]:text-cyes-green"
+          >
+            <input
+              type="radio"
+              name="award"
+              className="h-5 w-5 shrink-0 accent-cyes-green"
+              checked={value === id}
+              onChange={() => onSelect(id)}
+            />
+            {names[id]}
+          </label>
+        ))}
+      </fieldset>
+      {!options.length && (
+        <p className="py-4" role="status">
+          {fr
+            ? "Aucun prix trouvé. Essayez un autre mot."
+            : "No awards found. Try another keyword."}
+        </p>
+      )}
+      {value && !options.some(([id]) => id === value) && (
+        <p className="mt-4 text-cyes-green">
+          {fr ? "Prix choisi" : "Selected award"} · {names[value]}
+        </p>
+      )}
     </div>
   );
 }
