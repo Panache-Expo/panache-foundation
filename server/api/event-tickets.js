@@ -1346,7 +1346,7 @@ const initializeTicketPayment = async (req, supabase, body) => {
     throw createHttpError("This ticket package is not available.", 404);
   }
 
-  requireValid(eventSlug!=='cyes-awards-night','2026 sales closed');
+  requireValid(eventSlug !== 'cyes-awards-night' && eventSlug !== 'panache-dor-awards-night', '2026 sales closed');
   if(eventSlug===summit){
     requireValid(available(event,packageSlug)&&body.phase===event.phase,'Registration changed. Reload before paying.');
     ticketPackage.price_xaf=available(event,packageSlug);

@@ -57,8 +57,6 @@ import PrivacyPolicyPage from "./pages/PrivacyPolicyPage";
 import NotFound from "./pages/NotFound";
 import DatabaseDiagnostic from "./components/DatabaseDiagnostic";
 import { DeveloperContactCta } from "./components/DeveloperContactCta";
-import { EmailRankingsButton } from "./components/admin/EmailRankingsButton";
-import { Panache360VoteCountVisibilityControl } from "./components/admin/Panache360VoteCountVisibilityControl";
 import { Panache360PublicVoteCountSync } from "./components/Panache360PublicVoteCountSync";
 import { initGoogleAnalytics, trackPageView } from "./lib/analytics";
 
@@ -149,9 +147,7 @@ const App = () => (
         <BrowserRouter>
           <ScrollToTop />
           <Panache360PublicVoteCountSync />
-          <Panache360VoteCountVisibilityControl />
           <DeveloperContactCta />
-          <EmailRankingsButton />
           <Suspense fallback={<LoadingFallback />}>
             <Routes>
               <Route path="/" element={<CiyesAppHome />} />

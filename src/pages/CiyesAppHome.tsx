@@ -53,8 +53,8 @@ const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green";
 const focusRingDark =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]";
-const darkInput =
-  "mt-2 h-12 rounded-[1rem] border-white/12 bg-white/[0.07] px-4 font-sans text-base text-white shadow-none placeholder:text-white/40 focus-visible:ring-1 focus-visible:ring-white/70 focus-visible:ring-offset-0";
+const waitlistInput =
+  "mt-2 h-12 rounded-lg border-ink/45 bg-white px-4 text-base text-ink placeholder:text-ink/60 shadow-none focus-visible:ring-primary";
 
 type Status = "idle" | "sending" | "success" | "already" | "error";
 
@@ -257,7 +257,6 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
     <div className="calm-site min-h-screen bg-white text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
       <SiteNav lang={lang} onSwitchLang={switchLang} />
       <main data-app-home="" className="relative overflow-x-clip">
-
         <div className="relative mx-auto w-full">
           <div className="max-w-full px-5 sm:px-14 lg:px-18">
             <div ref={heroRef} className="app-intro">
@@ -298,29 +297,46 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                 </div>
               </section>
 
-              <div id="film-and-waitlist" className="app-preview-grid scroll-mt-12">
-                <div id="video" className="scroll-mt-24">
-                  <h2 className={`${displayHeading} text-[clamp(2.1rem,4vw,3.8rem)]`}>
-                    {lang === "fr" ? "Noël avec CIYES" : "Christmas with CIYES"}
+              <div id="film-and-waitlist" className="app-preview-grid scroll-mt-12 !max-w-[1200px] mx-auto">
+                <div id="video" className="scroll-mt-24 max-lg:order-last">
+                  <h2 className="review-title hidden lg:block">
+                    {lang === "fr" ? "Télécharge CIYES" : "Get the app"}{" "}
+                    <em>{lang === "fr" ? "dès sa sortie." : "at launch."}</em>
                   </h2>
-                  <video key={lang} ref={videoRef} className="mt-6 aspect-video w-full rounded-[20px] bg-ink"
-                    controls playsInline preload="none" poster={`/videos/ciyes-${lang}-poster.jpg`}
-                    aria-label={t.hero.videoLabel}>
+                  <p className="programme-copy hidden lg:block">
+                    {lang === "fr"
+                      ? "CIYES arrive en 2027 sur iPhone et Android."
+                      : "CIYES launches on iPhone and Android in 2027."}
+                  </p>
+                  <video
+                    key={lang}
+                    ref={videoRef}
+                    className="mt-6 aspect-video w-full rounded-[20px] bg-ink"
+                    controls
+                    playsInline
+                    preload="none"
+                    poster={`/videos/ciyes-${lang}-poster.jpg`}
+                    aria-label={t.hero.videoLabel}
+                  >
                     <source src={`/videos/ciyes-${lang}.mp4`} type="video/mp4" />
                   </video>
+                  <p className="mt-3">{lang === "fr" ? "Noël avec CIYES" : "Christmas with CIYES"}</p>
                 </div>
 
                 <section
                   id="waitlist"
                   aria-labelledby="waitlist-title"
-                  className="scroll-mt-24 rounded-[20px] border border-black/8 bg-ink px-6 py-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:px-8 md:py-8"
+                  className={`scroll-mt-24 rounded-2xl border border-black/15 p-5 md:p-9 ${done ? "bg-ink text-white" : "bg-white text-ink"}`}
                 >
                   {done ? (
                     <div className="flex min-h-[26rem] flex-col justify-center" role="status">
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]">
                         <Check className="h-6 w-6 text-ink" aria-hidden="true" />
                       </span>
-                      <h2 id="waitlist-title" className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]">
+                      <h2
+                        id="waitlist-title"
+                        className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]"
+                      >
                         {status === "already" ? t.waitlist.alreadyTitle : t.waitlist.successTitle}
                       </h2>
                       <p className="mt-3 max-w-[28rem] font-sans text-base leading-relaxed text-white/72">
@@ -330,7 +346,12 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                       <ol className="mt-6 divide-y divide-white/12 border-t border-white/12">
                         <li className="py-5">
                           <h3 className="flex items-center gap-3 font-sans text-lg font-semibold tracking-[-0.02em]">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-ink" aria-hidden="true">1</span>
+                            <span
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-ink"
+                              aria-hidden="true"
+                            >
+                              1
+                            </span>
                             {t.waitlist.shareStep.title}
                           </h3>
                           <blockquote className="mt-3 select-all rounded-[1rem] border border-white/10 bg-white/[0.06] px-4 py-3 font-sans text-sm leading-relaxed text-white/84">
@@ -341,7 +362,13 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               href={shareHref}
                               target="_blank"
                               rel="noopener noreferrer"
-                              onClick={() => trackEvent("ciyes_waitlist_share", { method: "whatsapp", lang, already: status === "already" })}
+                              onClick={() =>
+                                trackEvent("ciyes_waitlist_share", {
+                                  method: "whatsapp",
+                                  lang,
+                                  already: status === "already",
+                                })
+                              }
                               className={`inline-flex h-11 items-center justify-center rounded-full bg-white px-5 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white/92 ${focusRingDark}`}
                             >
                               <WhatsAppLogo className="mr-2 h-4 w-4 text-[#25D366]" />
@@ -352,26 +379,43 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               onClick={copyShareMessage}
                               className={`inline-flex h-11 items-center justify-center rounded-full border border-white/16 px-5 font-sans text-sm font-semibold text-white transition-colors hover:bg-white/[0.08] ${focusRingDark}`}
                             >
-                              {copyState === "copied" ? <Check className="mr-2 h-4 w-4 text-[#25D366]" aria-hidden="true" /> : <Copy className="mr-2 h-4 w-4" aria-hidden="true" />}
+                              {copyState === "copied" ? (
+                                <Check className="mr-2 h-4 w-4 text-[#25D366]" aria-hidden="true" />
+                              ) : (
+                                <Copy className="mr-2 h-4 w-4" aria-hidden="true" />
+                              )}
                               {copyState === "copied" ? t.waitlist.shareStep.copied : t.waitlist.shareStep.copy}
                             </button>
                           </div>
-                          <p className="sr-only" aria-live="polite">{copyState === "copied" ? t.waitlist.shareStep.copied : ""}</p>
+                          <p className="sr-only" aria-live="polite">
+                            {copyState === "copied" ? t.waitlist.shareStep.copied : ""}
+                          </p>
                           {copyState === "failed" ? (
-                            <p className="mt-2 font-sans text-xs text-white/64">{t.waitlist.shareStep.copyFailed}</p>
+                            <p className="mt-2 font-sans text-xs text-white/64">
+                              {t.waitlist.shareStep.copyFailed}
+                            </p>
                           ) : null}
                         </li>
                         <li className="pt-5">
                           <h3 className="flex items-center gap-3 font-sans text-lg font-semibold tracking-[-0.02em]">
-                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-ink" aria-hidden="true">2</span>
+                            <span
+                              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-sans text-sm font-bold text-ink"
+                              aria-hidden="true"
+                            >
+                              2
+                            </span>
                             {t.waitlist.channelStep.title}
                           </h3>
-                          <p className="mt-2 font-sans text-sm leading-relaxed text-white/68">{t.waitlist.channelStep.text}</p>
+                          <p className="mt-2 font-sans text-sm leading-relaxed text-white/68">
+                            {t.waitlist.channelStep.text}
+                          </p>
                           <a
                             href={CYES_WHATSAPP_CHANNEL_URL}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={() => trackEvent("ciyes_waitlist_channel", { lang, already: status === "already" })}
+                            onClick={() =>
+                              trackEvent("ciyes_waitlist_channel", { lang, already: status === "already" })
+                            }
                             className={`mt-3 inline-flex h-11 items-center justify-center rounded-full bg-[#25D366] px-5 font-sans text-sm font-semibold text-[#0b2e17] transition-colors hover:bg-[#22c55e] ${focusRingDark}`}
                           >
                             <WhatsAppLogo className="mr-2 h-4 w-4" />
@@ -383,19 +427,26 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                     </div>
                   ) : (
                     <>
-                      <h2 id="waitlist-title" className="font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]">
+                      <h2
+                        id="waitlist-title"
+                        className="text-[clamp(2rem,4vw,3rem)] font-medium leading-[1.06] tracking-[-0.025em]"
+                      >
                         {t.waitlist.title}
                       </h2>
-                      <p className="mt-3 max-w-[28rem] font-sans text-sm leading-relaxed text-white/72 md:text-base">{t.waitlist.text}</p>
+                      <p className="mt-3 max-w-[28rem] font-sans text-sm leading-relaxed text-ink/75 md:text-base">
+                        {t.waitlist.text}
+                      </p>
 
                       <form onSubmit={submit} noValidate className="mt-6">
                         <div className="flex items-center justify-between gap-4">
-                          <p className="font-sans text-xs font-semibold text-white/60" aria-live="polite">{t.waitlist.steps.progress(step)}</p>
+                          <p className="font-sans text-xs font-semibold text-ink/75" aria-live="polite">
+                            {t.waitlist.steps.progress(step)}
+                          </p>
                           {step > 1 ? (
                             <button
                               type="button"
                               onClick={() => showStep(step === 3 ? 2 : 1)}
-                              className={`inline-flex items-center gap-1 rounded-full px-1 font-sans text-xs font-semibold text-white/70 transition-colors hover:text-white ${focusRingDark}`}
+                              className={`inline-flex items-center gap-1 rounded-full px-1 font-sans text-xs font-semibold text-ink/75 transition-colors hover:text-primary ${focusRing}`}
                             >
                               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                               {t.waitlist.steps.back}
@@ -404,24 +455,57 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                         </div>
                         <div className="mt-2 grid grid-cols-3 gap-1.5" aria-hidden="true">
                           {[1, 2, 3].map((n) => (
-                            <span key={n} className={`h-1 rounded-full transition-colors duration-300 ${n <= step ? "bg-white" : "bg-white/15"}`} />
+                            <span
+                              key={n}
+                              className={`h-1 rounded-full transition-colors duration-300 ${n <= step ? "bg-primary" : "bg-ink/15"}`}
+                            />
                           ))}
                         </div>
 
                         <div className="mt-6 min-h-[18.5rem]">
-                          <h3 ref={stepTitleRef} tabIndex={-1} className="font-sans text-xl font-semibold tracking-[-0.03em] text-white outline-none">
-                            {step === 1 ? t.waitlist.steps.details : step === 2 ? t.waitlist.steps.who : t.waitlist.steps.device}
+                          <h3
+                            ref={stepTitleRef}
+                            tabIndex={-1}
+                            className="font-sans text-xl font-semibold tracking-[-0.03em] text-ink outline-none"
+                          >
+                            {step === 1
+                              ? t.waitlist.steps.details
+                              : step === 2
+                                ? t.waitlist.steps.who
+                                : t.waitlist.steps.device}
                           </h3>
 
                           {step === 1 ? (
                             <div className="mt-4 space-y-4">
                               <div>
-                                <Label htmlFor="ciyes-name" className="font-sans text-sm font-semibold text-white/88">{t.waitlist.name}</Label>
-                                <Input id="ciyes-name" value={name} onChange={(e) => { setName(e.target.value); clearError("name"); }} autoComplete="name" className={darkInput} aria-invalid={Boolean(errors.name)} />
-                                {errors.name ? <p className="mt-1.5 font-sans text-sm text-[#ff9ea2]">{errors.name}</p> : null}
+                                <Label
+                                  htmlFor="ciyes-name"
+                                  className="font-sans text-sm font-semibold text-ink/75"
+                                >
+                                  {t.waitlist.name}
+                                </Label>
+                                <Input
+                                  id="ciyes-name"
+                                  value={name}
+                                  onChange={(e) => {
+                                    setName(e.target.value);
+                                    clearError("name");
+                                  }}
+                                  autoComplete="name"
+                                  className={waitlistInput}
+                                  aria-invalid={Boolean(errors.name)}
+                                />
+                                {errors.name ? (
+                                  <p className="mt-1.5 font-sans text-sm text-red-800">{errors.name}</p>
+                                ) : null}
                               </div>
                               <div>
-                                <Label htmlFor="ciyes-phone" className="font-sans text-sm font-semibold text-white/88">{t.waitlist.phone}</Label>
+                                <Label
+                                  htmlFor="ciyes-phone"
+                                  className="font-sans text-sm font-semibold text-ink/75"
+                                >
+                                  {t.waitlist.phone}
+                                </Label>
                                 <Input
                                   id="ciyes-phone"
                                   type="tel"
@@ -429,14 +513,22 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                                   autoComplete="tel"
                                   placeholder={t.waitlist.phonePlaceholder}
                                   value={phone}
-                                  onChange={(e) => { setPhone(e.target.value); clearError("phone"); }}
-                                  className={darkInput}
+                                  onChange={(e) => {
+                                    setPhone(e.target.value);
+                                    clearError("phone");
+                                  }}
+                                  className={waitlistInput}
                                   aria-invalid={Boolean(errors.phone)}
                                 />
-                                {errors.phone ? <p className="mt-1.5 font-sans text-sm text-[#ff9ea2]">{errors.phone}</p> : null}
+                                {errors.phone ? (
+                                  <p className="mt-1.5 font-sans text-sm text-red-800">{errors.phone}</p>
+                                ) : null}
                               </div>
-                              <Button type="submit" className={`h-12 w-full rounded-full bg-white font-sans text-sm font-semibold text-ink hover:bg-white/92 ${focusRingDark}`}>
-                                {t.waitlist.steps.next}
+                              <Button
+                                type="submit"
+                                className={`h-12 w-full rounded-full bg-primary font-sans text-base font-medium text-white hover:bg-primary/90 ${focusRing}`}
+                              >
+                                {lang === "fr" ? "Suivant · Ton profil" : "Next · About you"}
                                 <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                               </Button>
                             </div>
@@ -447,37 +539,71 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               {ROLES.map((value) => {
                                 const active = role === value;
                                 return (
-                                  <button key={value} type="button" onClick={() => pickRole(value)} aria-pressed={active} className={`min-h-[3.25rem] rounded-[1rem] border px-4 py-3 text-left font-sans text-base font-semibold transition-colors ${focusRingDark} ${active ? "border-white bg-white text-ink" : "border-white/12 bg-white/[0.04] text-white/86 hover:border-white/30"}`}>
+                                  <button
+                                    key={value}
+                                    type="button"
+                                    onClick={() => pickRole(value)}
+                                    aria-pressed={active}
+                                    className={`min-h-[3.25rem] rounded-[1rem] border px-4 py-3 text-left font-sans text-base font-semibold transition-colors ${focusRing} ${active ? "border-primary bg-primary/5 text-primary" : "border-ink/35 bg-white text-ink hover:border-primary"}`}
+                                  >
                                     {t.waitlist.roles[value]}
                                   </button>
                                 );
                               })}
-                              {errors.role ? <p className="mt-1 font-sans text-sm text-[#ff9ea2]">{errors.role}</p> : null}
+                              {errors.role ? (
+                                <p className="mt-1 font-sans text-sm text-red-800">{errors.role}</p>
+                              ) : null}
                             </div>
                           ) : null}
 
                           {step === 3 ? (
                             <div className="mt-2">
-                              <p className="font-sans text-sm leading-relaxed text-white/68">{t.waitlist.steps.deviceHint}</p>
-                              <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label={t.waitlist.steps.device}>
+                              <p className="font-sans text-sm leading-relaxed text-ink/75">
+                                {t.waitlist.steps.deviceHint}
+                              </p>
+                              <div
+                                className="mt-4 grid grid-cols-2 gap-2"
+                                role="group"
+                                aria-label={t.waitlist.steps.device}
+                              >
                                 {PHONE_OPTIONS.map((option) => {
                                   const active = phoneOs === option.value;
                                   return (
-                                    <button key={option.value} type="button" onClick={() => setPhoneOs(active ? null : option.value)} aria-pressed={active} className={`h-14 rounded-[1rem] border px-4 font-sans text-base font-semibold transition-colors ${focusRingDark} ${active ? "border-white bg-white text-ink" : "border-white/12 bg-white/[0.04] text-white/86 hover:border-white/30"}`}>
+                                    <button
+                                      key={option.value}
+                                      type="button"
+                                      onClick={() => setPhoneOs(active ? null : option.value)}
+                                      aria-pressed={active}
+                                      className={`h-14 rounded-[1rem] border px-4 font-sans text-base font-semibold transition-colors ${focusRing} ${active ? "border-primary bg-primary/5 text-primary" : "border-ink/35 bg-white text-ink hover:border-primary"}`}
+                                    >
                                       {option.label}
                                     </button>
                                   );
                                 })}
                               </div>
                               {/* Honeypot for bots: hidden from people and screen readers. */}
-                              <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+                              <div
+                                className="absolute -left-[9999px] h-px w-px overflow-hidden"
+                                aria-hidden="true"
+                              >
                                 <label htmlFor="ciyes-website">Website</label>
-                                <input id="ciyes-website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+                                <input
+                                  id="ciyes-website"
+                                  tabIndex={-1}
+                                  autoComplete="off"
+                                  value={website}
+                                  onChange={(e) => setWebsite(e.target.value)}
+                                />
                               </div>
                               {errors.form ? (
-                                <p className="mt-4 rounded-[1rem] bg-white/[0.06] px-4 py-3 font-sans text-sm text-[#ff9ea2]">
+                                <p className="mt-4 rounded-[1rem] bg-white/[0.06] px-4 py-3 font-sans text-sm text-red-800">
                                   {errors.form}{" "}
-                                  <a href={PANACHE_SUPPORT_WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="font-semibold text-white underline underline-offset-2">
+                                  <a
+                                    href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="font-semibold text-ink underline underline-offset-2"
+                                  >
                                     WhatsApp
                                   </a>
                                 </p>
@@ -485,15 +611,17 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                               <Button
                                 type="submit"
                                 disabled={status === "sending"}
-                                className={`mt-5 h-12 w-full rounded-full bg-white font-sans text-sm font-semibold text-ink hover:bg-white/92 ${focusRingDark}`}
+                                className={`mt-5 h-12 w-full rounded-full bg-primary font-sans text-base font-medium text-white hover:bg-primary/90 ${focusRing}`}
                               >
                                 {status === "sending" ? t.waitlist.sending : t.waitlist.submit}
-                                {status === "sending" ? null : <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />}
+                                {status === "sending" ? null : (
+                                  <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                                )}
                               </Button>
                             </div>
                           ) : null}
                         </div>
-                        <p className="mt-4 font-sans text-xs leading-relaxed text-white/56">{t.waitlist.privacy}</p>
+                        <p className="mt-4 font-sans text-xs leading-relaxed text-ink/75">{t.waitlist.privacy}</p>
                       </form>
                     </>
                   )}
@@ -576,89 +704,136 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
             </section>
 
             {/* Pricing */}
-            <section id="pricing" className="scroll-mt-20 py-12 sm:py-16">
-              <div className="mx-auto max-w-3xl text-center">
-                <h2 className={`${displayHeading} text-[clamp(2.1rem,4.4vw,4.2rem)]`}>{t.pricing.title}</h2>
-                <p className="mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-ink/70 sm:text-base">{t.pricing.text}</p>
+            <section id="pricing" className="programme scroll-mt-20 !w-full max-w-[1200px]">
+              <div className="flex flex-wrap items-center gap-5 justify-between">
+                <h2 className="review-title">
+                  {t.pricing.free.name} {lang === "fr" ? "ou" : "or"} <em>Pro?</em>
+                </h2>
+                <button className="programme-cta" onClick={goToWaitlist}>
+                  {t.pricing.cta} <ArrowRight size={19} />
+                </button>
               </div>
-              <div className="mx-auto mt-10 grid max-w-6xl gap-5 lg:grid-cols-[0.85fr,1.15fr]">
-                <div className={`${panel} flex flex-col p-7 md:p-8`}>
-                  <h3 className="font-display text-3xl font-bold tracking-[-0.04em] text-ink">{t.pricing.free.name}</h3>
-                  <p className="mt-4 font-sans text-[2.6rem] font-semibold leading-none tracking-[-0.025em] text-ink">{t.pricing.free.price}</p>
-                  <ul className="mt-7 space-y-3 border-t border-black/8 pt-6">
-                    {t.pricing.free.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 font-sans text-[0.98rem] text-ink/80">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-cyes-green" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="rounded-[20px] border border-black/8 bg-ink p-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:p-8">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <h3 className="font-display text-3xl font-bold tracking-[-0.04em]">{t.pricing.pro.name}</h3>
-                    <span className="rounded-full border border-white/16 px-3 py-1 font-sans text-xs font-semibold text-white/80">{t.pricing.pro.badge}</span>
-                  </div>
-                  <p className="mt-3 font-sans text-[0.95rem] leading-relaxed text-white/76">
-                    {t.pricing.early.normally}{" "}
-                    <s className="decoration-white/60">{t.pricing.perMonth(formatCiyesPrice(lang, CIYES_PRO_NORMAL_MONTHLY_XAF))}</s>.{" "}
-                    {t.pricing.early.earlyPay}{" "}
-                    <strong className="font-semibold text-white">{t.pricing.perMonth(formatCiyesPrice(lang, CIYES_PRO_MONTHLY_XAF))}</strong>.
-                  </p>
-                  <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                    {t.pricing.pro.items.map((item) => (
-                      <li key={item} className="flex items-start gap-3 font-sans text-[0.95rem] text-white/84">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FFB200]" aria-hidden="true" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="mt-7 inline-flex rounded-full bg-[#FFB200] px-3 py-1 font-sans text-xs font-bold text-ink">{t.pricing.early.label}</p>
-                  <table className="mt-3 w-full border-t border-white/12 font-sans">
-                    <tbody>
-                      {CIYES_PRO_PLANS.map((plan) => (
-                        <tr key={plan.months} className="border-b border-white/12">
-                          <th scope="row" className="whitespace-nowrap py-4 pr-3 text-left text-sm font-semibold text-white/70">
-                            {t.pricing.planLabel(plan.months)}
-                          </th>
-                          <td className="py-4 pr-3 text-right">
-                            <s className="block text-xs text-white/50 decoration-white/50">{formatCiyesPrice(lang, plan.normalXaf)}</s>
-                            <span className="block text-xl font-semibold tracking-[-0.03em] sm:text-2xl">{formatCiyesPrice(lang, plan.priceXaf)}</span>
-                            <span className="block text-xs text-white/60">{t.pricing.perMonth(formatCiyesPrice(lang, plan.priceXaf / plan.months))}</span>
-                          </td>
-                          <td className="w-px whitespace-nowrap py-4 text-right">
-                            {plan.freeMonths ? (
-                              <span className="rounded-full bg-[#FFB200] px-2.5 py-1 text-xs font-bold text-ink">{t.pricing.freeMonths(plan.freeMonths)}</span>
-                            ) : null}
-                          </td>
-                        </tr>
+              <p className="programme-copy !max-w-none">{t.pricing.text}</p>
+              <table className="w-full text-left text-sm sm:text-base md:text-xl">
+                <thead>
+                  <tr>
+                    <th className="py-4 font-medium">{lang === "fr" ? "Boutique" : "Shop features"}</th>
+                    <th className="px-3 font-medium">
+                      {t.pricing.free.name} · {t.pricing.free.price}
+                    </th>
+                    <th className="text-right font-medium">Pro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[
+                    [
+                      lang === "fr" ? "Offres actives" : "Active offers",
+                      t.pricing.free.items[1],
+                      t.pricing.pro.items[2],
+                    ],
+                    [
+                      lang === "fr" ? "Boutique et contact WhatsApp" : "Shop page and WhatsApp contact",
+                      true,
+                      true,
+                    ],
+                    [t.pricing.pro.items[1], false, true],
+                    [t.pricing.pro.items[3], false, true],
+                    [t.pricing.pro.items[0], false, true],
+                  ].map(([feature, ...cells]) => (
+                    <tr key={String(feature)} className="border-t border-ink/15">
+                      <th className="font-normal py-4" scope="row">
+                        {feature}
+                      </th>
+                      {cells.map((value, i) => (
+                        <td className={i ? "text-right" : "px-3"} key={i}>
+                          {typeof value === "string"
+                            ? value
+                            : value
+                              ? lang === "fr"
+                                ? "Inclus"
+                                : "Included"
+                              : lang === "fr"
+                                ? "Non"
+                                : "No"}
+                        </td>
                       ))}
-                    </tbody>
-                  </table>
-                  <p className="mt-5 font-sans text-sm leading-relaxed text-white/66">{t.pricing.note}</p>
-                  <button
-                    type="button"
-                    onClick={goToWaitlist}
-                    className="mt-5 inline-flex h-11 items-center rounded-full bg-white px-5 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#171411]"
-                  >
-                    {t.pricing.cta}
-                    <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
-                  </button>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <div className="programme-split mt-8 bg-primary/5 px-3 py-5 md:p-9 rounded-2xl">
+                <div>
+                  <h3 className="text-3xl font-medium">{t.pricing.early.label} · Pro</h3>
+                  <p className="mt-4 text-2xl font-medium">
+                    {formatCiyesPrice(lang, CIYES_PRO_PLANS[0].priceXaf)} {lang === "fr" ? "pour" : "for"}{" "}
+                    {t.pricing.planLabel(CIYES_PRO_PLANS[0].months)}
+                  </p>
+                  <p className="my-3 text-lg">
+                    {t.pricing.early.normally}{" "}
+                    {t.pricing.perMonth(formatCiyesPrice(lang, CIYES_PRO_NORMAL_MONTHLY_XAF))}.{" "}
+                    {t.pricing.early.earlyPay} {t.pricing.perMonth(formatCiyesPrice(lang, CIYES_PRO_MONTHLY_XAF))}.
+                  </p>
+                  <p>{t.pricing.note}</p>
                 </div>
+                <table className="w-full text-left text-sm sm:text-base max-[400px]:text-xs">
+                  <thead>
+                    <tr>
+                      <th>{lang === "fr" ? "Durée" : "Plan"}</th>
+                      <th>Total</th>
+                      <th className="text-right">{lang === "fr" ? "Par mois" : "Monthly average"}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {CIYES_PRO_PLANS.map((plan) => (
+                      <tr className="border-t border-ink/15" key={plan.months}>
+                        <th className="py-4 pr-2 font-medium">
+                          {t.pricing.planLabel(plan.months)}
+                          {plan.freeMonths > 0 && (
+                            <span className="block text-sm text-primary">
+                              {t.pricing.freeMonths(plan.freeMonths)}
+                            </span>
+                          )}
+                        </th>
+                        <td className="pr-1">{formatCiyesPrice(lang, plan.priceXaf)}</td>
+                        <td className="text-right">{formatCiyesPrice(lang, plan.priceXaf / plan.months)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </section>
 
             {/* FAQ */}
-            <section id="faq" className="scroll-mt-20 py-12 sm:py-16">
-              <div className="grid gap-8 lg:grid-cols-[0.82fr,1.18fr] lg:items-start">
-                <h2 className={`${displayHeading} text-[clamp(2.1rem,4.4vw,4.2rem)]`}>{t.faq.title}</h2>
-                <div className={`${panel} px-6 py-2 sm:px-8`}>
-                  <Accordion type="single" collapsible>
+            <section id="faq" className="programme !w-full max-w-[1200px] scroll-mt-20">
+              <div className="programme-split">
+                <div>
+                  <h2 className="review-title">
+                    {lang === "fr" ? "Avant de rejoindre" : "Before you"}{" "}
+                    <em>{lang === "fr" ? "CIYES" : "join CIYES"}</em>
+                  </h2>
+                  <p className="programme-copy">
+                    {lang === "fr"
+                      ? "Découvre la date de lancement, les tarifs et les modes de paiement."
+                      : "Find out when you can download the app, what it costs and how to get paid."}
+                  </p>
+                  <button className="programme-cta" onClick={goToWaitlist}>
+                    {t.pricing.cta} <ArrowRight size={19} />
+                  </button>
+                </div>
+                <div>
+                  <Accordion type="single" defaultValue="q0" collapsible>
                     {t.faq.items.map((item, i) => (
-                      <AccordionItem key={item.q} value={`q${i}`} className={i === t.faq.items.length - 1 ? "border-b-0" : "border-black/8"}>
-                        <AccordionTrigger className="text-left font-sans text-base font-semibold text-ink hover:no-underline">{item.q}</AccordionTrigger>
-                        <AccordionContent className="font-sans text-[0.98rem] leading-relaxed text-ink/70">{item.a}</AccordionContent>
+                      <AccordionItem
+                        key={item.q}
+                        value={`q${i}`}
+                        className="border-black/15 data-[state=open]:bg-primary/5 data-[state=open]:px-6 data-[state=open]:rounded-2xl"
+                      >
+                        <AccordionTrigger className="text-left font-sans text-xl font-medium text-ink hover:no-underline">
+                          {item.q}
+                        </AccordionTrigger>
+                        <AccordionContent className="font-sans text-[0.98rem] leading-relaxed text-ink/70">
+                          {item.a}
+                        </AccordionContent>
                       </AccordionItem>
                     ))}
                   </Accordion>

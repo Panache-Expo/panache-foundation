@@ -26,7 +26,7 @@ export default function Yannick() {
       <Header />
       <main data-editorial="">
         <article>
-          <header className="web-wash pt-12 pb-14 px-6">
+          <header className="pt-12 pb-14 px-6">
             <div className="mx-auto max-w-6xl grid md:grid-cols-[1.35fr_1fr] items-center gap-10">
               <div>
                 <Link
@@ -36,15 +36,20 @@ export default function Yannick() {
                   ← Panache Expo team
                 </Link>
                 <h1 className="mt-8 text-[clamp(3rem,7vw,6rem)] tracking-[-.04em] leading-[.98]">
-                  <span className="font-sans font-semibold">Meet</span>
+                  <span className="font-sans font-semibold">Yannick Cabrel</span>
                   <br />
-                  <span className="font-display">Yannick Cabrel</span>
+                  <span className="font-display italic text-primary">in print</span>
                 </h1>
                 <InkText intro className="mt-7 max-w-md text-xl leading-relaxed">
-                  Behind the visuals for CIYES and Panache Expo 2026 is a
-                  Cameroonian designer who thinks about paper, ink and the
-                  people who will see the finished piece.
+                  How a Cameroonian designer took the visuals for CIYES and Panache Expo 2026 from phone screens to printed materials.
                 </InkText>
+            <h2 className="mt-7 border-t pt-5 text-2xl">From screen to print</h2>
+            <p className="mt-3 text-lg text-ink/75">
+              A flyer can look sharp on a phone and turn out blurry on paper.
+              Before a design goes to print, Yannick Cabrel checks the
+              resolution against the final dimensions, considers how the colours
+              will reproduce and helps the client choose a material and finish.
+            </p>
               </div>
               <img
                 data-rise="" src={studio}
@@ -56,13 +61,7 @@ export default function Yannick() {
             </div>
           </header>
           <div className="mx-auto max-w-[70ch] px-6 py-16 text-lg leading-[1.75] space-y-6 [&_h2]:text-4xl [&_h2]:pt-6 [&_h2]:leading-tight">
-            <h2>From screen to print</h2>
-            <p>
-              A flyer can look sharp on a phone and turn out blurry on paper.
-              Before a design goes to print, Yannick Cabrel checks the
-              resolution against the final dimensions, considers how the colours
-              will reproduce and helps the client choose a material and finish.
-            </p>
+
             <p>
               That practical knowledge shapes his work as a graphic designer and
               creative director. He wants clients to understand what went wrong

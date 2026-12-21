@@ -87,7 +87,6 @@ export type CiyesDonateContent = {
     failedTitle: string;
     failedText: string;
     tryAgain: string;
-    missingTitle: string;
     missingText: string;
     share: string;
     shareMessage: string;
@@ -137,9 +136,8 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
         "This year, the CIYES community project is a borehole for an underserved community in Cameroon. Give with Mobile Money or a bank card.",
     },
     hero: {
-      headline:
-        "This year, the CIYES community project is a borehole, for an underserved community in Cameroon that needs clean water.",
-      text: "Every franc goes to drilling, equipping and handing over one working borehole. Give with MTN MoMo, Orange Money or a bank card in under a minute.",
+      headline: "Help fund a",
+      text: "Your donation helps pay for drilling, equipment and water testing so a community in Cameroon can have safe drinking water.",
       date: "Handover on Day 1 of CIYES 2027 · 14 April 2027",
     },
     progress: {
@@ -154,22 +152,22 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
       unavailable: "The total will show here shortly.",
     },
     form: {
-      title: "Give to the borehole",
-      amountLabel: "Choose an amount",
+      title: "Choose a donation",
+      amountLabel: "Amount in XAF",
       custom: "Other amount",
       customPlaceholder: "Amount in XAF",
       nameLabel: "Your name",
       namePlaceholder: "Shown as a donor, if you like",
       phoneLabel: "WhatsApp number",
-      phoneHint: "We send you photos of the handover.",
+      phoneHint: "Add your number if you’d like photos of the handover.",
       optional: "optional",
       submit: "Donate by Mobile Money or card",
       sending: "Opening secure payment…",
       methodsLabel: "Ways to pay",
       methods: { momo: "MTN MoMo", orange: "Orange Money", card: "Bank card" },
-      secure: "You pay on Campay's secure page and choose Mobile Money or bank card there. We never see your PIN or card details.",
+      secure: "You pay on CamPay's secure page and choose Mobile Money or bank card there. We never see your PIN or card details.",
       errors: {
-        amount: "Choose an amount between 500 and 2,000,000 XAF.",
+        amount: "Enter an amount between 500 and 2,000,000 XAF.",
         phone: "Please check the WhatsApp number, or leave it empty.",
         generic: "We could not open the payment. Please try again.",
         notReady: "Donations open very soon. Please try again shortly.",
@@ -225,10 +223,9 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
       successTitle: (name) => (name ? `Thank you, ${name}.` : "Thank you."),
       successText: (amount) => `Your ${amount} donation is now part of the CIYES 2027 community borehole.`,
       failedTitle: "The payment did not go through",
-      failedText: "No money was taken. You can try again.",
+      failedText: "If you were charged, contact the team with your reference before trying again.",
       tryAgain: "Try again",
-      missingTitle: "We could not find this donation",
-      missingText: "If money left your account, write to us and we will sort it out.",
+      missingText: "The payment link may be incomplete. Reopen the original link or ask the team to check your donation before paying again.",
       share: "Share on WhatsApp",
       shareMessage:
         "I just gave to the CIYES 2027 community borehole: clean water for an underserved community in Cameroon. You can give too:",
@@ -247,9 +244,8 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
         "Cette année, le projet communautaire du CIYES est un forage pour une communauté défavorisée au Cameroun. Donnez par Mobile Money ou par carte bancaire.",
     },
     hero: {
-      headline:
-        "Cette année, le projet communautaire du CIYES est un forage, pour une communauté défavorisée au Cameroun qui a besoin d'eau potable.",
-      text: "Chaque franc sert à forer, équiper et remettre un forage qui fonctionne. Donnez par MTN MoMo, Orange Money ou carte bancaire en moins d'une minute.",
+      headline: "Finançons un",
+      text: "Votre don finance le forage, la pompe et les analyses de l’eau pour une communauté au Cameroun.",
       date: "Remise le jour 1 du CIYES 2027 · 14 avril 2027",
     },
     progress: {
@@ -264,8 +260,8 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
       unavailable: "Le total s'affichera ici sous peu.",
     },
     form: {
-      title: "Donner pour le forage",
-      amountLabel: "Choisissez un montant",
+      title: "Choisissez votre don",
+      amountLabel: "Montant en FCFA",
       custom: "Autre montant",
       customPlaceholder: "Montant en FCFA",
       nameLabel: "Votre nom",
@@ -277,9 +273,9 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
       sending: "Ouverture du paiement sécurisé…",
       methodsLabel: "Moyens de paiement",
       methods: { momo: "MTN MoMo", orange: "Orange Money", card: "Carte bancaire" },
-      secure: "Vous payez sur la page sécurisée de Campay et y choisissez Mobile Money ou carte bancaire. Nous ne voyons jamais votre code ni les données de votre carte.",
+      secure: "Vous payez sur la page sécurisée de CamPay et y choisissez Mobile Money ou carte bancaire. Nous ne voyons jamais votre code ni les données de votre carte.",
       errors: {
-        amount: "Choisissez un montant entre 500 et 2 000 000 FCFA.",
+        amount: "Saisissez un montant entre 500 et 2 000 000 FCFA.",
         phone: "Veuillez vérifier le numéro WhatsApp, ou laissez-le vide.",
         generic: "Le paiement n'a pas pu s'ouvrir. Veuillez réessayer.",
         notReady: "Les dons ouvrent très bientôt. Veuillez réessayer sous peu.",
@@ -335,10 +331,9 @@ export const CIYES_DONATE_CONTENT: Record<CiyesLang, CiyesDonateContent> = {
       successTitle: (name) => (name ? `Merci, ${name}.` : "Merci."),
       successText: (amount) => `Votre don de ${amount} fait désormais partie du forage communautaire CIYES 2027.`,
       failedTitle: "Le paiement n'a pas abouti",
-      failedText: "Aucun montant n'a été prélevé. Vous pouvez réessayer.",
+      failedText: "Si vous avez été débité, contactez l’équipe avec votre référence avant de réessayer.",
       tryAgain: "Réessayer",
-      missingTitle: "Nous ne trouvons pas ce don",
-      missingText: "Si un montant a été prélevé, écrivez-nous et nous réglerons cela.",
+      missingText: "Le lien de paiement est peut-être incomplet. Ouvrez le lien d’origine ou demandez à l’équipe de vérifier votre don avant de payer à nouveau.",
       share: "Partager sur WhatsApp",
       shareMessage:
         "Je viens de donner pour le forage communautaire CIYES 2027 : de l'eau potable pour une communauté défavorisée au Cameroun. Vous pouvez aussi donner :",

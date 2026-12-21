@@ -63,7 +63,12 @@ export function Nominations({ accessKey }: { accessKey: string }) {
   return (
     <section className="space-y-5">
       <h2 className="font-display text-3xl">CIYES 2027 nominations</h2>
-      <div className="flex gap-3 flex-wrap">
+      <div className="flex gap-3 flex-wrap items-center border-b pb-5">
+        {open !== undefined && (
+          <strong className="mr-auto">
+            {open ? "Both nomination paths are open" : "Nominations are closed"}
+          </strong>
+        )}
         <Button onClick={load}>Refresh nominations</Button>
         {open !== undefined && (
           <Button
@@ -110,81 +115,96 @@ export function Nominations({ accessKey }: { accessKey: string }) {
           ))}
         </select>
       </div>
-      <p role="status">{message || visible.length + " entries"}</p>
+      <p role="status">
+        {message ||
+          visible.length + (visible.length === 1 ? " entry" : " entries")}
+      </p>
       {visible.map((r) => (
         <details className="bg-white rounded-2xl p-5 break-words" key={r.id}>
           <summary className="cursor-pointer">
             {r.answers.nominee || r.answers.name} · {r.answers.award} ·{" "}
             {r.review_status}
           </summary>
-          <p className="my-3">
-            {r.id} · {new Date(r.submitted_at).toLocaleString()}
-          </p>
-          {Object.entries(r.answers).map(([k, v]) => (
-            <p key={k} className="my-2 whitespace-pre-wrap">
-              <strong className="capitalize">{k}</strong> {v}
-            </p>
-          ))}
-          {r.files.map((type, index) => (
-            <Button
-              key={index}
-              variant="outline"
-              onClick={() =>
+          <div className="mt-4 grid gap-6 lg:grid-cols-[3fr_2fr]">
+            <div className="min-w-0">
+              <p className="my-3">
+                {r.id} · {new Date(r.submitted_at).toLocaleString()}
+              </p>
+              {Object.entries(r.answers).map(([k, v]) => (
+                <p key={k} className="my-2 whitespace-pre-wrap">
+                  <strong className="capitalize">{k}</strong> {v}
+                </p>
+              ))}
+              {r.files.map((type, index) => (
+                <Button
+                  key={index}
+                  variant="outline"
+                  onClick={() =>
+                    run(async () => {
+                      const link = document.createElement("a");
+                      link.href = (
+                        await call("file", { id: r.id, index })
+                      ).signedUrl;
+                      link.click();
+                    })
+                  }
+                >
+                  Download {index + 1} · {type}
+                </Button>
+              ))}
+            </div>
+            <form
+              className="grid gap-3 p-5 bg-muted rounded-2xl self-start"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const data = Object.fromEntries(new FormData(e.currentTarget));
                 run(async () => {
-                  const link = document.createElement("a");
-                  link.href = (
-                    await call("file", { id: r.id, index })
-                  ).signedUrl;
-                  link.click();
-                })
-              }
+                  await call("review", { id: r.id, ...data });
+                  set((old) =>
+                    old.map((item) =>
+                      item === r
+                        ? {
+                            ...item,
+                            review_status: String(data.status),
+                            notes: String(data.notes),
+                          }
+                        : item,
+                    ),
+                  );
+                  tell("Review saved");
+                });
+              }}
             >
-              Download {index + 1} · {type}
-            </Button>
-          ))}
-          <form
-            className="mt-4 space-y-3"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const data = Object.fromEntries(new FormData(e.currentTarget));
-              run(async () => {
-                await call("review", { id: r.id, ...data });
-                set((old) =>
-                  old.map((item) =>
-                    item === r
-                      ? {
-                          ...item,
-                          review_status: String(data.status),
-                          notes: String(data.notes),
-                        }
-                      : item,
-                  ),
-                );
-                tell("Review saved");
-              });
-            }}
-          >
-            <select
-              name="status"
-              aria-label="Review status"
-              defaultValue={r.review_status}
-            >
-              {["submitted", "contacted", "shortlisted", "rejected"].map(
-                (s) => (
-                  <option key={s}>{s}</option>
-                ),
-              )}
-            </select>
-            <textarea
-              className="w-full border p-3"
-              aria-label="Committee notes"
-              placeholder="Committee notes"
-              name="notes"
-              defaultValue={r.notes}
-              maxLength={5000}
-            />
-            <Button>Save review</Button>
-          </form>
+              <label>
+                Review status
+                <select
+                  className="block w-full rounded-lg p-3 mt-1"
+                  name="status"
+                  aria-label="Review status"
+                  defaultValue={r.review_status}
+                >
+                  {["submitted", "contacted", "shortlisted", "rejected"].map(
+                    (s) => (
+                      <option key={s}>{s}</option>
+                    ),
+                  )}
+                </select>
+              </label>
+              <label>
+                Committee notes
+                <textarea
+                  rows={5}
+                  className="w-full border p-3"
+                  aria-label="Committee notes"
+                  placeholder="Add an internal note"
+                  name="notes"
+                  defaultValue={r.notes}
+                  maxLength={5000}
+                />
+              </label>
+              <Button>Save review</Button>
+            </form>
+          </div>
         </details>
       ))}
     </section>

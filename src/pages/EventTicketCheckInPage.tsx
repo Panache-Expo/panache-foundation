@@ -68,6 +68,7 @@ const TicketStaffCard = ({
     useState<ContestantVerificationProfile | null>(null);
   const [identityConfirmed, setIdentityConfirmed] = useState(false);
   const remaining = Math.max(0, ticket.remaining_count);
+  const dayUsed = ticket.days?.includes(ticket.day);
   const isContestantAccessPass = profileStatus === "contestant";
 
   useEffect(() => {
@@ -136,7 +137,7 @@ const TicketStaffCard = ({
         accessKey,
         ticketCode: ticket.ticket_code,
         token,
-        count: isContestantAccessPass
+        count: isContestantAccessPass || ticket.days
           ? 1
           : Math.max(1, Number.parseInt(count, 10) || 1),
         checkedInBy: checkedInBy.trim() || undefined,
@@ -238,9 +239,7 @@ const TicketStaffCard = ({
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Pass holder name
                   </p>
-                  <p className="mt-1 font-sans font-semibold text-ink">
-                    {ticket.buyer_name}
-                  </p>
+                  <p className="mt-1 font-sans font-semibold text-ink">{ticket.buyer_name}</p>
                 </div>
                 <div>
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
@@ -251,12 +250,8 @@ const TicketStaffCard = ({
                   </p>
                 </div>
                 <div className="sm:col-span-2">
-                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
-                    Email
-                  </p>
-                  <p className="mt-1 break-all font-sans font-semibold text-ink">
-                    {ticket.buyer_email}
-                  </p>
+                  <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">Email</p>
+                  <p className="mt-1 break-all font-sans font-semibold text-ink">{ticket.buyer_email}</p>
                 </div>
               </div>
 
@@ -265,9 +260,7 @@ const TicketStaffCard = ({
                   <p className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-ink/45">
                     Contestant information
                   </p>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/72">
-                    {contestantProfile.bio}
-                  </p>
+                  <p className="mt-2 font-sans text-sm leading-relaxed text-ink/72">{contestantProfile.bio}</p>
                 </div>
               ) : null}
 
@@ -313,36 +306,53 @@ const TicketStaffCard = ({
         </div>
         <span
           className={`rounded-full px-3 py-1 font-sans text-xs font-semibold ${
-            remaining > 0
-              ? "bg-[#e9f8ef] text-[#166534]"
-              : "bg-raised text-ink/60"
+            remaining > 0 ? "bg-[#e9f8ef] text-[#166534]" : "bg-raised text-ink/60"
           }`}
         >
-          {ticket.days ? (ticket.day ? `Day ${ticket.day} · ${remaining ? "Ready" : "Already admitted"}` : "Outside Summit dates") : remaining > 0 ? `${remaining} remaining` : "Fully checked in"}
+          {ticket.days
+            ? ticket.day
+              ? `Day ${ticket.day} · ${remaining && !dayUsed ? "Ready" : "Already admitted"}`
+              : "Outside Summit dates"
+            : remaining > 0
+              ? `${remaining} remaining`
+              : "Fully checked in"}
         </span>
       </div>
 
       <div className="mt-5 grid gap-3 font-sans text-sm text-ink/70 sm:grid-cols-2">
-        <p>Admits: {ticket.admit_count}</p>
-        <p>Checked in: {ticket.days ? ticket.days.map(d => "Day "+d).join(", ") || "None" : ticket.checked_in_count}</p>
+        {ticket.days ? (
+          [3, 4].map((day) => (
+            <p key={day} className="font-medium text-ink">
+              Day {day} · {day === 3 ? "Workshops" : "Summit"} —{" "}
+              {ticket.days.includes(day) ? "Admitted" : ticket.day === day && remaining ? "Ready" : "Unused"}
+            </p>
+          ))
+        ) : (
+          <>
+            <p>Admits: {ticket.admit_count}</p>
+            <p>Checked in: {ticket.checked_in_count}</p>
+          </>
+        )}
         <p>Email: {ticket.buyer_email}</p>
         <p>WhatsApp: {ticket.buyer_whatsapp || "N/A"}</p>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
-        <div>
-          <Label htmlFor={`${ticket.id}-count`}>Guests to check in</Label>
-          <Input
-            id={`${ticket.id}-count`}
-            type="number"
-            min={1}
-            max={Math.max(1, remaining)}
-            value={isContestantAccessPass ? "1" : count}
-            onChange={(event) => setCount(event.target.value)}
-            disabled={remaining <= 0 || isContestantAccessPass}
-            className="mt-2 h-11 rounded-full"
-          />
-        </div>
+      <div className="mt-5 grid gap-3 sm:grid-flow-col sm:items-end">
+        {!ticket.days && (
+          <div>
+            <Label htmlFor={`${ticket.id}-count`}>Guests to check in</Label>
+            <Input
+              id={`${ticket.id}-count`}
+              type="number"
+              min={1}
+              max={Math.max(1, remaining)}
+              value={isContestantAccessPass ? "1" : count}
+              onChange={(event) => setCount(event.target.value)}
+              disabled={remaining <= 0 || isContestantAccessPass}
+              className="mt-2 h-11 rounded-full"
+            />
+          </div>
+        )}
         <div>
           <Label htmlFor={`${ticket.id}-staff`}>Staff name, optional</Label>
           <Input
@@ -357,6 +367,7 @@ const TicketStaffCard = ({
           disabled={
             isCheckingIn ||
             remaining <= 0 ||
+            (ticket.days && (!ticket.day || dayUsed)) ||
             profileStatus === "loading" ||
             profileStatus === "error" ||
             (isContestantAccessPass && !identityConfirmed)
@@ -371,19 +382,23 @@ const TicketStaffCard = ({
           ) : (
             <TicketCheck className="mr-2 h-4 w-4" />
           )}
-          {isContestantAccessPass ? "Verify & check in" : "Check in"}
+          {isContestantAccessPass
+            ? "Verify & check in"
+            : ticket.days
+              ? !ticket.day
+                ? "Outside Summit dates"
+                : dayUsed || !remaining
+                  ? "Already admitted"
+                  : `Admit one delegate · Day ${ticket.day}`
+              : "Check in"}
         </Button>
       </div>
 
       {message ? (
-        <p className="mt-4 rounded-2xl bg-[#e9f8ef] px-4 py-3 font-sans text-sm text-[#166534]">
-          {message}
-        </p>
+        <p className="mt-4 rounded-2xl bg-[#e9f8ef] px-4 py-3 font-sans text-sm text-[#166534]">{message}</p>
       ) : null}
       {error ? (
-        <p className="mt-4 rounded-2xl bg-destructive/10 px-4 py-3 font-sans text-sm text-destructive">
-          {error}
-        </p>
+        <p className="mt-4 rounded-2xl bg-destructive/10 px-4 py-3 font-sans text-sm text-destructive">{error}</p>
       ) : null}
     </div>
   );
@@ -445,20 +460,20 @@ export const EventTicketCheckInPage = () => {
     <div className="min-h-screen bg-canvas text-ink">
       <Header />
 
-      <main className="px-6 pb-20 pt-28 md:pb-24 md:pt-32">
-        <section className="mx-auto max-w-5xl">
-          <div className="rounded-[20px] border border-black/8 bg-white p-6 shadow-soft">
-            <p className="font-sans text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-              Staff entrance
-            </p>
-            <h1 className="mt-3 font-sans text-[clamp(2.2rem,5vw,4.4rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-              Ticket check-in
-            </h1>
-            <p className="mt-4 max-w-2xl font-sans text-sm leading-relaxed text-ink/64">
-              Scan a QR code or search manually. Complimentary contestant passes require photo and profile verification before entry.
-            </p>
-
-            <form onSubmit={lookup} className="mt-6 grid gap-3 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
+      <main className="programme">
+        <section>
+          <div className="programme-split">
+            <div>
+              <h1 className="review-title">
+                Ticket <em>check-in</em>
+              </h1>
+              <p className="programme-copy">
+                Scan a QR code or look up a guest. For a complimentary pass, check the contestant’s photo and
+                profile before admission.
+              </p>
+            </div>
+            <form onSubmit={lookup} className="grid gap-4 border rounded-2xl p-6">
+              <p>Searching does not check the guest in.</p>
               <div>
                 <Label htmlFor="ticket-access-key">Access key</Label>
                 <Input
@@ -471,9 +486,7 @@ export const EventTicketCheckInPage = () => {
                 />
               </div>
               <div>
-                <Label htmlFor="ticket-search">
-                  {initialCode ? "Scanned ticket code" : "Search ticket"}
-                </Label>
+                <Label htmlFor="ticket-search">{initialCode ? "Scanned ticket code" : "Search ticket"}</Label>
                 <Input
                   id="ticket-search"
                   value={search}
@@ -498,6 +511,7 @@ export const EventTicketCheckInPage = () => {
                 {initialCode ? "Verify QR" : "Search"}
               </Button>
             </form>
+          </div>
 
             {initialCode ? (
               <p className="mt-4 flex items-center rounded-2xl bg-raised px-4 py-3 font-sans text-sm text-ink/68">
@@ -510,7 +524,6 @@ export const EventTicketCheckInPage = () => {
                 {error}
               </p>
             ) : null}
-          </div>
 
           <div className="mt-6 grid gap-4">
             {tickets.map((ticket) => (

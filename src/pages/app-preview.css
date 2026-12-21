@@ -82,14 +82,6 @@
   transform: rotate(-12deg);
   z-index: -1;
 }
-.app-stage::before {
-  content: "";
-  position: absolute;
-  inset: 4%;
-  background: #e8efe7;
-  border-radius: 22px;
-  z-index: -2;
-}
 .app-stage::after {
   content: "";
   position: absolute;

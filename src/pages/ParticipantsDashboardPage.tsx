@@ -1,3 +1,5 @@
+import { Panache360VoteCountVisibilityControl } from "@/components/admin/Panache360VoteCountVisibilityControl";
+import { EmailRankingsButton } from "@/components/admin/EmailRankingsButton";
 import { Nominations } from "@/components/admin/Nominations";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -60,7 +62,6 @@ import {
   Loader2,
   RefreshCw,
   Search,
-  ShieldCheck,
   Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -424,75 +425,52 @@ const ParticipantsDashboardPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <section className="pt-24 pb-16 relative overflow-hidden bg-gradient-to-br from-primary/20 via-secondary/10 to-primary/5">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,hsl(var(--primary)/0.14),transparent_42%)]" />
-        <div className="relative max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary mb-6">
-              <ShieldCheck className="w-4 h-4" />
-              Private participant dashboard
-            </div>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary mb-6">
-              Panache Registration <span className="text-rose-gold">Dashboard</span>
-            </h1>
-            <p className="text-lg text-muted-foreground max-w-2xl">
-              Monitor applications by competition and category, review participant
-              details, and manually confirm the people who have completed payment.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-6 pb-20">
+      <main className={dashboardAccessKey ? "px-6 py-12" : "programme-hero"}>
         {!dashboardAccessKey ? (
-          <Card className="max-w-xl mx-auto border-border/60 shadow-elegant">
-            <CardHeader>
-              <CardTitle className="font-display text-2xl text-primary">
-                Unlock the dashboard
-              </CardTitle>
-              <CardDescription>
-                Use the private access code configured for the Panache admin team.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form className="space-y-4" onSubmit={handleUnlockDashboard}>
-                <div>
-                  <Label htmlFor="dashboardAccessCode">Dashboard access code</Label>
-                  <Input
-                    id="dashboardAccessCode"
-                    type="password"
-                    className="mt-2"
-                    value={accessKeyInput}
-                    onChange={(event) => setAccessKeyInput(event.target.value)}
-                    placeholder="Enter access code"
-                  />
-                </div>
-                <Button type="submit" variant="hero" disabled={isUnlocking}>
-                  {isUnlocking ? (
-                    <>
-                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                      Unlocking...
-                    </>
-                  ) : (
-                    "Open Dashboard"
-                  )}
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+          <>
+            <div>
+              <h1 className="review-title">
+                Participant <em>dashboard</em>
+              </h1>
+              <p className="programme-copy">
+                Review applications, confirm payments and manage CIYES 2027 nominations.
+              </p>
+            </div>
+            <Card className="pt-6">
+              <CardContent>
+                <form className="space-y-4" onSubmit={handleUnlockDashboard}>
+                  <div>
+                    <Label htmlFor="dashboardAccessCode">Dashboard access code</Label>
+                    <Input
+                      id="dashboardAccessCode"
+                      type="password"
+                      className="mt-2"
+                      value={accessKeyInput}
+                      onChange={(event) => setAccessKeyInput(event.target.value)}
+                      placeholder="Enter access code"
+                    />
+                  </div>
+                  <Button type="submit" disabled={isUnlocking}>
+                    {isUnlocking ? (
+                      <>
+                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                        Unlocking...
+                      </>
+                    ) : (
+                      "Open dashboard"
+                    )}
+                  </Button>
+                </form>
+              </CardContent>
+            </Card>
+          </>
         ) : (
           <div className="max-w-7xl mx-auto space-y-8">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.18em] text-rose-gold">
-                  Dashboard sections
-                </p>
-                <h2 className="mt-2 font-display text-2xl text-primary">
-                  Applications, CYES voting, and Panache D&apos;or voting tools
-                </h2>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
+              <h1 className="text-3xl font-medium">Participant dashboard</h1>
+              <div className="flex flex-wrap items-center gap-3 [&>div]:static [&>div]:p-0 [&>div]:border-0 [&>div]:shadow-none">
+                <Panache360VoteCountVisibilityControl />
+                <EmailRankingsButton />
                 <Button
                   variant="outline"
                   onClick={() => void loadApplications(dashboardAccessKey)}
@@ -845,7 +823,7 @@ const ParticipantsDashboardPage = () => {
             </Tabs>
           </div>
         )}
-      </section>
+      </main>
 
       <Dialog
         open={!!selectedApplication}

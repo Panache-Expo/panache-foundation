@@ -349,21 +349,16 @@ const PanacheDorRevenueDashboardPage = () => {
     <div className="min-h-screen bg-background">
       <Header />
 
-      <main className="mx-auto max-w-7xl px-6 py-24 md:px-10">
+      <main className={accessKey ? "mx-auto max-w-7xl px-6 py-12 md:px-10" : "programme-hero"}>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <Badge className="rounded-full bg-black text-white hover:bg-primary">
-              Panache admin
-            </Badge>
-            <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-primary md:text-6xl">
-              Revenue dashboard
+            <h1 className={accessKey ? "text-4xl font-medium" : "review-title"}>
+              Revenue <em>dashboard</em>
             </h1>
-            <p className="mt-4 max-w-2xl text-muted-foreground">
-              Track Panache D&apos;or, Panache 360, Miss Panache, ticket sales,
-              provider-fee estimates, and synced withdrawal impact.
+            <p className="programme-copy">
+              Compare ticket and voting payments, estimated provider fees and withdrawals.
             </p>
           </div>
-
           {accessKey ? (
             <Button
               type="button"
@@ -382,22 +377,10 @@ const PanacheDorRevenueDashboardPage = () => {
         </div>
 
         {!accessKey ? (
-          <Card className="mt-10 max-w-xl border-border/60 shadow-soft">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <ShieldCheck className="h-5 w-5" />
-                Unlock admin analytics
-              </CardTitle>
-              <CardDescription>
-                Use the same dashboard access key used for the participants and
-                voting dashboards.
-              </CardDescription>
-            </CardHeader>
+          <Card className="pt-6">
             <CardContent className="space-y-4">
               <div>
-                <Label htmlFor="panacheRevenueAccessKey">
-                  Dashboard access key
-                </Label>
+                <Label htmlFor="panacheRevenueAccessKey">Dashboard access key</Label>
                 <Input
                   id="panacheRevenueAccessKey"
                   value={accessKeyInput}
@@ -409,15 +392,8 @@ const PanacheDorRevenueDashboardPage = () => {
                   type="password"
                 />
               </div>
-              {errorMessage ? (
-                <p className="text-sm text-destructive">{errorMessage}</p>
-              ) : null}
-              <Button
-                type="button"
-                onClick={() => void handleUnlock()}
-                disabled={isLoading}
-                className="w-full"
-              >
+              {errorMessage ? <p className="text-sm text-destructive">{errorMessage}</p> : null}
+              <Button type="button" onClick={() => void handleUnlock()} disabled={isLoading} className="w-full">
                 {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                 View revenue
               </Button>
@@ -448,7 +424,7 @@ const PanacheDorRevenueDashboardPage = () => {
               <MetricCard
                 label="Gross revenue"
                 value={formatMoney(revenue.gross_revenue_xaf, currency)}
-                helper={`${formatNumber(revenue.completed_payment_count)} completed payment rows`}
+                helper={`${formatNumber(revenue.completed_payment_count)} completed payments`}
                 icon={Banknote}
               />
               <MetricCard
@@ -459,19 +435,13 @@ const PanacheDorRevenueDashboardPage = () => {
               />
               <MetricCard
                 label="Net before withdrawals"
-                value={formatMoney(
-                  revenue.estimated_net_before_withdrawals_xaf,
-                  currency
-                )}
+                value={formatMoney(revenue.estimated_net_before_withdrawals_xaf, currency)}
                 helper="Gross revenue minus estimated provider fees"
                 icon={TrendingUp}
               />
               <MetricCard
                 label="Cash after withdrawals"
-                value={formatMoney(
-                  revenue.estimated_cash_after_withdrawals_xaf,
-                  currency
-                )}
+                value={formatMoney(revenue.estimated_cash_after_withdrawals_xaf, currency)}
                 helper={
                   withdrawals?.available
                     ? `${formatNumber(withdrawals.successful_withdrawal_count)} synced withdrawal(s)`
@@ -481,11 +451,82 @@ const PanacheDorRevenueDashboardPage = () => {
               />
             </div>
 
+            <section>
+              <h2 className="text-2xl font-medium">Revenue by activity</h2>
+              <p className="my-3 text-muted-foreground">
+                Net revenue excludes estimated fees. Withdrawals are shown separately.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full text-right text-sm tabular-nums whitespace-nowrap">
+                  <thead>
+                    <tr>
+                      {[
+                        "Activity",
+                        "Paid",
+                        "Pending",
+                        "Failed or cancelled",
+                        "Gross",
+                        "Est. fees",
+                        "Est. net",
+                      ].map((label) => (
+                        <th key={label} className="py-4 px-2 first:text-left">
+                          {label}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {revenue.source_breakdown.map((source) => (
+                      <tr className="border-t" key={source.key}>
+                        <th className="py-4 px-2 text-left font-medium">
+                          {source.label}
+                          {source.total_votes > 0 && (
+                            <span className="block font-normal">{formatNumber(source.total_votes)} votes</span>
+                          )}
+                          {source.total_tickets > 0 && (
+                            <span className="block font-normal">
+                              {formatNumber(source.total_tickets)} orders · {formatNumber(source.total_admits)}{" "}
+                              admits
+                            </span>
+                          )}
+                        </th>
+                        {source.unavailable || source.error ? (
+                          <td colSpan={6} className="text-destructive">
+                            Unavailable {source.error}
+                          </td>
+                        ) : (
+                          <>
+                            {[
+                              source.completed_payment_count,
+                              source.pending_payment_count,
+                              source.failed_payment_count,
+                            ].map((count, i) => (
+                              <td key={i} className="p-2">
+                                {formatNumber(count)}
+                              </td>
+                            ))}
+                            {[
+                              source.gross_revenue_xaf,
+                              source.estimated_provider_fees_xaf,
+                              source.estimated_net_revenue_xaf,
+                            ].map((value, i) => (
+                              <td key={i} className="p-2">
+                                {formatMoney(value, currency)}
+                              </td>
+                            ))}
+                          </>
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <div className="grid gap-4 md:grid-cols-3">
               <MetricCard
                 label="Vote units"
                 value={formatNumber(revenue.total_votes)}
-                helper="D'or plus Panache 360 completed vote payments"
+                helper="Votes from completed payments"
                 icon={Vote}
               />
               <MetricCard
@@ -740,56 +781,6 @@ const PanacheDorRevenueDashboardPage = () => {
                 </Card>
               ))}
             </div>
-
-            <Card className="border-border/60 shadow-soft">
-              <CardHeader>
-                <CardTitle>Source health</CardTitle>
-                <CardDescription>
-                  Totals, pending rows, failed rows, and unavailable tables.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="grid gap-4 md:grid-cols-3">
-                  {revenue.source_breakdown.map((source) => (
-                    <div
-                      key={source.key}
-                      className="rounded-2xl border border-border/60 p-4"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <p className="font-medium text-primary">{source.label}</p>
-                        {source.unavailable ? (
-                          <Badge variant="destructive">Unavailable</Badge>
-                        ) : (
-                          <Badge variant="outline">Live</Badge>
-                        )}
-                      </div>
-                      <p className="mt-3 text-2xl font-semibold text-primary">
-                        {formatMoney(source.gross_revenue_xaf, currency)}
-                      </p>
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        {formatNumber(source.completed_payment_count)} completed,{" "}
-                        {formatNumber(source.pending_payment_count)} pending,{" "}
-                        {formatNumber(source.failed_payment_count)} failed/cancelled
-                      </p>
-                      {source.total_votes ? (
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {formatNumber(source.total_votes)} votes
-                        </p>
-                      ) : null}
-                      {source.total_tickets ? (
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          {formatNumber(source.total_tickets)} ticket orders,{" "}
-                          {formatNumber(source.total_admits)} admits
-                        </p>
-                      ) : null}
-                      {source.error ? (
-                        <p className="mt-2 text-xs text-destructive">{source.error}</p>
-                      ) : null}
-                    </div>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
 
             <Card className="border-border/60 shadow-soft">
               <CardHeader>
