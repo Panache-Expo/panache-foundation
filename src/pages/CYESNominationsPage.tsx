@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { SummitNav } from "@/components/cyes/SummitNav";
+import { InkText } from "@/components/InkText";
+import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import {
@@ -22,7 +23,7 @@ import photo from "@/assets/CYESCDAwards.jpeg";
 
 const api = "/api/ciyes-nominations";
 const primary =
-  "rounded-[14px] bg-primary text-white font-semibold px-6 py-3 disabled:opacity-50";
+  "rounded-full bg-black text-white font-semibold px-6 py-3 disabled:opacity-50";
 type Answers = Record<string, string>;
 export default function Nominations() {
   const [lang, setLang] = useState(detectCiyesLang),
@@ -244,8 +245,8 @@ export default function Nominations() {
   );
   return (
     <div className="min-h-screen bg-canvas text-ink">
-      <SummitNav onChange={setLang} />
-      <main className="mx-auto max-w-6xl px-6 py-12 md:py-20">
+      <Header onChange={setLang} />
+      <main data-editorial="" className="mx-auto max-w-6xl px-6 py-12 md:py-20">
         {receipt ? (
           <section>
             <h1 className="text-5xl">
@@ -273,16 +274,16 @@ export default function Nominations() {
               <h1 className="text-5xl md:text-7xl leading-none tracking-[-.04em]">
                 <span className="font-sans font-semibold">CIYES 2027</span>
                 <br />
-                <span className="text-cyes-green">
+                <span className="font-display text-cyes-green">
                   {t("Award nominations", "Candidatures aux prix")}
                 </span>
               </h1>
-              <p className="my-6 text-lg">
+              <InkText intro className="my-6 text-lg">
                 {t(
                   "Choose one of 30 awards across 13 categories. Tell the committee who benefited from the work and what changed.",
                   "Choisissez un des 30 prix répartis en 13 catégories. Expliquez au comité qui a bénéficié du travail et ce qui a changé.",
                 )}
-              </p>
+              </InkText>
               {open ? (
                 <>
                   {[
@@ -342,7 +343,7 @@ export default function Nominations() {
               )}
             </div>
             <img
-              src={photo}
+              data-rise="" src={photo}
               alt=""
               className="w-full rounded-[20px] aspect-[4/5] object-cover"
             />
@@ -367,7 +368,7 @@ export default function Nominations() {
                 e.preventDefault();
                 next();
               }}
-              className={cyesSurfaceClasses + " p-5 md:p-8 space-y-6"}
+              className={cyesSurfaceClasses + " nomination-fields p-5 md:p-8 space-y-6"}
             >
               {keys
                 .filter((k) => stage(k) === step)

@@ -1,3 +1,4 @@
+import { InkText } from "@/components/InkText";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, CreditCard, Loader2, Mail, Phone, Smartphone } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -177,8 +178,8 @@ const DonatePage = () => {
   return (
     <div className="min-h-screen bg-canvas text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
       <SiteNav lang={lang} onSwitchLang={switchLang} />
-      <main className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-canvas" />
+      <main data-editorial="" className="relative overflow-hidden">
+        <div className="pointer-events-none absolute inset-0 web-wash" />
 
         <div className="relative max-w-full px-5 sm:px-14 lg:px-18">
           {/* Kids' donation video: portrait on phones, landscape on wide screens; hidden until the files exist */}
@@ -189,7 +190,7 @@ const DonatePage = () => {
             <div className="grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-start">
               <div className="max-w-[42rem] lg:pt-2">
                 <h1 className={`${displayHeading} text-[clamp(2.2rem,4.6vw,4.1rem)]`}>{t.hero.headline}</h1>
-                <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.02rem,1.8vw,1.25rem)] leading-[1.5] text-ink/72">{t.hero.text}</p>
+                <InkText intro className="mt-6 max-w-[36rem] font-sans text-[clamp(1.02rem,1.8vw,1.25rem)] leading-[1.5] text-ink/72">{t.hero.text}</InkText>
                 <p className="mt-4 flex items-center gap-2 font-sans text-sm font-medium text-ink/60">
                   <span className="h-2 w-2 rounded-full bg-[#1875D2]" aria-hidden="true" />
                   {t.hero.date}
@@ -421,7 +422,7 @@ const DonatePage = () => {
                 <div className="mt-6 flex flex-col items-start gap-3">
                   <a
                     href={sponsorHref}
-                    className="inline-flex h-12 items-center gap-2 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green"
+                    className="inline-flex h-12 items-center gap-2 rounded-full bg-black px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-ink/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
                     {t.sponsor.cta}

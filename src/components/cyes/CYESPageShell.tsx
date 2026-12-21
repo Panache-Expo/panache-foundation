@@ -1,7 +1,7 @@
+import { InkText } from "@/components/InkText";
 import type { ReactNode } from "react";
 
 import cyesFrameLogo from "@/assets/CYESFrameLogo.svg";
-import { motion, useReducedMotion } from "motion/react";
 
 export type CYESHeroCard = {
   image: string;
@@ -15,24 +15,17 @@ export type CYESHeroChip = {
   accentClassName?: string;
 };
 
-export const getCYESHeadingRevealProps = (shouldReduceMotion: boolean) => ({
-  initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 34 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.65 } as const,
-  transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] as const },
-});
-
 export const cyesSurfaceClasses =
   "rounded-[20px] border border-black/8 bg-white/72 shadow-soft backdrop-blur-sm";
 
 export const cyesInputClasses =
-  "mt-2 h-12 rounded-[1rem] border-black/10 bg-white/76 px-4 font-sans text-ink shadow-none placeholder:text-ink/38 focus-visible:ring-1 focus-visible:ring-cyes-green";
+  "mt-2 h-12 rounded-none border-0 border-b-2 border-ink bg-transparent px-0 font-sans text-ink shadow-none placeholder:text-ink/38 focus-visible:ring-1 focus-visible:ring-cyes-green";
 
 export const cyesTextareaClasses =
-  "mt-2 min-h-[9rem] rounded-[1.1rem] border-black/10 bg-white/76 px-4 py-3 font-sans text-ink shadow-none placeholder:text-ink/38 focus-visible:ring-1 focus-visible:ring-cyes-green";
+  "mt-2 min-h-[9rem] rounded-none border-0 border-b-2 border-ink bg-transparent px-0 py-3 font-sans text-ink shadow-none placeholder:text-ink/38 focus-visible:ring-1 focus-visible:ring-cyes-green";
 
 export const cyesSelectTriggerClasses =
-  "mt-2 h-12 rounded-[1rem] border-black/10 bg-white/76 px-4 font-sans text-ink shadow-none focus:ring-0 focus:ring-offset-0 focus-visible:ring-1 focus-visible:ring-cyes-green";
+  "mt-2 h-12 rounded-none border-0 border-b-2 border-ink bg-transparent px-0 font-sans text-ink shadow-none focus:ring-0 focus:ring-offset-0 focus-visible:ring-1 focus-visible:ring-cyes-green";
 
 export const MINJEC_LOGO_URL =
   "https://www.minjec.gov.cm/portail/images/logo.png";
@@ -67,12 +60,9 @@ export const CYESFloatingLogo = () => (
   </div>
 );
 
-export const CYESPhotoCard = ({
-  image,
-  alt,
-  className,
-}: CYESHeroCard) => (
+export const CYESPhotoCard = ({ image, alt, className }: CYESHeroCard) => (
   <div
+    data-photo=""
     className={`absolute aspect-[4/5] overflow-hidden rounded-[1.2rem] bg-white shadow-[0_24px_56px_rgba(17,16,14,0.14)] md:rounded-[1.45rem] ${className}`}
   >
     <img src={image} alt={alt} className="h-full w-full object-cover" />
@@ -106,12 +96,9 @@ export const CYESInnerHero = ({
   mobileImageClassName,
   panel,
 }: CYESInnerHeroProps) => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <section className="relative w-full overflow-hidden px-6 pb-14 pt-10 md:px-24 md:pb-18 md:pt-16">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-full bg-canvas" />
-
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-full web-wash" />
 
       <div className="relative grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <div className="max-w-[35rem]">
@@ -119,26 +106,23 @@ export const CYESInnerHero = ({
             {eyebrow}
           </p>
 
-          <motion.h1
-            {...getCYESHeadingRevealProps(shouldReduceMotion)}
+          <h1
+            data-rise=""
             className="mt-5 font-sans text-[clamp(2.4rem,7.8vw,5.2rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink"
           >
             {title}
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={
-              shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 28 }
-            }
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.55 }}
-            transition={{ duration: 0.72, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+          <InkText
+            intro
             className="mt-6 max-w-[32rem] font-sans text-[1.05rem] leading-[1.45] tracking-[-0.025em] text-ink/74 md:text-[1.14rem]"
           >
             {description}
-          </motion.p>
+          </InkText>
 
-          {actions ? <div className="mt-8 flex flex-wrap gap-3">{actions}</div> : null}
+          {actions ? (
+            <div className="mt-8 flex flex-wrap gap-3">{actions}</div>
+          ) : null}
 
           {chips?.length ? (
             <div className="mt-8 grid gap-3 sm:grid-cols-3">
@@ -176,6 +160,7 @@ export const CYESInnerHero = ({
         </div>
 
         <div
+          data-portraits=""
           className={`relative hidden w-full overflow-visible md:block ${stageClassName ?? "h-[30rem] lg:h-[36rem]"}`}
         >
           {cards.map((card) => (
@@ -205,8 +190,6 @@ export const CYESSectionIntro = ({
   descriptionClassName,
   align = "start",
 }: CYESSectionIntroProps) => {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <div
       className={`grid gap-8 lg:grid-cols-[0.88fr_1.12fr] ${align === "center" ? "items-center" : "items-start"}`}
@@ -218,12 +201,12 @@ export const CYESSectionIntro = ({
           </p>
         ) : null}
 
-        <motion.h2
-          {...getCYESHeadingRevealProps(shouldReduceMotion)}
+        <h2
+          data-rise=""
           className={`mt-4 font-sans text-[clamp(2.1rem,4vw,3.5rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink ${titleClassName ?? ""}`}
         >
           {title}
-        </motion.h2>
+        </h2>
       </div>
 
       <p

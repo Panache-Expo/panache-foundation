@@ -236,7 +236,7 @@ export const ExhibitionStandsPage = () => {
               </h2>
             </div>
 
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div data-sequence="" className="mt-8 grid gap-4 md:grid-cols-2">
               {standOptions.map((option) => {
                 const Icon = option.icon;
 
@@ -444,7 +444,7 @@ export const ExhibitionStandsPage = () => {
                     </div>
                     <Button
                       type="submit"
-                      className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                      className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                       disabled={
                         submitCompetitionApplication.isPending || isFinalizingSubmission
                       }

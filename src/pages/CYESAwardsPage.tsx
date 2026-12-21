@@ -20,7 +20,6 @@ import angwi from "@/assets/angwi.png";
 import nanalynn from "@/assets/nanalynn.png";
 import godlove from "@/assets/godlove.png";
 import { Award, MessageCircle, Trophy, User, Users } from "lucide-react";
-import { useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 
 const competitiveCategories = [
@@ -142,7 +141,6 @@ const juryShowcaseMembers: SpreadShowcaseMember[] = [
     targetRotate: 0,
     layer: 24,
     isPrimary: true,
-    alwaysShowCopy: true,
   },
   {
     ...juryMembers[5],
@@ -219,7 +217,6 @@ const awardHeroCards = [
 ];
 
 const CYESAwardsPage = () => {
-  const shouldReduceMotion = useReducedMotion();
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
@@ -243,7 +240,7 @@ const CYESAwardsPage = () => {
           actions={
             <>
               <Link to="/cyes/register">
-                <Button className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92">
+                <Button className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85">
                   Register to Attend
                 </Button>
               </Link>
@@ -371,14 +368,13 @@ const CYESAwardsPage = () => {
             description="Our jury brings together public leadership, entrepreneurship, innovation, media, and professional expertise to evaluate nominees with credibility and context."
           />
 
-          <div className="mt-12 hidden md:block">
+          <div className="team-desktop mt-12">
             <PeopleSpreadShowcase
               members={juryShowcaseMembers}
-              shouldReduceMotion={shouldReduceMotion}
             />
           </div>
 
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 md:hidden xl:grid-cols-3">
+          <div className="team-list mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
             {juryMembers.map((member) => (
               <article
                 key={member.name}

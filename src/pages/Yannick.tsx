@@ -1,3 +1,4 @@
+import { InkText } from "@/components/InkText";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Link } from "react-router-dom";
@@ -23,9 +24,9 @@ export default function Yannick() {
   return (
     <>
       <Header />
-      <main>
+      <main data-editorial="">
         <article>
-          <header className="bg-accent pt-32 pb-14 px-6">
+          <header className="web-wash pt-12 pb-14 px-6">
             <div className="mx-auto max-w-6xl grid md:grid-cols-[1.35fr_1fr] items-center gap-10">
               <div>
                 <Link
@@ -37,16 +38,16 @@ export default function Yannick() {
                 <h1 className="mt-8 text-[clamp(3rem,7vw,6rem)] tracking-[-.04em] leading-[.98]">
                   <span className="font-sans font-semibold">Meet</span>
                   <br />
-                  Yannick Cabrel
+                  <span className="font-display">Yannick Cabrel</span>
                 </h1>
-                <p className="mt-7 max-w-md text-xl leading-relaxed">
+                <InkText intro className="mt-7 max-w-md text-xl leading-relaxed">
                   Behind the visuals for CIYES and Panache Expo 2026 is a
                   Cameroonian designer who thinks about paper, ink and the
                   people who will see the finished piece.
-                </p>
+                </InkText>
               </div>
               <img
-                src={studio}
+                data-rise="" src={studio}
                 alt="Yannick Cabrel in a white shirt"
                 className="w-full rounded-[20px]"
                 width="960"
@@ -89,7 +90,7 @@ export default function Yannick() {
               direction, branding, publicity and communications around the
               attempt.
             </p>
-            <div className="grid grid-cols-2 gap-3 md:-mx-10">
+            <div data-sequence="" className="grid grid-cols-2 gap-3 md:-mx-10">
               {[stadium, seated].map((src, i) => (
                 <img
                   key={src}

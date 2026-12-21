@@ -71,7 +71,7 @@ const MissPanachePublicContestantPage = () => {
               <p className="font-sans text-sm text-destructive">
                 {error instanceof Error ? error.message : "Could not load contestant."}
               </p>
-              <Button onClick={() => void refetch()} className="mt-4 rounded-[14px] bg-primary text-white hover:bg-primary/92">
+              <Button onClick={() => void refetch()} className="mt-4 rounded-full bg-black text-white hover:bg-ink/85">
                 Retry
               </Button>
             </div>
@@ -141,7 +141,7 @@ const MissPanachePublicContestantPage = () => {
             <div className="mt-8 rounded-[20px] border border-dashed border-black/12 bg-white px-6 py-12 text-center">
               <h1 className="font-sans text-3xl font-semibold tracking-[-0.025em] text-ink">Contestant not found</h1>
               <p className="mt-3 font-sans text-sm text-ink/64">This Miss Panache contestant link may be unavailable or inactive.</p>
-              <Button asChild className="mt-6 rounded-[14px] bg-primary text-white hover:bg-primary/92">
+              <Button asChild className="mt-6 rounded-full bg-black text-white hover:bg-ink/85">
                 <Link to="/panache-expo/miss-panache/vote">View all contestants</Link>
               </Button>
             </div>

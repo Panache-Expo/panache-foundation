@@ -1,8 +1,9 @@
+import { InkText } from "@/components/InkText";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Check, ArrowRight } from "lucide-react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
-import { SummitNav } from "@/components/cyes/SummitNav";
+import { Header } from "@/components/Header";
 import photo from "@/assets/CYES.jpeg";
 import { tiers, prices, summit, available } from "../../shared/summit";
 import "./summit.css";
@@ -120,7 +121,7 @@ export function Summit({ archive = false, verify = false }) {
   );
   return (
     <div className="summit" lang={lang}>
-      <SummitNav onChange={set} />
+      <Header onChange={set} />
       <main>
         {archive ? (
           <>
@@ -233,12 +234,12 @@ export function Summit({ archive = false, verify = false }) {
                     )}
                   </strong>
                 </p>
-                <p>
+                <InkText intro>
                   {t(
                     "Connect with people shaping leadership, technology, agriculture, entrepreneurship and sustainable development across Cameroon and Africa.",
                     "Rencontrez celles et ceux qui font avancer le leadership, la technologie, l’agriculture, l’entrepreneuriat et le développement durable au Cameroun et en Afrique.",
                   )}
-                </p>
+                </InkText>
                 <strong>{dates}</strong>
               </div>
               <img src={photo} alt="CIYES" />
@@ -269,7 +270,7 @@ export function Summit({ archive = false, verify = false }) {
                 )}
               </p>
             )}
-            <div className="passes">
+            <div className="passes" data-sequence="">
               {tiers.map((k) => {
                 const vip = k === "vip",
                   active = available(e, k);

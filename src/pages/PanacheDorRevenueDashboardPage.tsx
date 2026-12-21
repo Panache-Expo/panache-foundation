@@ -352,7 +352,7 @@ const PanacheDorRevenueDashboardPage = () => {
       <main className="mx-auto max-w-7xl px-6 py-24 md:px-10">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <Badge className="rounded-[14px] bg-primary text-white hover:bg-primary">
+            <Badge className="rounded-full bg-black text-white hover:bg-primary">
               Panache admin
             </Badge>
             <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight text-primary md:text-6xl">

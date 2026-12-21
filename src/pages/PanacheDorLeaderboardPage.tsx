@@ -121,7 +121,7 @@ const NomineeLeaderboardRow = ({
       <Button
         asChild
         size="sm"
-        className="rounded-[14px] bg-primary text-white hover:bg-primary/92"
+        className="rounded-full bg-black text-white hover:bg-ink/85"
       >
         <Link to={`/panache-expo/panache-dor/nominees/${nominee.slug}`}>
           {votingClosed ? "View profile" : "Vote securely"}
@@ -179,7 +179,7 @@ const PanacheDorLeaderboardPage = () => {
             <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               People&apos;s Choice leaderboard
             </p>
-            <h1 className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
+            <h1 data-rise="" className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Overall Public
               <span className="block font-display text-primary">Ranking</span>
             </h1>
@@ -194,7 +194,7 @@ const PanacheDorLeaderboardPage = () => {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
                 <Link to="/panache-expo/panache-dor/vote">
                   {votingClosed ? "View categories" : "Choose a voting category"}
@@ -252,7 +252,7 @@ const PanacheDorLeaderboardPage = () => {
                 </div>
                 <Button
                   asChild
-                  className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                  className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                 >
                   <Link to="/panache-expo/panache-dor/vote">
                     Choose a voting category
@@ -278,7 +278,7 @@ const PanacheDorLeaderboardPage = () => {
               </p>
               <Button
                 type="button"
-                className="mt-4 rounded-[14px] bg-primary text-white hover:bg-primary/92"
+                className="mt-4 rounded-full bg-black text-white hover:bg-ink/85"
                 onClick={() => void refetch()}
               >
                 <RefreshCw className="mr-2 h-4 w-4" />

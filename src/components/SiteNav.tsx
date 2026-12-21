@@ -1,15 +1,16 @@
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { LiquidNav } from "./LiquidNav";
 import { Heart, Languages, Menu, X } from "lucide-react";
 import ciyesMark from "@/assets/ciyes-mark.svg";
 import { CIYES_NAV_CONTENT } from "@/lib/ciyes-donate-content";
 import type { CiyesLang } from "@/lib/ciyes-home-content";
 
-// Site navbar for the CIYES app homepage and the donation pages: a sticky, light glass bar.
+// Site navbar for the CIYES app homepage and the donation pages: a sticky glass bar.
 // On phones the links fold into a menu; the Donate button always stays in the bar.
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-cyes-green";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary";
 
 type Props = { lang: CiyesLang; onSwitchLang: () => void };
 
@@ -17,13 +18,19 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
   const t = CIYES_NAV_CONTENT[lang];
   const location = useLocation();
   const navigate = useNavigate();
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -37,66 +44,59 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
     setOpen(false);
     const onHome = location.pathname === (path || "/") || (path === "/" && location.pathname === "/waitlist");
     if (onHome) {
-      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById(hash)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
       window.history.replaceState(null, "", `${location.pathname}${location.search}#${hash}`);
     } else {
       navigate(`${path || "/"}${location.search}#${hash}`);
     }
   };
 
-  const linkClass = (to: string) => {
-    const active = !to.includes("#") && location.pathname.startsWith(to);
-    return `rounded-full px-3 py-2 font-sans text-sm font-semibold transition-colors ${
-      active ? "text-ink" : "text-ink/64 hover:text-ink"
-    } ${focusRing}`;
-  };
-
   return (
-    <header className="sticky top-0 z-50 border-b border-black/[0.06] bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60">
-      <nav className="mx-auto flex h-16 max-w-full items-center gap-3 px-4 sm:px-8 lg:px-12" aria-label="Main">
-        <Link to="/" className={`flex shrink-0 items-center gap-2.5 rounded-xl ${focusRing}`} aria-label={t.home}>
-          <img src={ciyesMark} alt="" className="h-9 w-auto" />
+    <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-lg">
+      <div className="mx-auto flex h-16 md:h-20 max-w-full items-center justify-between gap-2 px-2 sm:px-8 lg:px-12">
+        <Link to="/" className={`flex shrink-0 items-center gap-1.5 sm:gap-2.5 rounded-xl ${focusRing}`} aria-label={t.home}>
+          <img src={ciyesMark} alt="" className="h-8 w-auto sm:h-9" />
           <span className="font-sans text-lg font-semibold leading-none tracking-[-0.04em] text-ink">CIYES</span>
         </Link>
 
-        <ul className="ml-4 hidden items-center gap-0.5 xl:flex">
-          {t.links.map((link) => (
-            <li key={link.to}>
-              <Link to={link.to} onClick={(e) => onHashLink(e, link.to)} className={linkClass(link.to)}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <div className="ml-auto flex items-center gap-2">
+        <div className="hidden xl:block">
+          <LiquidNav label={t.home}>
+            {t.links.map(({label,to}) => (
+              <Link key={to} to={to} onClick={(e) => onHashLink(e, to)}
+                aria-current={location.pathname === to ? "page" : undefined}
+                className="liquid-nav__item">{label}</Link>
+            ))}
+          </LiquidNav>
+        </div>
+        <div className="flex items-center gap-1 md:gap-2">
           <button
             type="button"
             onClick={onSwitchLang}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-black/10 bg-white/80 px-3 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white ${focusRing}`}
+            className={`nav-secondary ${focusRing}`}
             aria-label={lang === "en" ? "Passer en français" : "Switch to English"}
           >
-            <Languages className="h-4 w-4" aria-hidden="true" />
+            <Languages className="h-4 w-4 max-[380px]:hidden" aria-hidden="true" />
             {t.switchTo}
           </button>
           <Link
             to="/#waitlist"
             onClick={(e) => onHashLink(e, "/#waitlist")}
-            className={`hidden h-10 items-center rounded-[14px] bg-primary px-4 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/90 md:inline-flex ${focusRing}`}
+            className={`liquid-nav__cta max-md:!hidden ${focusRing}`}
           >
             {t.waitlist}
           </Link>
           <Link
             to="/donate"
-            className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#FFB200] px-4 font-sans text-sm font-bold text-ink transition-colors hover:bg-[#f2a900] ${focusRing}`}
+            className={`nav-secondary ${focusRing}`}
           >
-            <Heart className="h-4 w-4" aria-hidden="true" />
+            <Heart className="h-4 w-4 max-[380px]:hidden" aria-hidden="true" />
             {t.donate}
           </Link>
           <button
             type="button"
+            ref={toggle}
             onClick={() => setOpen((v) => !v)}
-            className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-black/10 bg-white/80 text-ink xl:hidden ${focusRing}`}
+            className={`nav-toggle xl:hidden ${focusRing}`}
             aria-expanded={open}
             aria-controls="site-nav-menu"
             aria-label={open ? t.close : t.menu}
@@ -104,17 +104,18 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
             {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
           </button>
         </div>
-      </nav>
+      </div>
 
       {open ? (
-        <div id="site-nav-menu" className="border-t border-black/[0.06] bg-white/95 px-4 pb-5 pt-2 backdrop-blur-xl sm:px-8 xl:hidden">
-          <ul className="divide-y divide-black/[0.06]">
+        <div id="site-nav-menu" className="nav-panel absolute inset-x-3 max-h-[calc(100dvh-6rem)] overflow-auto p-4 xl:hidden">
+          <ul className="grid">
             {t.links.map((link) => (
               <li key={link.to}>
                 <Link
+                  aria-current={location.pathname === link.to ? "page" : undefined}
                   to={link.to}
                   onClick={(e) => onHashLink(e, link.to)}
-                  className={`block rounded-lg py-3.5 font-sans text-base font-semibold text-ink ${focusRing}`}
+                  className={`mobile-nav-link ${focusRing}`}
                 >
                   {link.label}
                 </Link>
@@ -124,7 +125,7 @@ export const SiteNav = ({ lang, onSwitchLang }: Props) => {
           <Link
             to="/#waitlist"
             onClick={(e) => onHashLink(e, "/#waitlist")}
-            className={`mt-3 flex h-12 items-center justify-center rounded-[14px] bg-primary font-sans text-sm font-semibold text-white md:hidden ${focusRing}`}
+            className={`liquid-nav__cta mt-3 w-full md:!hidden ${focusRing}`}
           >
             {t.waitlist}
           </Link>

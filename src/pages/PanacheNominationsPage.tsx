@@ -383,7 +383,7 @@ const PanacheNominationsPage = () => {
                 <div className="flex flex-col gap-3 border-t border-black/8 pt-5 sm:flex-row">
                   <Button
                     asChild
-                    className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                    className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                   >
                     <Link to="/panache-expo/panache-dor">
                       View Panache D&apos;or
@@ -661,7 +661,7 @@ const PanacheNominationsPage = () => {
                 </div>
                 <Button
                   type="submit"
-                  className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                  className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
                 >
                   Prepare nomination email
                 </Button>

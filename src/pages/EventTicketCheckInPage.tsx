@@ -197,7 +197,7 @@ const TicketStaffCard = ({
 
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-[14px] bg-primary px-3 py-1 font-sans text-xs font-semibold text-white">
+                <span className="rounded-full bg-black px-3 py-1 font-sans text-xs font-semibold text-white">
                   {contestantProfile?.source_label || "Contestant"}
                 </span>
                 {contestantProfile?.status ? (
@@ -362,7 +362,7 @@ const TicketStaffCard = ({
             (isContestantAccessPass && !identityConfirmed)
           }
           onClick={handleCheckIn}
-          className="h-11 rounded-[14px] bg-primary px-5 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+          className="h-11 rounded-full bg-black px-5 font-sans text-sm font-semibold text-white hover:bg-ink/85"
         >
           {isCheckingIn ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -486,7 +486,7 @@ export const EventTicketCheckInPage = () => {
               <Button
                 type="submit"
                 disabled={isSearching || !accessKey}
-                className="h-12 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                className="h-12 rounded-full bg-black px-6 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
                 {isSearching ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />

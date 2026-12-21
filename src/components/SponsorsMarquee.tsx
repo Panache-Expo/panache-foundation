@@ -1,14 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useAnimationFrame,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useVelocity,
-} from "motion/react";
+import { useState } from "react";
+import { Pause, Play } from "lucide-react";
 import sponsor1 from "@/assets/sponsors/sponsor1.jpeg";
 import sponsor2 from "@/assets/sponsors/sponsor2.jpeg";
 import sponsor3 from "@/assets/sponsors/sponsor3.jpeg";
@@ -91,105 +82,13 @@ type SponsorsMarqueeProps = {
 export const SponsorsMarquee = ({
   variant = "panache",
 }: SponsorsMarqueeProps) => {
-  const shouldReduceMotion = useReducedMotion();
-  const trackRef = useRef<HTMLDivElement | null>(null);
-  const [singleLoopWidth, setSingleLoopWidth] = useState(0);
-  const baseX = useMotionValue(0);
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
-  const smoothVelocity = useSpring(scrollVelocity, {
-    damping: 42,
-    stiffness: 280,
-  });
-  const velocityFactor = useTransform(
-    smoothVelocity,
-    [-2800, -1600, 0, 1600, 2800],
-    [-2.8, -1.35, 0, 1.35, 2.8],
-  );
-  const directionFactor = useRef(1);
-  const x = useTransform(baseX, (value) => {
-    if (!singleLoopWidth) {
-      return "0px";
-    }
-
-    const wrappedOffset =
-      ((value % singleLoopWidth) + singleLoopWidth) % singleLoopWidth;
-
-    return `${-wrappedOffset}px`;
-  });
+  const [paused, setPaused] = useState(false);
   const isCyesVariant = variant === "cyes";
   const activeSponsors = isCyesVariant ? cyesSponsors : panacheSponsors;
-  const sponsorsLoop = [...activeSponsors, ...activeSponsors];
-  const sectionBackgroundClassName = isCyesVariant
-    ? "bg-canvas"
-    : "bg-accent";
-  const fadeGradientClassName = isCyesVariant
-    ? "from-canvas to-transparent"
-    : "from-muted/30 to-transparent";
+  const sectionBackgroundClassName = isCyesVariant ? "bg-canvas" : "bg-accent";
   const sponsorCardClassName = isCyesVariant
     ? "bg-white/88 shadow-soft"
     : "bg-white";
-
-  useEffect(() => {
-    if (!trackRef.current) {
-      return;
-    }
-
-    const track = trackRef.current;
-    let frame = 0;
-
-    const syncLoopWidth = () => {
-      setSingleLoopWidth(track.scrollWidth / 2);
-    };
-
-    const queueLoopWidth = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(syncLoopWidth);
-    };
-
-    const resizeObserver = new ResizeObserver(queueLoopWidth);
-
-    queueLoopWidth();
-    resizeObserver.observe(track);
-    window.addEventListener("resize", queueLoopWidth);
-
-    return () => {
-      cancelAnimationFrame(frame);
-      resizeObserver.disconnect();
-      window.removeEventListener("resize", queueLoopWidth);
-    };
-  }, []);
-
-  useAnimationFrame((_, delta) => {
-    if (shouldReduceMotion || !singleLoopWidth) {
-      return;
-    }
-
-    const velocity = velocityFactor.get();
-
-    if (velocity < -0.05) {
-      directionFactor.current = -1;
-    } else if (velocity > 0.05) {
-      directionFactor.current = 1;
-    }
-
-    const speed = Math.abs(velocity + directionFactor.current*0.5) * 145;
-
-    if (speed < 2) {
-      return;
-    }
-
-    const moveBy = directionFactor.current * speed * (delta / 1000);
-    const next = baseX.get() + moveBy;
-
-    if (next <= -singleLoopWidth) {
-      baseX.set(next + singleLoopWidth);
-    } else if (next >= singleLoopWidth) {
-      baseX.set(next - singleLoopWidth);
-    } else {
-      baseX.set(next);
-    }
-  });
 
   return (
     <section
@@ -200,7 +99,7 @@ export const SponsorsMarquee = ({
       ) : null} */}
       <div className="mx-auto mb-14 flex max-w-7xl flex-col gap-8 px-6 md:mb-16 md:flex-row md:items-start md:justify-between md:gap-16">
         <div className="max-w-[34rem]">
-          <h2 className="text-ink">
+          <h2 data-rise="" className="text-ink">
             <span className="block font-sans text-[clamp(3rem,7vw,4.75rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
               Sponsors
             </span>
@@ -226,7 +125,8 @@ export const SponsorsMarquee = ({
                   Official CYES Sponsor
                 </p>
                 <h3 className="mt-3 font-sans text-[clamp(1.9rem,3vw,2.8rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
-                  Prime Ventures Holdings Ltd is backing the CYES 2026 experience.
+                  Prime Ventures Holdings Ltd is backing the CYES 2026
+                  experience.
                 </h3>
                 <p className="mt-3 font-sans text-sm leading-relaxed text-ink/68 md:text-base">
                   Their support helps strengthen the summit, awards visibility,
@@ -279,11 +179,13 @@ export const SponsorsMarquee = ({
                 </h3>
                 <p className="mt-3 font-sans text-sm leading-relaxed text-ink/68 md:text-base">
                   These are the official sponsor brands helping fund visibility,
-                  presentation quality, and the wider experience around Panache Expo.
+                  presentation quality, and the wider experience around Panache
+                  Expo.
                 </p>
                 <p className="mt-3 max-w-[24rem] font-sans text-sm leading-relaxed text-ink/58">
                   Their support stretches across audience experience, brand
-                  presence, and the kind of polish the event wants to be known for.
+                  presence, and the kind of polish the event wants to be known
+                  for.
                 </p>
               </div>
 
@@ -319,33 +221,34 @@ export const SponsorsMarquee = ({
         </div>
       ) : null}
 
-      <div className="relative">
-        {/* Gradient fades on edges */}
-        <div
-          className={`pointer-events-none absolute bottom-0 left-0 top-0 z-10 w-24 bg-gradient-to-r ${fadeGradientClassName}`}
-        />
-        <div
-          className={`pointer-events-none absolute bottom-0 right-0 top-0 z-10 w-24 bg-gradient-to-l ${fadeGradientClassName}`}
-        />
-
-        <motion.div
-          ref={trackRef}
-          className="flex w-max"
-          style={shouldReduceMotion ? undefined : { x }}
-        >
-          {sponsorsLoop.map((sponsor, index) => (
-            <div
-              key={index}
-              className={`mx-6 flex h-24 w-36 flex-shrink-0 items-center justify-center rounded-xl p-2 opacity-70 grayscale transition-all duration-150 hover:opacity-100 hover:grayscale-0 ${sponsorCardClassName}`}
-            >
-              <img
-                src={sponsor.logo}
-                alt={sponsor.name}
-                className="max-w-full max-h-full object-contain"
-              />
+      <div className="sponsor-reel" data-paused={paused}>
+        <div className="sponsor-track">
+          {[0, 1].map((copy) => (
+            <div key={copy} aria-hidden={copy === 1}>
+              {activeSponsors.map((sponsor) => (
+                <div
+                  key={sponsor.name}
+                  className={`flex h-24 items-center justify-center rounded-xl p-2 ${sponsorCardClassName}`}
+                >
+                  <img
+                    src={sponsor.logo}
+                    alt={sponsor.name}
+                    loading="lazy"
+                    className="max-w-full max-h-full object-contain"
+                  />
+                </div>
+              ))}
             </div>
           ))}
-        </motion.div>
+        </div>
+        <button
+          type="button"
+          onClick={() => setPaused(!paused)}
+          className="mx-auto mt-5 items-center gap-2 px-4 py-3 text-sm"
+        >
+          {paused ? <Play size={15} /> : <Pause size={15} />}
+          {paused ? "Play" : "Pause"} sponsor logos
+        </button>
       </div>
     </section>
   );

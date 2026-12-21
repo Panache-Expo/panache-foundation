@@ -1,28 +1,29 @@
 import { Button } from "@/components/ui/button";
-import heroImage from "@/assets/hero-beauty.png";
+import heroImage from "@/assets/mediliv/expo.webp";
 import { Calendar, MapPin } from "lucide-react";
 import panacheLogo from "@/assets/PanacheHeroLogo.svg";
 import { Link } from "react-router-dom";
 
 export const Hero = () => {
   return (
-    <section className="bg-[#2d2a28] sticky top-0">
+    <section data-expo-hero="" className="bg-[#2d2a28] relative">
       <div className="mx-auto">
         <div className="relative overflow-hidden bg-[#161311] ">
           <img
+            fetchPriority="high"
             src={heroImage}
             alt="Panache Expo audience celebrating beauty, fashion, and entrepreneurship"
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/10 to-black/65" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.28),transparent_34%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/5 to-black/60" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(0,0,0,0.4),transparent_55%)]" />
 
-          <div className="relative flex min-h-screen flex-col p-2 pb-24 md:p-4 md:pb-28 lg:p-6 lg:pb-32">
-            <div className="flex items-start gap-4">
+          <div className="relative flex min-h-[100svh] flex-col p-5 pb-24 md:p-4 md:pb-28 lg:p-6 lg:pb-32">
+            <div className="flex flex-col gap-4 xl:flex-row items-start">
               <img
                 src={panacheLogo}
                 alt="Panache Expo logo"
-                className="h-14 w-auto object-contain md:h-16"
+                className="w-[36vw] max-w-52 object-contain h-auto md:h-16 md:max-lg:w-40"
               />
 
               <div className="space-y-1 pt-1 text-white">
@@ -38,11 +39,11 @@ export const Hero = () => {
               </div>
             </div>
 
-            <div className="mt-auto max-w-3xl pt-20 md:pt-28">
-              <h1 className=" font-sans text-5xl font-bold leading-[1.06] tracking-[-0.03em] text-white md:text-7xl lg:text-[5.4rem]">
-                Celebrating <span className="font-display text-[#f4e93f]">Beauty,</span>
+            <div className="relative mt-auto max-w-3xl lg:ml-[6.5%] pt-20 md:pt-28">
+              <h1 className=" font-sans text-[clamp(2rem,8.6vw,3rem)] font-bold leading-[1.06] tracking-[-0.03em] text-white md:text-7xl lg:text-[5.1rem]">
+                Celebrating <span className="font-display text-[#ffd700]">Beauty,</span>
                 <br />
-                <span className=" font-display text-[#f4e93f]">Fashion &amp; Entrepreneurship</span>
+                <span className=" font-display text-[#ffd700]">Fashion &amp; Entrepreneurship</span>
               </h1>
 
               {/* <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">

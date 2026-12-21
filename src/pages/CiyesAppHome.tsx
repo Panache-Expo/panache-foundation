@@ -1,6 +1,8 @@
+import { PhonePreview } from "@/components/PhonePreview";
+import "./app-preview.css";
+import { InkText } from "@/components/InkText";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, Copy, Play } from "lucide-react";
 import {
   Accordion,
@@ -35,6 +37,7 @@ import { CIYES_DONATE_CONTENT } from "@/lib/ciyes-donate-content";
 const WAITLIST_API_URL =
   import.meta.env.VITE_CIYES_WAITLIST_API_URL || "/api/ciyes-waitlist";
 
+const featurePhotos = ["tailor", "nkeng", "summit"];
 const DOTS = ["#156D3B", "#1875D2", "#CC2129", "#E7B008"];
 const ROLES: CiyesWaitlistRole[] = ["entrepreneur", "organiser", "ngo", "customer"];
 const PHONE_OPTIONS: { value: CiyesPhoneOs; label: string }[] = [
@@ -55,7 +58,7 @@ const darkInput =
 
 type Status = "idle" | "sending" | "success" | "already" | "error";
 
-const scrollToId = (id: string, behavior: ScrollBehavior = "smooth") => {
+const scrollToId = (id: string, behavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth") => {
   document.getElementById(id)?.scrollIntoView({ behavior, block: "start" });
 };
 
@@ -68,13 +71,13 @@ const readSource = () => {
 };
 
 const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) => {
-  const reduceMotion = useReducedMotion();
   const [lang, setLang] = useState<CiyesLang>(() => detectCiyesLang());
   const t = CIYES_HOME_CONTENT[lang];
   const donateBand = CIYES_DONATE_CONTENT[lang].band;
   const videoRef = useRef<HTMLVideoElement>(null);
-  const waitlistRef = useRef<HTMLElement>(null);
-  const [waitlistInView, setWaitlistInView] = useState(false);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const [heroInView, setHeroInView] = useState(true);
+  const [feature, setFeature] = useState(0);
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -104,11 +107,11 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
     return () => window.clearTimeout(timer);
   }, [focusWaitlist]);
 
-  // Hide the phone's sticky button while the form itself is on screen.
+  // Keep the floating shortcut off the video controls and the waitlist form.
   useEffect(() => {
-    const node = waitlistRef.current;
+    const node = heroRef.current;
     if (!node || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setWaitlistInView(entry.isIntersecting), { threshold: 0.15 });
+    const observer = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting));
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -162,10 +165,8 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
   };
 
   const watchVideo = () => {
-    scrollToId("video");
-    window.setTimeout(() => {
-      videoRef.current?.play().catch(() => undefined);
-    }, 450);
+    scrollToId(window.matchMedia("(min-width: 1024px)").matches ? "film-and-waitlist" : "video");
+    videoRef.current?.play().catch(() => videoRef.current?.focus({ preventScroll: true }));
   };
 
   const submit = async (event: FormEvent) => {
@@ -252,87 +253,66 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
     copyTimer.current = window.setTimeout(() => setCopyState("idle"), ok ? 2500 : 6000);
   };
 
-  // The page's one authored motion: the headline lines rise in, one after another.
-  const line = (i: number) =>
-    reduceMotion
-      ? {}
-      : {
-          // Starts visible: if the animation never runs, the headline is still there.
-          initial: { y: 22 },
-          animate: { y: 0 },
-          transition: { duration: 0.7, delay: 0.08 + i * 0.09, ease: [0.16, 1, 0.3, 1] as const },
-        };
-
   return (
     <div className="min-h-screen bg-canvas text-[#14110f] selection:bg-cyes-green/20 selection:text-ink">
       <SiteNav lang={lang} onSwitchLang={switchLang} />
-      <main className="relative overflow-hidden">
-        <div className="pointer-events-none absolute inset-0 bg-canvas" />
+      <main data-app-home="" className="relative overflow-x-clip">
+        <div className="pointer-events-none absolute inset-0 web-wash" />
 
         <div className="relative mx-auto w-full">
           <div className="max-w-full px-5 sm:px-14 lg:px-18">
-            {/* Hero: the offer on the left, the waitlist itself on the right */}
-            <section className="relative pb-8 pt-8 sm:pb-10 lg:pt-12">
-              <div className="relative grid gap-8 lg:grid-cols-[1.04fr,0.96fr] lg:items-start">
-                <div className="max-w-[42rem] lg:pt-4">
-                  <h1 className="text-ink">
-                    <motion.span {...line(0)} className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-                      {t.hero.headline[0]}
-                    </motion.span>
-                    <motion.span {...line(1)} className="block font-display text-[clamp(3rem,6.4vw,5.8rem)] font-bold leading-[1.06] tracking-[-0.025em]">
-                      {t.hero.headline[1]}
-                    </motion.span>
-                    <motion.span {...line(2)} className="block font-sans text-[clamp(2.8rem,6vw,5.3rem)] font-semibold leading-[1.06] tracking-[-0.025em]">
-                      {t.hero.headline[2]}
-                    </motion.span>
+            <div ref={heroRef} className="app-intro">
+              <section className="app-launch">
+                <div className="app-pitch">
+                  <p className="app-release">{t.hero.meta}</p>
+                  <h1 data-sequence="">
+                    {t.hero.headline.map(line => <span key={line}>{line}</span>)}
                   </h1>
-
-                  <p className="mt-6 max-w-[36rem] font-sans text-[clamp(1.04rem,1.9vw,1.32rem)] leading-[1.5] text-ink/72">
-                    {t.hero.text}
-                  </p>
-                  <p className="mt-4 flex items-center gap-2 font-sans text-sm font-medium text-ink/60">
-                    <span className="h-2 w-2 rounded-full bg-cyes-green" aria-hidden="true" />
-                    {t.hero.meta}
-                  </p>
-
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <Button
-                      onClick={goToWaitlist}
-                      className={`h-12 rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white hover:bg-primary/92 lg:hidden ${focusRing}`}
-                    >
+                  <InkText intro className="app-description">{t.hero.text}</InkText>
+                  <div className="app-actions">
+                    <Button onClick={goToWaitlist} className={`bg-primary text-white hover:bg-primary/90 ${focusRing}`}>
                       {t.hero.primary}
-                      <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Button>
-                    <Button
-                      variant="outline"
-                      onClick={watchVideo}
-                      className={`h-12 rounded-full border-black/10 bg-white/80 px-6 font-sans text-sm font-semibold text-ink hover:bg-white ${focusRing}`}
-                    >
-                      <Play className="mr-2 h-4 w-4 text-[#CC2129]" aria-hidden="true" />
+                    <button type="button" onClick={watchVideo} className={`app-play ${focusRing}`}>
+                      <Play size={15} fill="currentColor" aria-hidden="true" />
                       {t.hero.secondary}
-                    </Button>
+                    </button>
                   </div>
+                </div>
+                <PhonePreview lang={lang} />
+              </section>
 
-                  {/* The promo video, right under the offer. On phones: headline, video, then the waitlist. */}
-                  <div id="video" className={`${panel} mt-8 scroll-mt-24 p-2 sm:p-2.5`}>
-                    <video
-                      key={lang}
-                      ref={videoRef}
-                      className="aspect-video w-full rounded-[20px] bg-[#fbf8fa]"
-                      controls
-                      playsInline
-                      preload="none"
-                      poster={`/videos/ciyes-${lang}-poster.jpg`}
-                      aria-label={t.hero.videoLabel}
-                    >
-                      <source src={`/videos/ciyes-${lang}.mp4`} type="video/mp4" />
-                    </video>
-                  </div>
+              <section id="features" aria-label={lang === "fr" ? "Fonctionnalités de CIYES" : "CIYES features"} className="scroll-mt-24">
+                <div className="feature-photos" data-sequence="">
+                  {t.hero.pillars.map(({ title, text }, i) => (
+                    <button key={featurePhotos[i]} type="button" aria-pressed={feature === i}
+                      onPointerEnter={event => { if (event.pointerType === "mouse") setFeature(i); }}
+                      onFocus={() => setFeature(i)} onClick={() => setFeature(i)}>
+                      <img src={`/ciyes/${featurePhotos[i]}.webp`} alt="" loading="lazy" />
+                      <span className="feature-caption">
+                        <strong>{title}</strong>
+                        <span><span>{text}</span></span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+
+              <div id="film-and-waitlist" className="app-preview-grid scroll-mt-12">
+                <div id="video" className="scroll-mt-24">
+                  <h2 className={`${displayHeading} text-[clamp(2.1rem,4vw,3.8rem)]`}>
+                    {lang === "fr" ? "Noël avec CIYES" : "Christmas with CIYES"}
+                  </h2>
+                  <video key={lang} ref={videoRef} className="mt-6 aspect-video w-full rounded-[20px] bg-ink"
+                    controls playsInline preload="none" poster={`/videos/ciyes-${lang}-poster.jpg`}
+                    aria-label={t.hero.videoLabel}>
+                    <source src={`/videos/ciyes-${lang}.mp4`} type="video/mp4" />
+                  </video>
                 </div>
 
                 <section
                   id="waitlist"
-                  ref={waitlistRef}
                   aria-labelledby="waitlist-title"
                   className="scroll-mt-24 rounded-[20px] border border-black/8 bg-ink px-6 py-7 text-white shadow-[0_20px_48px_rgba(17,16,14,0.12)] md:px-8 md:py-8"
                 >
@@ -520,25 +500,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                   )}
                 </section>
               </div>
-            </section>
-
-            {/* The three pillars, just below the hero */}
-            <section className="pb-6 sm:pb-10">
-              <div className="grid gap-3 sm:grid-cols-3">
-                {t.hero.pillars.map((pillar, i) => (
-                  <div
-                    key={pillar.title}
-                    className="rounded-[1.45rem] border border-black/8 bg-white/72 px-4 py-4 shadow-soft"
-                  >
-                    <p className="flex items-center gap-2 font-sans text-sm font-semibold tracking-[-0.03em] text-ink">
-                      <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: DOTS[i] }} aria-hidden="true" />
-                      {pillar.title}
-                    </p>
-                    <p className="mt-2 font-sans text-sm leading-relaxed text-ink/64">{pillar.text}</p>
-                  </div>
-                ))}
-              </div>
-            </section>
+            </div>
 
             {/* The problem, set like the Foundation's mission band */}
             <section className="py-12 sm:py-16">
@@ -558,9 +520,9 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
             </section>
 
             {/* What you can do */}
-            <section id="features" className="scroll-mt-20 py-12 sm:py-16">
+            <section className="scroll-mt-20 py-12 sm:py-16">
               <div className="grid gap-10 lg:grid-cols-[0.82fr,1.18fr] lg:items-start">
-                <div className="lg:sticky lg:top-10">
+                <div className="lg:sticky lg:top-28">
                   <h2 className={`${displayHeading} text-[clamp(2.1rem,4vw,3.8rem)]`}>{t.features.title}</h2>
                   <p className="mt-5 max-w-[30rem] font-sans text-base leading-relaxed text-ink/70">{t.features.text}</p>
                 </div>
@@ -718,7 +680,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                   <p className="mt-2 font-sans text-[0.98rem] leading-relaxed text-ink/72">{donateBand.text}</p>
                 </div>
                 <Link to="/donate" className={`inline-flex shrink-0 rounded-full ${focusRing}`}>
-                  <span className="inline-flex h-12 items-center rounded-[14px] bg-primary px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92">
+                  <span className="inline-flex h-12 items-center rounded-full bg-black px-6 font-sans text-sm font-semibold text-white transition-colors hover:bg-ink/85">
                     {donateBand.cta}
                     <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                   </span>
@@ -733,7 +695,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                       <p className="mt-2 max-w-[24rem] font-sans text-[0.84rem] font-medium leading-snug text-ink/70 sm:text-sm">{card.meta}</p>
                       <p className="mt-5 max-w-[30rem] font-sans text-sm leading-relaxed text-ink/74 sm:text-[0.98rem]">{card.text}</p>
                       <Link to={card.to} className={`mt-6 inline-flex rounded-full ${focusRing}`}>
-                        <span className="inline-flex h-11 items-center rounded-[14px] bg-primary px-5 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92">
+                        <span className="inline-flex h-11 items-center rounded-full bg-black px-5 font-sans text-sm font-semibold text-white transition-colors hover:bg-ink/85">
                           {card.cta}
                           <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
                         </span>
@@ -755,12 +717,12 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
         </div>
       </main>
 
-      {/* Phone-only sticky button, hidden while the form is on screen or once it's done. */}
-      {!waitlistInView && !done ? (
+      {/* Phone-only sticky button, hidden while the hero is on screen or once it's done. */}
+      {!heroInView && !done ? (
         <div className="fixed bottom-5 left-4 right-[5.25rem] z-40 lg:hidden">
           <Button
             onClick={goToWaitlist}
-            className="h-12 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white shadow-[0_18px_40px_rgba(17,16,14,0.35)] hover:bg-primary/90"
+            className="h-12 w-full rounded-full bg-black font-sans text-sm font-semibold text-white shadow-[0_18px_40px_rgba(17,16,14,0.35)] hover:bg-ink/85"
           >
             {t.nav.waitlist}
             <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />

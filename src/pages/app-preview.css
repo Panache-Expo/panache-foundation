@@ -1,0 +1,306 @@
+.app-intro {
+  font-variant-numeric: normal;
+  max-width: 1480px;
+  margin: auto;
+}
+.app-launch {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  margin: auto;
+  max-width: 1360px;
+  padding: 0 2%;
+  isolation: isolate;
+}
+.app-pitch {
+  z-index: 1;
+  padding-block: 3rem;
+}
+.app-release {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: hsl(var(--primary));
+  margin-bottom: 1.6rem;
+}
+.app-release::before {
+  content: "";
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+}
+.app-launch h1 {
+  font-size: clamp(46px, 5.65vw, 90px);
+  font-weight: 600;
+  line-height: 1.01;
+  letter-spacing: -0.055em;
+}
+.app-launch h1 span {
+  display: block;
+}
+.app-launch h1 span:nth-child(2) {
+  font:
+    italic 500 1.07em/1.04 "Reckless Neue",
+    serif;
+  color: hsl(var(--primary));
+}
+.app-description {
+  max-width: 29em;
+  margin-top: 1.65rem;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.5;
+  color: #384039;
+}
+.app-actions,
+.app-play {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.app-actions {
+  margin-top: 2rem;
+  gap: 1.6rem;
+  flex-wrap: wrap;
+}
+.app-play {
+  font-weight: 600;
+  min-height: 44px;
+}
+.app-play svg {
+  color: hsl(var(--primary));
+  transition: transform 0.3s;
+}
+.app-play:hover svg {
+  transform: scale(1.22);
+}
+.app-stage {
+  position: relative;
+  height: clamp(520px, min(54vw, 81svh), 820px);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+}
+.app-emblem {
+  position: absolute;
+  width: 102%;
+  max-height: 91%;
+  object-fit: contain;
+  max-width: none;
+  opacity: 0.94;
+  transform: rotate(-12deg);
+  z-index: -1;
+}
+.app-stage::after {
+  content: "";
+  position: absolute;
+  bottom: 5%;
+  width: 48%;
+  height: 7%;
+  background: radial-gradient(ellipse, #1725204f, transparent 68%);
+  filter: blur(9px);
+  z-index: -1;
+}
+.app-stage canvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+}
+.app-screen {
+  position: absolute;
+  height: 79%;
+  width: auto;
+  border-radius: 15% / 7.2%;
+  border: 7px solid #111;
+  box-shadow:
+    0 0 0 3px #858782,
+    6px 2px 0 3px #333,
+    12px 22px 32px #0002;
+  transform: rotate(5deg);
+}
+.app-stage:has(canvas) .app-screen {
+  opacity: 0;
+}
+.feature-photos {
+  display: flex;
+  gap: clamp(10px, 1.2vw, 20px);
+  height: clamp(320px, 30vw, 465px);
+  margin-top: 1.25rem;
+}
+.feature-photos button {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #16251f;
+  transition: flex-grow 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-photos button[aria-pressed="true"] {
+  flex-grow: 1.65;
+}
+.feature-photos img {
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  object-position: center 35%;
+  transition: scale 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.feature-photos button[aria-pressed="true"] img {
+  scale: 1.045;
+}
+.feature-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: clamp(18px, 2vw, 34px);
+  color: white;
+  background: linear-gradient(transparent 32%, #030705e0);
+}
+.feature-caption strong {
+  font:
+    600 clamp(24px, 2.3vw, 38px)/1.1 Matter,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.feature-caption > span {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 0.38s ease,
+    opacity 0.25s ease;
+  opacity: 0;
+  max-width: 26rem;
+}
+.feature-caption > span > span {
+  overflow: hidden;
+  line-height: 1.45;
+}
+.feature-caption > span > span::before {
+  content: "";
+  display: block;
+  height: 0.65rem;
+}
+[aria-pressed="true"] .feature-caption > span {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.app-preview-grid {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.14fr 1fr;
+  gap: clamp(24px, 5vw, 80px);
+  padding-block: clamp(48px, 6vw, 100px) 28px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .app-emblem {
+    animation: app-mark-in 2.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes app-mark-in {
+    from {
+      transform: rotate(-36deg) scale(0.67);
+      opacity: 0;
+    }
+  }
+}
+@media (max-width: 1023px) {
+  .app-actions {
+    gap: 0.9rem;
+  }
+  .app-actions button {
+    font-size: 14px;
+  }
+  .app-launch {
+    padding: 0;
+  }
+  .app-launch h1 {
+    font-size: 5.5vw;
+  }
+  .app-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 700px;
+    margin: auto;
+  }
+  .app-stage {
+    height: min(60vw, 590px);
+  }
+}
+@media (max-width: 767px) {
+  .app-launch {
+    display: block;
+  }
+  .app-pitch {
+    padding: 2.25rem 0 0.25rem;
+  }
+  .app-release {
+    font-size: 0.86rem;
+    margin-bottom: 1rem;
+  }
+  .app-launch h1 {
+    font-size: min(10.55vw, 66px);
+  }
+  .app-description {
+    margin-top: 1rem;
+    font-size: 1rem;
+  }
+  .app-actions {
+    margin-top: 1.25rem;
+  }
+  .app-actions button {
+    padding-inline: 0.85rem;
+  }
+  .app-actions .app-play {
+    padding: 0;
+    gap: 0.4rem;
+  }
+  .app-stage {
+    height: min(108vw, 540px);
+  }
+  .app-emblem {
+    width: min(96%, 430px);
+  }
+  .feature-photos {
+    flex-direction: column;
+    height: clamp(555px, 144vw, 720px);
+  }
+  .feature-photos button[aria-pressed="true"] {
+    flex-grow: 2;
+  }
+  .feature-caption {
+    background: linear-gradient(transparent 5%, #050806d6);
+  }
+}
+@media (max-width: 365px) {
+  .app-actions {
+    gap: 10px;
+  }
+  .app-actions button {
+    font-size: 13px;
+  }
+  .app-actions button:first-child {
+    padding-inline: 12px;
+  }
+  .app-actions button:first-child svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .feature-photos button[aria-pressed="true"] {
+    flex-grow: 1;
+  }
+  .feature-photos img {
+    scale: 1 !important;
+  }
+  .feature-caption > span {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}

@@ -285,7 +285,7 @@ const CYESVotingPage = () => {
               </p>
               <Button
                 type="button"
-                className="mt-5 rounded-[14px] bg-primary text-white hover:bg-primary/92"
+                className="mt-5 rounded-full bg-black text-white hover:bg-ink/85"
                 onClick={() => void refetch()}
               >
                 <RefreshCw className="mr-2 h-4 w-4" />
@@ -402,7 +402,7 @@ const CYESVotingPage = () => {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/cyes/leaderboard">
-              <Button className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92">
+              <Button className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85">
                 <Trophy className="mr-2 h-4 w-4" />
                 View full leaderboard
               </Button>

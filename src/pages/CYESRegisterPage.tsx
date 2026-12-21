@@ -234,7 +234,7 @@ export const CYESRegisterPage = () => {
             <>
               <a
                 href="#cyes-registration-form"
-                className="inline-flex h-12 items-center justify-center rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-primary/92"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-black px-7 font-sans text-sm font-semibold text-white transition-colors hover:bg-ink/85"
               >
                 Start registration
               </a>
@@ -553,7 +553,7 @@ export const CYESRegisterPage = () => {
                 <Button
                   type="submit"
                   disabled={isFinalizingSubmission}
-                  className="h-12 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                  className="h-12 w-full rounded-full bg-black font-sans text-sm font-semibold text-white hover:bg-ink/85"
                 >
                   {isFinalizingSubmission ? (
                     <>

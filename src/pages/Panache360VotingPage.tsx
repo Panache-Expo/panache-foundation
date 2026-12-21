@@ -134,7 +134,7 @@ const CategoryCard = ({
         </div>
         <Button
           asChild
-          className="mt-5 h-11 w-full rounded-[14px] bg-primary font-sans text-sm font-semibold text-white hover:bg-primary/92"
+          className="mt-5 h-11 w-full rounded-full bg-black font-sans text-sm font-semibold text-white hover:bg-ink/85"
         >
           <Link to={getPanache360CategoryVoteUrl(category.slug)}>
             View category
@@ -196,7 +196,7 @@ const Panache360VotingPage = () => {
             <p className="font-sans text-[0.74rem] font-semibold uppercase tracking-[0.24em] text-primary">
               Secure online voting
             </p>
-            <h1 className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
+            <h1 data-rise="" className="mt-4 font-sans text-[clamp(3.2rem,7vw,6rem)] font-semibold leading-[1.06] tracking-[-0.025em] text-ink">
               Panache 360
               <span className="block font-display text-primary">Voting</span>
             </h1>
@@ -210,7 +210,7 @@ const Panache360VotingPage = () => {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Button
                 asChild
-                className="h-12 rounded-[14px] bg-primary px-7 font-sans text-sm font-semibold text-white hover:bg-primary/92"
+                className="h-12 rounded-full bg-black px-7 font-sans text-sm font-semibold text-white hover:bg-ink/85"
               >
                 <a href="#nominees">Choose a category</a>
               </Button>
@@ -264,7 +264,7 @@ const Panache360VotingPage = () => {
               </p>
               <Button
                 type="button"
-                className="mt-4 rounded-[14px] bg-primary text-white hover:bg-primary/92"
+                className="mt-4 rounded-full bg-black text-white hover:bg-ink/85"
                 onClick={() => void refetch()}
               >
                 Retry
@@ -435,7 +435,7 @@ const Panache360VotingPage = () => {
                             </Button>
                             <Button
                               asChild
-                              className="rounded-[14px] bg-primary text-white hover:bg-primary/92"
+                              className="rounded-full bg-black text-white hover:bg-ink/85"
                             >
                               <Link
                                 to={`/panache-expo/panache-360/nominees/${nominee.slug}`}
