@@ -89,7 +89,7 @@
   scroll-margin-top: 120px;
 }
 .summit .passes :is(.pass-labels, article) {
-  grid-row: span 9;
+  grid-row: span var(--pass-rows);
   display: grid;
   grid-template-rows: subgrid;
   gap: 0;

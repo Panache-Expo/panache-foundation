@@ -1,7 +1,7 @@
 export const summit = "ciyes-summit-2027";
 export const prices = {
-  regular: { early: 10000, late: 15000 },
-  vip: { early: 25000, late: 35000 },
+  regular: { early: 10000, late: 25000 },
+  vip: { early: 25000, late: 45000 },
 };
 export const tiers = Object.keys(prices);
 export function available(settings, tier) {
