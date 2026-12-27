@@ -1,3 +1,5 @@
+import { Programme } from "./AgriHackProgramme";
+import { areaTitle, theme } from "./agrihack-content";
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Header } from "@/components/Header";
@@ -174,7 +176,15 @@ export default function AgriHack() {
                 images={[pitch, speaker, panel, summit]}
                 title={
                   <>
-                    AgriHack <em>CIYES 2027</em>
+                    <span className="block text-[clamp(2rem,4vw,4rem)] leading-tight tracking-tight">
+                      {theme.split(": ")[0]}:{" "}
+                      <em>
+                        {t(
+                          theme.split(": ")[1],
+                          "Innover aujourd’hui pour l’agriculture de demain",
+                        )}
+                      </em>
+                    </span>
                   </>
                 }
                 description={t(
@@ -196,7 +206,17 @@ export default function AgriHack() {
                   {t("Register your team", "Inscrire votre équipe")}{" "}
                   <ArrowRight size={20} />
                 </button>
+                <a
+                  className="ml-0 mt-5 block w-fit text-primary underline underline-offset-4"
+                  href="#tracks"
+                >
+                  {t(
+                    "Explore the five thematic areas",
+                    "Découvrir les cinq axes thématiques",
+                  )}
+                </a>
               </ProgrammeHero>
+              <Programme fr={lang === "fr"} start={() => move(1)} />
             </div>
             <div hidden={!step}>
               <div className="nom-flow">
@@ -367,9 +387,9 @@ export default function AgriHack() {
                           <option value="" disabled>
                             {t("Choose a track", "Choisir un thème")}
                           </option>
-                          {tracks.map(([a, b]) => (
+                          {tracks.map(([a], index) => (
                             <option key={a} value={a}>
-                              {t(a, b)}
+                              {areaTitle(index, lang === "fr")}
                             </option>
                           ))}
                         </select>
@@ -408,8 +428,11 @@ export default function AgriHack() {
                                 className="break-words whitespace-pre-wrap"
                                 key={j}
                               >
-                                {i === 2 && j === 0 && lang === "fr"
-                                  ? tracks.find(([a]) => a === v)?.[1]
+                                {i === 2 && j === 0
+                                  ? areaTitle(
+                                      tracks.findIndex(([a]) => a === v),
+                                      lang === "fr",
+                                    )
                                   : v}
                               </p>
                             ))}
