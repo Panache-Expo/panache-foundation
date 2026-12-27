@@ -194,7 +194,7 @@ const CYESPage = () => {
                 </Link>
               </div>
             </div>
-            <div className="summit-collage" aria-hidden="true">
+            <div className="summit-collage">
               {[
                 victor,
                 nana,
@@ -204,9 +204,27 @@ const CYESPage = () => {
                 yannick,
                 nails,
                 sharon,
-              ].map((src, i) => (
-                <img key={i} src={src} alt="" />
-              ))}
+              ].map((src, i) =>
+                src === yannick ? (
+                  <Link
+                    key={i}
+                    to="/panache-expo/blog/yannick-cabrel"
+                    className="pointer-events-auto overflow-hidden focus-visible:outline-primary"
+                  >
+                    <img
+                      src={src}
+                      className="h-full w-full object-cover"
+                      alt={
+                        fr
+                          ? "Lire le portrait de Yannick Cabrel"
+                          : "Read Yannick Cabrel’s story"
+                      }
+                    />
+                  </Link>
+                ) : (
+                  <img key={i} src={src} alt="" />
+                ),
+              )}
             </div>
           </section>
         </div>

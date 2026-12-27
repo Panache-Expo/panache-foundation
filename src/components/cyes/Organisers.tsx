@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 // Keep the sender’s photo order, with the repeated registration portrait shown once.
 const team = [
   [31, "Tony Awah", "Vice President, CIYES", "Vice-président du CIYES"],
@@ -90,18 +92,29 @@ export function Organisers({ lang }: { lang: "en" | "fr" }) {
       >
         {team.map(([photo, name, role, roleFr]) => (
           <figure key={photo}>
-            <div className="aspect-[.94] overflow-hidden rounded-xl bg-raised">
+            <div className="group relative aspect-[.94] overflow-hidden rounded-xl bg-raised">
               <img
                 src={`/ciyes/team/${photo}.webp`}
                 loading="lazy"
                 alt=""
-                className="h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-700 motion-safe:hover:scale-105"
+                className="h-full w-full object-cover object-top motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105"
                 style={
                   photo === 22
                     ? { scale: 1.23, transformOrigin: "50% 6%" }
                     : undefined
                 }
               />
+              {photo === 33 && (
+                <Link
+                  to="/panache-expo/blog/yannick-cabrel"
+                  aria-label={
+                    fr
+                      ? "Lire le portrait de Yannick Cabrel"
+                      : "Read Yannick Cabrel’s story"
+                  }
+                  className="absolute inset-0 rounded-xl focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-primary"
+                />
+              )}
             </div>
             <figcaption className="mt-4">
               <strong className="block text-balance text-base font-semibold leading-tight tracking-tight md:text-xl">
