@@ -47,6 +47,7 @@ export function SummitNav({
         <MoreLinks
           label={t("More", "Plus")}
           links={[
+            ["AgriHack 2027", "/cyes/hackathon"],
             [t("2026 voting", "Votes 2026"), "/cyes/vote"],
             [t("Nominations", "Candidatures"), "/cyes/nominations"],
             [

@@ -1,0 +1,98 @@
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+const base = "https://panache-foundation.org";
+const pages = {
+  "/": ["CIYES app", "public/videos/ciyes-en-poster.jpg"],
+  "/waitlist": ["Join the CIYES waitlist", "public/ciyes/tailor.webp"],
+  "/donate": ["Fund a borehole", "public/videos/borehole-en-poster.jpg"],
+  "/foundation": ["Panache Foundation", "CharityNight.jpg"],
+  "/privacy-policy": ["Privacy policy", "CYES.jpeg"],
+  "/cyes": ["CIYES Summit 2027", "CYES.jpeg"],
+  "/cyes/hackathon": ["AgriHack 2027", "businesscomp.jpeg"],
+  "/cyes/tickets": ["Summit tickets", "CYESCDAwards.jpeg"],
+  "/cyes/pitch-competition": ["Business pitch 2027", "businesscomp.jpeg"],
+  "/cyes/register": ["Summit registration", "speaker1.jpeg"],
+  "/cyes/nominations": ["Nominations 2027", "Award1.jpeg"],
+  "/cyes/vote": ["Awards voting", "award3.jpeg"],
+  "/cyes/leaderboard": ["2026 results", "Award2.jpeg"],
+  "/cyes/contact": ["Contact CIYES", "speaker2.jpeg"],
+  "/cyes/awards": ["Summit passes", "CYESCDAwards.jpeg"],
+  "/cyes/awards-night/2026": ["Awards Night 2026", "Award2.jpeg"],
+  "/panache-expo": ["Panache Expo", "PanachExpo.jpeg"],
+  "/panache-expo/blog/yannick-cabrel": ["Yannick Cabrel", "cabrel1.webp"],
+  "/panache-expo/exhibition-stands": ["Exhibition stands", "PanachExpo.jpeg"],
+  "/panache-expo/charity-night": ["Charity Night", "CharityNight.jpg"],
+  "/panache-expo/nominations": ["Award nominations", "PanacheAwards.jpeg"],
+  "/panache-expo/panache-360": ["Panache 360", "panache360-1.jpeg"],
+  "/panache-expo/panache-360/vote": ["Panache 360 vote", "panache360-1.jpeg"],
+  "/panache-expo/panache-360/leaderboard": [
+    "Panache 360 leaderboard",
+    "panache360-1.jpeg",
+  ],
+  "/panache-expo/panache-360/register": [
+    "Panache 360 register",
+    "panache360-1.jpeg",
+  ],
+  "/panache-expo/panache-fashion-night": ["Runway Show", "FashionNight.jpg"],
+  "/panache-expo/panache-fashion-night/register": [
+    "Runway Show register",
+    "FashionNight.jpg",
+  ],
+  "/panache-expo/miss-panache": ["Miss Panache", "MissPanache.jpeg"],
+  "/panache-expo/miss-panache/vote": ["Miss Panache vote", "MissPanache.jpeg"],
+  "/panache-expo/miss-panache/leaderboard": [
+    "Miss Panache leaderboard",
+    "MissPanache.jpeg",
+  ],
+  "/panache-expo/miss-panache/register": [
+    "Miss Panache register",
+    "MissPanache.jpeg",
+  ],
+  "/panache-expo/panache-dor": ["Panache D’or", "PanacheDorWinners.jpeg"],
+  "/panache-expo/panache-dor/vote": [
+    "Panache D’or vote",
+    "PanacheDorWinners.jpeg",
+  ],
+  "/panache-expo/panache-dor/leaderboard": [
+    "Panache D’or leaderboard",
+    "PanacheDorWinners.jpeg",
+  ],
+  "/panache-expo/panache-dor/tickets": [
+    "Panache D’or tickets",
+    "PanacheDorWinners.jpeg",
+  ],
+  "/panache-expo/workshops": ["Workshops", "BraidingWorkshop.jpeg"],
+  "/panache-expo/contact": ["Contact Panache", "Founder.jpeg"],
+  "/panache-expo/register": ["Registration", "HairStyling.jpg"],
+};
+const template = await readFile("dist/index.html", "utf8");
+await mkdir("dist/share", { recursive: true });
+for (const [path, [title]] of Object.entries(pages)) {
+  const key = path.slice(1).replaceAll("/", "-") || "home";
+  const desc =
+    path === "/cyes/hackathon"
+      ? "Register a team of 4 or 5 for the CIYES agriculture hackathon. 25,000 FCFA per team."
+      : path === "/cyes/tickets"
+        ? "Compare Regular and VIP delegate passes for CIYES Summit 2027."
+        : title + " · Panache Foundation Cameroon";
+  const html = template
+    .replace(/<title>.*?<\/title>/, "<title>" + title + "</title>")
+    .replace(/<meta (property="og:.*?|name="description").*?>/g, "")
+    .replace(
+      "</head>",
+      `
+ <meta name="description" content="${desc}">
+ <meta property="og:title" content="${title}">
+ <meta property="og:description" content="${desc}">
+ <meta property="og:type" content="website">
+ <meta property="og:url" content="${base + path}">
+ <meta property="og:image" content="${base}/cards/${key}.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+ </head>`,
+    );
+  await writeFile(
+    path === "/" ? "dist/index.html" : "dist/share/" + key + ".html",
+    html,
+  );
+}

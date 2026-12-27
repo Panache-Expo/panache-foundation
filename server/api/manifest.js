@@ -1,3 +1,4 @@
+import agrihack from "./agrihack.js";
 import nominations from "./ciyes-nominations.js";
 import ciyesDonations from "./ciyes-donations.js";
 import ciyesWaitlist from "./ciyes-waitlist.js";
@@ -22,6 +23,7 @@ import panacheRevenue from "./panache-revenue-account-ledger.js";
 import sendRegistrationEmail from "./send-registration-email.js";
 
 export const apiHandlers = Object.freeze({
+  agrihack,
   "ciyes-nominations": nominations,
   "ciyes-donations": ciyesDonations,
   "ciyes-waitlist": ciyesWaitlist,

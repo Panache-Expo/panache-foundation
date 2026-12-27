@@ -1,5 +1,12 @@
 // Keep the sender’s photo order, with the repeated registration portrait shown once.
 const team = [
+  [31, "Tony Awah", "Vice President, CIYES", "Vice-président du CIYES"],
+  [
+    32,
+    "Fuh Bless Amabo, Esq.",
+    "Legal Adviser to the Board of Directors",
+    "Conseiller juridique du conseil d’administration",
+  ],
   [
     8,
     "Clotilde Ameck",

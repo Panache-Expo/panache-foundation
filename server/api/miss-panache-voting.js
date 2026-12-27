@@ -2558,6 +2558,7 @@ const handlePost = async (req, res, supabase) => {
   sendJson(res, 400, { message: "Unsupported Miss Panache voting action." });
 };
 
+export { campayRequest, CAMPAY_PAYMENT_OPTIONS, completedProviderStatuses };
 export default async function handler(req, res) {
   try {
     const supabase = getSupabase();
