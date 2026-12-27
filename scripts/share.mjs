@@ -7,7 +7,10 @@ const pages = {
   "/foundation": ["Panache Foundation", "CharityNight.jpg"],
   "/privacy-policy": ["Privacy policy", "CYES.jpeg"],
   "/cyes": ["CIYES Summit 2027", "CYES.jpeg"],
-  "/cyes/hackathon": ["AgriHack 2027", "businesscomp.jpeg"],
+  "/cyes/hackathon": [
+    "AGRIHACK CIYES 2027: Innovating Today for the Agriculture of Tomorrow",
+    "businesscomp.jpeg",
+  ],
   "/cyes/tickets": ["Summit tickets", "CYESCDAwards.jpeg"],
   "/cyes/pitch-competition": ["Business pitch 2027", "businesscomp.jpeg"],
   "/cyes/register": ["Summit registration", "speaker1.jpeg"],
