@@ -58,6 +58,18 @@ const team = [
     "Directeur de la coordination des projets",
   ],
   [
+    33,
+    "Yannick Cabrel",
+    "Director of Creative and Design",
+    "Directeur de la création et du design",
+  ],
+  [
+    34,
+    "Yanki Fabrice",
+    "Graphic Designer, Creative and Design Directorate",
+    "Graphiste, direction de la création et du design",
+  ],
+  [
     30,
     "Britney Fonki",
     "Director of Corporate Communications & Public Relations",
