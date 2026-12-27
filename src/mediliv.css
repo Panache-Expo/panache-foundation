@@ -522,7 +522,7 @@
   inset: 0;
   pointer-events: none;
 }
-.summit-collage img {
+.summit-collage > :is(img, a) {
   position: absolute;
   object-fit: cover;
   border-radius: 1.35cqw;
@@ -562,7 +562,7 @@
   top: 58%;
   transform: rotate(-12deg);
 }
-.summit-collage img:nth-child(6) {
+.summit-collage > a {
   left: 17%;
   top: 67%;
   width: 13%;
@@ -671,7 +671,7 @@
     aspect-ratio: 1.44;
     margin: 20px -4vw 0;
   }
-  .summit-collage img {
+  .summit-collage > :is(img, a) {
     border-radius: 2vw;
   }
   .summit-collage img:nth-child(1) {
@@ -696,7 +696,7 @@
   .summit-collage img:nth-child(5) {
     top: 50%;
   }
-  .summit-collage img:nth-child(6) {
+  .summit-collage > a {
     top: 55%;
     left: 17%;
     width: 20%;
