@@ -18,7 +18,10 @@ const pages = {
   "/cyes/awards": ["Summit passes", "CYESCDAwards.jpeg"],
   "/cyes/awards-night/2026": ["Awards Night 2026", "Award2.jpeg"],
   "/panache-expo": ["Panache Expo", "PanachExpo.jpeg"],
-  "/panache-expo/blog/yannick-cabrel": ["Yannick Cabrel", "cabrel1.webp"],
+  "/panache-expo/blog/yannick-cabrel": [
+    "Meet Yannick Cabrel · Panache Expo",
+    "cabrel0.webp",
+  ],
   "/panache-expo/exhibition-stands": ["Exhibition stands", "PanachExpo.jpeg"],
   "/panache-expo/charity-night": ["Charity Night", "CharityNight.jpg"],
   "/panache-expo/nominations": ["Award nominations", "PanacheAwards.jpeg"],
@@ -68,8 +71,10 @@ const template = await readFile("dist/index.html", "utf8");
 await mkdir("dist/share", { recursive: true });
 for (const [path, [title]] of Object.entries(pages)) {
   const key = path.slice(1).replaceAll("/", "-") || "home";
-  const desc =
-    path === "/cyes/hackathon"
+  const profile = path === "/panache-expo/blog/yannick-cabrel";
+  const desc = profile
+    ? "From CIYES and Panache Expo to Afropulze, meet Cameroonian graphic designer, print specialist and blogger Yannick Cabrel."
+    : path === "/cyes/hackathon"
       ? "Register a team of 4 or 5 for the CIYES agriculture hackathon. 25,000 FCFA per team."
       : path === "/cyes/tickets"
         ? "Compare Regular and VIP delegate passes for CIYES Summit 2027."
@@ -83,9 +88,10 @@ for (const [path, [title]] of Object.entries(pages)) {
  <meta name="description" content="${desc}">
  <meta property="og:title" content="${title}">
  <meta property="og:description" content="${desc}">
- <meta property="og:type" content="website">
+ <meta property="og:type" content="${profile ? "article" : "website"}">
  <meta property="og:url" content="${base + path}">
- <meta property="og:image" content="${base}/cards/${key}.jpg">
+ <meta property="og:image" content="${base}/cards/${key}.jpg${profile ? "?v=2" : ""}">
+ ${profile ? '<meta property="og:image:alt" content="Yannick Cabrel, graphic designer, print specialist and blogger">' : ""}
  <meta property="og:image:width" content="1200">
  <meta property="og:image:height" content="630">
  <meta name="twitter:card" content="summary_large_image">
