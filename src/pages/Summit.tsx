@@ -85,8 +85,8 @@ export function Summit({ archive = false, verify = false }) {
   const ticket = data?.ticket;
   const title = (k) =>
     k === "vip"
-      ? t("VIP Delegate Pass", "Pass VIP")
-      : t("Regular Delegate Pass", "Pass standard");
+      ? t("VIP Ticket", "Pass VIP")
+      : t("Regular Delegate Ticket", "Pass standard");
   const price = (n) =>
     Number(n).toLocaleString(fr ? "fr-FR" : "en-US") + " FCFA";
   const details = t(
@@ -107,32 +107,38 @@ export function Summit({ archive = false, verify = false }) {
   const amount = available(e, selected);
   const benefits = [
     [
-      t("Cultural & Awards Night", "Soirée culturelle et de remise des prix"),
-      t("Not included", "Non incluse"),
-      t("Included", "Incluse"),
+      t("Awards Gala Night", "Gala de remise des prix"),
+      t("Not included", "Non inclus"),
+      t("Included", "Inclus"),
     ],
     [
       t("Entry and seating", "Accueil et places"),
       t("Standard", "Standard"),
       t(
-        "Priority entry, reserved front row",
-        "Entrée prioritaire, premier rang réservé",
+        "Fast-track entry and a reserved seat in the VIP row",
+        "Accès rapide et place réservée dans la rangée VIP",
       ),
     ],
     [
       t("Refreshments", "Rafraîchissements"),
       t("Included", "Inclus"),
-      t("VIP area", "Espace VIP"),
+      t("Complimentary in the VIP area", "Offerts dans l’espace VIP"),
     ],
     [
       t("Certificate of participation", "Attestation de participation"),
       t("Digital", "Numérique"),
       t("Printed", "Imprimée"),
     ],
+    [t("Delegate flyer", "Visuel du délégué"), t("Regular", "Standard"), "VIP"],
     [
-      t("CIYES souvenirs", "Souvenirs CIYES"),
+      t("Conference kit", "Kit de conférence"),
       t("Not included", "Non inclus"),
-      t("Included", "Inclus"),
+      t("Personalised pen and notebook", "Stylo et carnet personnalisés"),
+    ],
+    [
+      t("CIYES souvenir", "Souvenir CIYES"),
+      t("Not included", "Non inclus"),
+      t("Key holder", "Porte-clés"),
     ],
   ];
   const notice = (
@@ -305,8 +311,8 @@ export function Summit({ archive = false, verify = false }) {
               </div>
               <InkText intro>
                 {t(
-                  "Both passes include the Day 3 workshops, Day 4 Summit, access to the delegate community and your official delegate flyer.",
-                  "Les deux pass donnent accès aux ateliers du jour 3, au sommet du jour 4 et à la communauté des délégués. Vous recevrez aussi votre visuel officiel.",
+                  "Both tickets include the Day 3 entrepreneurship workshop and the Day 4 CIYES Summit, with all keynotes and panel discussions.",
+                  "Les deux billets donnent accès à l’atelier d’entrepreneuriat du jour 3 et à toutes les conférences et tables rondes du sommet CIYES du jour 4.",
                 )}
               </InkText>
             </section>
@@ -321,13 +327,21 @@ export function Summit({ archive = false, verify = false }) {
                         "Les inscriptions ne sont pas encore ouvertes",
                       ),
                       closed: t("Registration closed", "Inscriptions closes"),
-                      early: t("Early registration", "Inscription anticipée"),
-                      late: t("Late registration", "Inscription tardive"),
+                      early: t("Early bird", "Tarif anticipé"),
+                      late: t("Late bird", "Tarif tardif"),
                     }[e.phase]
                   }
                 </strong>
               )}
             </div>
+            {e.phase === "early" && (
+              <p className="mb-5 font-medium text-cyes-green">
+                {t(
+                  "Early bird ends in February 2027.",
+                  "Le tarif anticipé prend fin en février 2027.",
+                )}
+              </p>
+            )}
             {error && !selected && (
               <p role="alert">
                 {t(
@@ -336,11 +350,17 @@ export function Summit({ archive = false, verify = false }) {
                 )}
               </p>
             )}
-            <div id="pass-options" className="passes">
+            <div
+              id="pass-options"
+              className="passes"
+              style={
+                { "--pass-rows": benefits.length + 4 } as React.CSSProperties
+              }
+            >
               <div className="pass-labels" aria-hidden="true">
                 <h3>{t("One delegate", "Un délégué")}</h3>
-                <span>{t("Early registration", "Inscription anticipée")}</span>
-                <span>{t("Late registration", "Inscription tardive")}</span>
+                <span>{t("Early bird", "Tarif anticipé")}</span>
+                <span>{t("Late bird", "Tarif tardif")}</span>
                 {benefits.map(([label]) => (
                   <span key={label}>{label}</span>
                 ))}
@@ -358,8 +378,8 @@ export function Summit({ archive = false, verify = false }) {
                       >
                         <small>
                           {phase === "early"
-                            ? t("Early registration", "Inscription anticipée")
-                            : t("Late registration", "Inscription tardive")}
+                            ? t("Early bird", "Tarif anticipé")
+                            : t("Late bird", "Tarif tardif")}
                         </small>
                         <b>{price(prices[k][phase])}</b>
                       </span>
@@ -388,7 +408,9 @@ export function Summit({ archive = false, verify = false }) {
                             });
                           }}
                         >
-                          {t("Choose ", "Choisir ") + title(k)}
+                          {vip
+                            ? t("Choose VIP", "Choisir VIP")
+                            : t("Choose Regular", "Choisir standard")}
                           <ArrowRight size={18} />
                         </button>
                       ) : (
@@ -664,8 +686,9 @@ export function Manager() {
             </div>
             <h2>Sales settings</h2>
             <p>
-              Closing sales stops new orders. Delegates with pending payments
-              can still finish paying at their original price.
+              Switch from early to late manually in February 2027. Closing sales
+              stops new orders. Delegates with pending payments can still finish
+              paying at their original price.
             </p>
             {["event_date", "day4", "venue"].map((k, i) => (
               <label key={k}>
