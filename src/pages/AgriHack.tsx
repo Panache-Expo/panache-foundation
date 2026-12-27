@@ -4,6 +4,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { tracks, fee } from "../../shared/agrihack";
+import { ArrowRight, Check } from "lucide-react";
+import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
+import pitch from "@/assets/businesscomp.jpeg";
+import speaker from "@/assets/speaker2.jpeg";
+import panel from "@/assets/speaker4.jpeg";
+import "./nominations.css";
 import summit from "@/assets/CYES.jpeg";
 
 async function payment(body: object) {
@@ -40,6 +46,42 @@ export default function AgriHack() {
       live = false;
     };
   }, [reg, retry]);
+  const [step, go] = useState(0);
+  const [review, save] = useState<string[][]>([]);
+  const titles = [
+    t("Team lead", "Responsable"),
+    t("Team members", "Membres"),
+    t("Challenge", "Défi"),
+    t("Review and pay", "Vérification et paiement"),
+  ];
+  const instructions = [
+    t(
+      "Who should the organisers contact about your team?",
+      "Qui les organisateurs peuvent-ils contacter pour votre équipe ?",
+    ),
+    t(
+      "You’re the first member. Add three or four teammates by full name.",
+      "Vous comptez déjà dans l’équipe. Ajoutez les noms complets de trois ou quatre personnes.",
+    ),
+    t(
+      "Choose the track that best fits the problem you want to solve.",
+      "Choisissez le thème qui correspond le mieux au problème à résoudre.",
+    ),
+    t(
+      "Check your details before you pay for the whole team.",
+      "Vérifiez les informations avant de payer pour toute l’équipe.",
+    ),
+  ];
+  function move(next: number) {
+    change("");
+    go(next);
+    requestAnimationFrame(() => {
+      window.scrollTo(0, 0);
+      document
+        .querySelector<HTMLElement>(".nom-flow h1")
+        ?.focus({ preventScroll: true });
+    });
+  }
   const control =
     "mt-2 block w-full rounded-xl border border-black/30 bg-white px-4 py-3 font-normal focus:outline-primary";
   const field = (
@@ -56,7 +98,7 @@ export default function AgriHack() {
         type={type}
         name={name}
         maxLength={max}
-        required={required}
+        required={required && (name === "member" ? step === 2 : step === 1)}
         pattern={type === "tel" ? "[+]?[0-9 ]{8,23}" : undefined}
       />
     </label>
@@ -64,32 +106,9 @@ export default function AgriHack() {
   return (
     <>
       <Header onChange={set} />
-      <main
-        lang={lang}
-        className="mx-auto grid max-w-7xl items-start gap-10 px-6 py-12 lg:grid-cols-2 lg:gap-24 lg:py-24"
-      >
-        <section className="lg:sticky lg:top-28">
-          <h1 className="text-6xl font-semibold tracking-tight md:text-8xl">
-            AgriHack{" "}
-            <em className="block font-display text-primary">CIYES 2027</em>
-          </h1>
-          <p className="my-6 max-w-md text-xl">
-            {t(
-              "What would make life easier for farmers? Bring a team of 4 or 5 to tackle one of five challenges. You don’t need a programmer.",
-              "Comment faciliter le travail des agriculteurs ? Relevez l’un des cinq défis en équipe de 4 ou 5. Aucun développeur requis.",
-            )}
-          </p>
-          <p className="border-t py-4 text-xl font-semibold">
-            {price} {t("per team", "par équipe")}
-          </p>
-          <img
-            src={summit}
-            alt=""
-            className="hidden aspect-[2/1] w-full rounded-xl object-cover lg:block"
-          />
-        </section>
+      <main lang={lang} className={reg || step ? "nominations" : ""}>
         {reg ? (
-          <section className="space-y-5" aria-live="polite">
+          <section className="mx-auto max-w-xl space-y-5" aria-live="polite">
             <h2 className="text-3xl">
               {
                 {
@@ -149,136 +168,318 @@ export default function AgriHack() {
             </Link>
           </section>
         ) : (
-          <form
-            className="space-y-5"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const fd = new FormData(e.currentTarget);
-              const members = fd
-                .getAll("member")
-                .map((m) => String(m).trim())
-                .filter(Boolean);
-              if (
-                members.length < 4 ||
-                new Set(members.map((m) => m.toLowerCase())).size !==
-                  members.length
-              )
-                return change("invalid");
-              const id = crypto.randomUUID();
-              change("busy");
-              try {
-                const r = await payment({
-                  ...Object.fromEntries(fd),
-                  members,
-                  id,
-                  action: "start",
-                });
-                history.replaceState(
-                  null,
-                  "",
-                  "/cyes/hackathon?registration=" + id,
-                );
-                location.assign(r.link);
-              } catch (err) {
-                change(
-                  err instanceof Error && err.message === "400"
-                    ? "invalid"
-                    : "error",
-                );
-              }
-            }}
-          >
-            <h2 className="text-3xl font-semibold">
-              {t("Register your team", "Inscrire votre équipe")}
-            </h2>
-            {field("team", t("Team name", "Nom de l’équipe"), "text", 100)}
-            {field(
-              "member",
-              t("Team lead’s full name", "Nom complet du responsable"),
-            )}
-            <div className="grid gap-4 sm:grid-cols-2">
-              {field(
-                "email",
-                t("Lead’s email", "E-mail du responsable"),
-                "email",
-                254,
-              )}
-              {field(
-                "phone",
-                t("Phone with country code", "Téléphone avec indicatif"),
-                "tel",
-                24,
-              )}
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[2, 3, 4, 5].map((i) => (
-                <div key={i}>
-                  {field(
-                    "member",
-                    t("Member ", "Membre ") +
-                      i +
-                      (i === 5 ? t(" (optional)", " (facultatif)") : ""),
-                    "text",
-                    90,
-                    i !== 5,
-                  )}
-                </div>
-              ))}
-            </div>
-            <label className="block">
-              {t("Challenge", "Défi")}
-              <select className={control} name="track" required defaultValue="">
-                <option value="" disabled>
-                  {t("Choose a track", "Choisir un thème")}
-                </option>
-                {tracks.map(([a, b]) => (
-                  <option key={a} value={a}>
-                    {t(a, b)}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="block">
-              {t(
-                "What problem will you tackle, and who faces it?",
-                "Quel problème souhaitez-vous résoudre et pour qui ?",
-              )}
-              <textarea
-                name="idea"
-                className={control}
-                required
-                maxLength={1500}
-                rows={4}
-              />
-            </label>
-            <p>
-              {t(
-                "The organisers will use these details to manage your entry. Registration is complete when CamPay confirms payment.",
-                "L’équipe utilisera ces informations pour gérer votre inscription. Celle-ci sera validée dès confirmation du paiement par CamPay.",
-              )}
-            </p>
-            {status === "invalid" && (
-              <p role="alert">
-                {t(
-                  "Check the contact details and enter 4 or 5 distinct full names.",
-                  "Vérifiez les coordonnées et indiquez 4 ou 5 noms complets distincts.",
+          <>
+            <div hidden={step !== 0}>
+              <ProgrammeHero
+                images={[pitch, speaker, panel, summit]}
+                title={
+                  <>
+                    AgriHack <em>CIYES 2027</em>
+                  </>
+                }
+                description={t(
+                  "What would make life easier for farmers? Choose one of five challenges and build a solution with your team. No programming experience required.",
+                  "Comment faciliter le travail des agriculteurs ? Choisissez l’un des cinq défis et imaginez une solution en équipe. Aucune expérience en programmation requise.",
                 )}
-              </p>
-            )}
-            {status === "error" && (
-              <p role="alert">
-                {t(
-                  "Couldn’t open CamPay. Please try again.",
-                  "Impossible d’ouvrir CamPay. Réessayez.",
-                )}
-              </p>
-            )}
-            <button className="programme-cta" disabled={status === "busy"}>
-              {status === "busy"
-                ? t("Opening CamPay…", "Ouverture de CamPay…")
-                : t("Pay ", "Payer ") + price}
-            </button>
-          </form>
+              >
+                <dl className="mb-6">
+                  <div className="programme-row">
+                    <dt>{t("Team size", "Taille de l’équipe")}</dt>
+                    <dd>{t("4 or 5 people", "4 ou 5 personnes")}</dd>
+                  </div>
+                  <div className="programme-row">
+                    <dt>{t("Fee per team", "Frais par équipe")}</dt>
+                    <dd>{price}</dd>
+                  </div>
+                </dl>
+                <button className="programme-cta" onClick={() => move(1)}>
+                  {t("Register your team", "Inscrire votre équipe")}{" "}
+                  <ArrowRight size={20} />
+                </button>
+              </ProgrammeHero>
+            </div>
+            <div hidden={!step}>
+              <div className="nom-flow">
+                <aside>
+                  <h2>AgriHack 2027</h2>
+                  <div className="flex justify-between gap-2">
+                    {price}
+                    <span className="lg:hidden">
+                      {t("Step", "Étape")} {step} / 4
+                    </span>
+                  </div>
+                  <ol>
+                    {titles.map((title, i) => (
+                      <li
+                        key={i}
+                        data-done={step > i + 1}
+                        aria-current={step === i + 1 ? "step" : undefined}
+                      >
+                        <span>
+                          {step > i + 1 ? <Check size={17} /> : i + 1}
+                        </span>
+                        {title}
+                      </li>
+                    ))}
+                  </ol>
+                  <Link
+                    className="hidden lg:inline underline text-primary"
+                    to="/cyes/contact"
+                  >
+                    {t("Contact the organisers", "Contacter les organisateurs")}
+                  </Link>
+                </aside>
+                <section>
+                  <h1 tabIndex={-1}>{titles[step - 1]}</h1>
+                  <p className="mb-7 mt-3 text-ink/75">
+                    {instructions[step - 1]}
+                  </p>
+                  <form
+                    className="entry-form space-y-5"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const fd = new FormData(e.currentTarget);
+                      const members = fd
+                        .getAll("lead")
+                        .concat(fd.getAll("member"))
+                        .map((m) => String(m).trim())
+                        .filter(Boolean);
+                      if (status === "busy") return;
+                      const value = (key: string) =>
+                        String(fd.get(key) || "").trim();
+                      if (step === 1) {
+                        if (
+                          !value("team") ||
+                          !value("lead") ||
+                          !/^\d{8,15}$/.test(
+                            value("phone").replace(/\D/g, ""),
+                          ) ||
+                          !/^\S+@\S+\.\S+$/.test(value("email"))
+                        )
+                          return change("invalid");
+                        return move(2);
+                      }
+                      if (
+                        members.length < 4 ||
+                        new Set(members.map((m) => m.toLowerCase())).size !==
+                          members.length
+                      )
+                        return change("invalid");
+                      if (step === 2) return move(3);
+                      if (step === 3) {
+                        if (!value("idea")) return change("invalid");
+                        save([
+                          [
+                            value("team"),
+                            members[0],
+                            value("email"),
+                            value("phone"),
+                          ],
+                          members.slice(1),
+                          [value("track"), value("idea")],
+                        ]);
+                        return move(4);
+                      }
+                      const id = crypto.randomUUID();
+                      change("busy");
+                      try {
+                        const r = await payment({
+                          ...Object.fromEntries(fd),
+                          members,
+                          id,
+                          action: "start",
+                        });
+                        history.replaceState(
+                          null,
+                          "",
+                          "/cyes/hackathon?registration=" + id,
+                        );
+                        location.assign(r.link);
+                      } catch (err) {
+                        change(
+                          err instanceof Error && err.message === "400"
+                            ? "invalid"
+                            : "error",
+                        );
+                      }
+                    }}
+                  >
+                    <div hidden={step !== 1} className="space-y-5">
+                      {field(
+                        "team",
+                        t("Team name", "Nom de l’équipe"),
+                        "text",
+                        100,
+                      )}
+                      {field(
+                        "lead",
+                        t(
+                          "Team lead’s full name",
+                          "Nom complet du responsable",
+                        ),
+                      )}
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {field(
+                          "email",
+                          t("Lead’s email", "E-mail du responsable"),
+                          "email",
+                          254,
+                        )}
+                        {field(
+                          "phone",
+                          t(
+                            "Phone with country code",
+                            "Téléphone avec indicatif",
+                          ),
+                          "tel",
+                          24,
+                        )}
+                      </div>
+                    </div>
+                    <div hidden={step !== 2}>
+                      <div className="grid gap-4 sm:grid-cols-2">
+                        {[2, 3, 4, 5].map((i) => (
+                          <div key={i}>
+                            {field(
+                              "member",
+                              t("Member ", "Membre ") +
+                                i +
+                                (i === 5
+                                  ? t(" (optional)", " (facultatif)")
+                                  : ""),
+                              "text",
+                              90,
+                              i !== 5,
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                    <div hidden={step !== 3} className="space-y-5">
+                      <label className="block">
+                        {t("Challenge", "Défi")}
+                        <select
+                          className={control}
+                          name="track"
+                          required={step === 3}
+                          defaultValue=""
+                        >
+                          <option value="" disabled>
+                            {t("Choose a track", "Choisir un thème")}
+                          </option>
+                          {tracks.map(([a, b]) => (
+                            <option key={a} value={a}>
+                              {t(a, b)}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <label className="block">
+                        {t(
+                          "What problem will you tackle, and who faces it?",
+                          "Quel problème souhaitez-vous résoudre et pour qui ?",
+                        )}
+                        <textarea
+                          name="idea"
+                          className={control}
+                          required={step === 3}
+                          maxLength={1500}
+                          rows={4}
+                        />
+                      </label>
+                    </div>
+                    {step === 4 && (
+                      <div className="divide-y border-y">
+                        {review.map((values, i) => (
+                          <div key={i} className="py-4">
+                            <div className="flex justify-between">
+                              <strong>{titles[i]}</strong>
+                              <button
+                                type="button"
+                                disabled={status === "busy"}
+                                className="underline text-primary"
+                                onClick={() => move(i + 1)}
+                              >
+                                {t("Edit", "Modifier")}
+                              </button>
+                            </div>
+                            {values.map((v, j) => (
+                              <p
+                                className="break-words whitespace-pre-wrap"
+                                key={j}
+                              >
+                                {i === 2 && j === 0 && lang === "fr"
+                                  ? tracks.find(([a]) => a === v)?.[1]
+                                  : v}
+                              </p>
+                            ))}
+                          </div>
+                        ))}
+                        <p className="py-4 font-semibold flex justify-between">
+                          {t("Team total", "Total pour l’équipe")}{" "}
+                          <span>{price}</span>
+                        </p>
+                      </div>
+                    )}
+                    {step === 4 && (
+                      <p>
+                        {t(
+                          "The organisers will use these details to manage your entry. Registration is complete when CamPay confirms payment.",
+                          "L’équipe utilisera ces informations pour gérer votre inscription. Celle-ci sera validée dès confirmation du paiement par CamPay.",
+                        )}
+                      </p>
+                    )}
+                    {status === "invalid" && (
+                      <p role="alert">
+                        {step === 1
+                          ? t(
+                              "Check the team name, lead’s name, email and phone number (8–15 digits).",
+                              "Vérifiez le nom de l’équipe, le responsable, l’e-mail et le téléphone (8 à 15 chiffres).",
+                            )
+                          : step === 3
+                            ? t(
+                                "Describe the problem.",
+                                "Décrivez le problème.",
+                              )
+                            : t(
+                                "Check the contact details and enter 4 or 5 distinct full names.",
+                                "Vérifiez les coordonnées et indiquez 4 ou 5 noms complets distincts.",
+                              )}
+                      </p>
+                    )}
+                    {status === "error" && (
+                      <p role="alert">
+                        {t(
+                          "Couldn’t open CamPay. Please try again.",
+                          "Impossible d’ouvrir CamPay. Réessayez.",
+                        )}
+                      </p>
+                    )}
+                    <div className="flex flex-wrap justify-between items-center gap-3">
+                      <button
+                        type="button"
+                        className="py-3 underline"
+                        disabled={status === "busy"}
+                        onClick={() => move(step - 1)}
+                      >
+                        {t("Back", "Retour")}
+                      </button>
+                      <button
+                        className="programme-cta"
+                        disabled={status === "busy"}
+                      >
+                        {step < 4
+                          ? t("Continue", "Continuer")
+                          : status === "busy"
+                            ? t("Opening CamPay…", "Ouverture de CamPay…")
+                            : t("Pay ", "Payer ") + price}
+                      </button>
+                    </div>
+                  </form>
+                </section>
+              </div>
+            </div>
+          </>
         )}
       </main>
       <Footer variant="cyes" />
