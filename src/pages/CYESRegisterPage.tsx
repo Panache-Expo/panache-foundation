@@ -25,6 +25,7 @@ export function CYESRegisterPage() {
           <Link className="programme-cta" to="/cyes/tickets">
             Compare 2027 passes <ArrowRight size={20} />
           </Link>
+          <Link className="programme-row mt-9" to="/cyes/hackathon">Register a team for AgriHack 2027 <ArrowRight /></Link>
           <a className="programme-row mt-9" href={CYES_WHATSAPP_CHANNEL_URL}>
             <div>
               Just want updates?

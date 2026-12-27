@@ -11,6 +11,7 @@ import DonatePage from "./pages/DonatePage";
 import DonateThankYouPage from "./pages/DonateThankYouPage";
 import PanacheExpoPage from "./pages/PanacheExpoPage";
 import CYESPage from "./pages/CYESPage";
+import AgriHack from "./pages/AgriHack";
 import { Summit, Manager } from "./pages/Summit";
 import { Navigate } from "react-router-dom";
 import Yannick from "./pages/Yannick";
@@ -207,6 +208,7 @@ const App = () => (
               <Route path="/cyes/contestants/:slug/access-pass" element={<CYESContestantVotesPage />} />
               <Route path="/cyes/contestants/:slug/access-pass/*" element={<CYESContestantVotesPage />} />
               <Route path="/cyes/register" element={<CYESRegisterPage />} />
+              <Route path="/cyes/hackathon" element={<AgriHack />} />
               <Route path="/cyes/pitch-competition" element={<CYESPitchCompetitionPage />} />
               <Route path="/cyes/tickets" element={<Summit />} />
               <Route path="/cyes/tickets/summit/verify" element={<Summit verify />} />
