@@ -1265,6 +1265,27 @@ a.programme-row:hover {
   }
 }
 
+.agrihack .programme-hero {
+  min-height: 0;
+  padding-block: 36px;
+  font-variant-numeric: normal;
+}
+.agrihack .programme-hero .programme-copy {
+  font-size: 20px;
+  line-height: 1.35;
+  margin: 21px 0 24px;
+}
+@media (max-width: 899px) {
+  .agrihack .programme-hero {
+    padding-top: 24px;
+    gap: 24px;
+  }
+  .agrihack .programme-hero .programme-copy {
+    font-size: 17px;
+    margin: 16px 0 20px;
+  }
+}
+
 .entry-form :is(input, textarea, button[role="combobox"]) {
   border: 1px solid #978f99;
   border-radius: 9px;

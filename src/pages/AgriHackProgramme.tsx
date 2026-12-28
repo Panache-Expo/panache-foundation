@@ -83,8 +83,8 @@ export function Programme({ fr, start }: { fr: boolean; start: () => void }) {
             [
               t("After the presentations", "Après les présentations"),
               t(
-                "The jury selects three winning teams to share the cash prize pool. All teams receive participation certificates. Selected teams may receive further mentoring or support for field trials.",
-                "Le jury désigne les trois équipes qui se partageront la dotation. Chaque équipe recevra une attestation de participation. Certaines pourront bénéficier d’un accompagnement ou d’essais sur le terrain.",
+                "The jury selects the winners. All teams receive participation certificates. Selected teams may receive further mentoring or support for field trials.",
+                "Le jury désigne les lauréats. Chaque équipe recevra une attestation de participation. Certaines pourront bénéficier d’un accompagnement ou d’essais sur le terrain.",
               ),
             ],
           ].map(([title, copy]) => (

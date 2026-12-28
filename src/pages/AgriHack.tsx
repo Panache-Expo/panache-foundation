@@ -171,14 +171,14 @@ export default function AgriHack() {
           </section>
         ) : (
           <>
-            <div hidden={step !== 0}>
+            <div className="agrihack" hidden={step !== 0}>
               <ProgrammeHero
                 images={[pitch, speaker, panel, summit]}
                 title={
                   <>
-                    <span className="block text-[clamp(2rem,4vw,4rem)] leading-tight tracking-tight">
+                    <span className="block text-pretty text-[31px] leading-[1.06] tracking-tight min-[900px]:text-[clamp(32px,3.6vw,54px)]">
                       {theme.split(": ")[0]}:{" "}
-                      <em>
+                      <em className="mt-1.5 block">
                         {t(
                           theme.split(": ")[1],
                           "Innover aujourd’hui pour l’agriculture de demain",
@@ -192,39 +192,55 @@ export default function AgriHack() {
                   "Relevez l’un des cinq défis pour faciliter le travail des agriculteurs. Pas besoin de savoir coder.",
                 )}
               >
-                <p className="border-y border-primary/30 py-6 text-primary [container-type:inline-size]">
-                  <strong className="block whitespace-nowrap text-[min(14cqw,6rem)] font-semibold leading-none tracking-[-0.04em]">
+                <p className="relative isolate overflow-hidden rounded-[15px] bg-[#084b32] px-[5%] py-[5.5%] text-[#fffef2] [container-type:inline-size]">
+                  <svg
+                    aria-hidden="true"
+                    className="absolute inset-0 -z-10 h-full w-full"
+                    viewBox="0 0 600 200"
+                    preserveAspectRatio="none"
+                    fill="none"
+                    stroke="#a5daa3"
+                    strokeWidth="1.3"
+                  >
+                    <g opacity=".32">
+                      {Array.from({ length: 38 }, (_, i) => (
+                        <path key={i} d={`M ${120 + 14 * i} 230 Q ${280 + 12 * i} ${154 - 3 * i} 650 ${95 - 6 * i}`} />
+                      ))}
+                    </g>
+                    <g opacity=".22">
+                      {Array.from({ length: 20 }, (_, i) => (
+                        <path key={i} d={`M -10 ${78 + 7 * i} Q 190 ${174 + 2 * i} 350 ${165 + 6 * i} T 630 ${240 + 4 * i}`} />
+                      ))}
+                    </g>
+                  </svg>
+                  <span className="mb-3 block text-[18px] font-medium leading-[1.1] tracking-[-0.022em] min-[900px]:text-[4.9cqw]">
+                    {t("Prize pool", "Dotation totale")}
+                  </span>
+                  <strong className="block whitespace-nowrap text-[13.4cqw] font-semibold leading-[0.98] tracking-[-0.045em]">
                     {t("1,000,000", "1 000 000")}{" "}
-                    <span className="font-display text-[0.55em] font-normal italic tracking-tight">
+                    <span className="font-display text-[6cqw] font-medium italic leading-none tracking-[-0.035em]">
                       FCFA
                     </span>
                   </strong>
-                  <span className="mt-2 block text-balance text-lg font-medium leading-tight sm:text-xl">
-                    {t(
-                      "in cash prizes shared by the top three teams",
-                      "à partager entre les trois équipes gagnantes",
-                    )}
-                  </span>
                 </p>
-                <p className="my-5 flex flex-wrap gap-x-5 gap-y-1 text-lg">
-                  <span>{t("Teams of 4 or 5", "Équipes de 4 ou 5")}</span>
-                  <span>
+                <p className="my-[17px] min-[900px]:my-[22px] min-[900px]:text-[17px]">
+                  {t("Teams of 4 or 5", "Équipes de 4 ou 5")}{" · "}
+                  <span className="whitespace-nowrap">
                     {price} {t("per team", "par équipe")}
                   </span>
                 </p>
-                <button className="programme-cta" onClick={() => move(1)}>
-                  {t("Register your team", "Inscrire votre équipe")}{" "}
-                  <ArrowRight size={20} />
-                </button>
-                <a
-                  className="ml-0 mt-5 block w-fit text-primary underline underline-offset-4"
-                  href="#tracks"
-                >
-                  {t(
-                    "Explore the five thematic areas",
-                    "Découvrir les cinq axes thématiques",
-                  )}
-                </a>
+                <div className="flex flex-col flex-wrap items-start gap-x-[21px] gap-y-[15px] min-[900px]:flex-row min-[900px]:items-center">
+                  <button className="programme-cta" onClick={() => move(1)}>
+                    {t("Register your team", "Inscrire votre équipe")}{" "}
+                    <ArrowRight size={20} />
+                  </button>
+                  <a className="text-primary underline underline-offset-4 max-[899px]:text-[15px]" href="#tracks">
+                    {t(
+                      "Explore the five thematic areas",
+                      "Découvrir les cinq axes thématiques",
+                    )}
+                  </a>
+                </div>
               </ProgrammeHero>
               <Programme fr={lang === "fr"} start={() => move(1)} />
             </div>
