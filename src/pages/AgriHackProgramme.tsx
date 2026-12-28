@@ -81,10 +81,10 @@ export function Programme({ fr, start }: { fr: boolean; start: () => void }) {
               ),
             ],
             [
-              t("Proposed prizes", "Prix proposés"),
+              t("After the presentations", "Après les présentations"),
               t(
-                "The proposed awards are 500,000 FCFA for first place, 300,000 for second and 200,000 for third. The amounts await confirmation. All teams receive participation certificates. Selected teams may receive further mentoring or support for field trials.",
-                "Les montants envisagés restent à confirmer. Le premier prix serait de 500 000 FCFA, le deuxième de 300 000 et le troisième de 200 000. Chaque équipe recevra une attestation de participation. Certaines pourront bénéficier d’un accompagnement ou d’essais sur le terrain.",
+                "The jury selects three winning teams to share the cash prize pool. All teams receive participation certificates. Selected teams may receive further mentoring or support for field trials.",
+                "Le jury désigne les trois équipes qui se partageront la dotation. Chaque équipe recevra une attestation de participation. Certaines pourront bénéficier d’un accompagnement ou d’essais sur le terrain.",
               ),
             ],
           ].map(([title, copy]) => (

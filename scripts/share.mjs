@@ -78,7 +78,7 @@ for (const [path, [title]] of Object.entries(pages)) {
   const desc = profile
     ? "From CIYES and Panache Expo to Afropulze, meet Cameroonian graphic designer, print specialist and blogger Yannick Cabrel."
     : path === "/cyes/hackathon"
-      ? "Register a team of 4 or 5 for the CIYES agriculture hackathon. 25,000 FCFA per team."
+      ? "The top three teams will share 1,000,000 FCFA in cash prizes. Register a team of 4 or 5 for AgriHack CIYES 2027."
       : path === "/cyes/tickets"
         ? "Compare Regular and VIP delegate passes for CIYES Summit 2027."
         : title + " · Panache Foundation Cameroon";
