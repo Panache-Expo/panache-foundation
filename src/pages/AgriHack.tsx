@@ -188,20 +188,30 @@ export default function AgriHack() {
                   </>
                 }
                 description={t(
-                  "What would make life easier for farmers? Choose one of five challenges and build a solution with your team. No programming experience required.",
-                  "Comment faciliter le travail des agriculteurs ? Choisissez l’un des cinq défis et imaginez une solution en équipe. Aucune expérience en programmation requise.",
+                  "Choose one of five challenges and build a solution for farmers. No coding experience required.",
+                  "Relevez l’un des cinq défis pour faciliter le travail des agriculteurs. Pas besoin de savoir coder.",
                 )}
               >
-                <dl className="mb-6">
-                  <div className="programme-row">
-                    <dt>{t("Team size", "Taille de l’équipe")}</dt>
-                    <dd>{t("4 or 5 people", "4 ou 5 personnes")}</dd>
-                  </div>
-                  <div className="programme-row">
-                    <dt>{t("Fee per team", "Frais par équipe")}</dt>
-                    <dd>{price}</dd>
-                  </div>
-                </dl>
+                <p className="border-y border-primary/30 py-6 text-primary [container-type:inline-size]">
+                  <strong className="block whitespace-nowrap text-[min(14cqw,6rem)] font-semibold leading-none tracking-[-0.04em]">
+                    {t("1,000,000", "1 000 000")}{" "}
+                    <span className="font-display text-[0.55em] font-normal italic tracking-tight">
+                      FCFA
+                    </span>
+                  </strong>
+                  <span className="mt-2 block text-balance text-lg font-medium leading-tight sm:text-xl">
+                    {t(
+                      "in cash prizes shared by the top three teams",
+                      "à partager entre les trois équipes gagnantes",
+                    )}
+                  </span>
+                </p>
+                <p className="my-5 flex flex-wrap gap-x-5 gap-y-1 text-lg">
+                  <span>{t("Teams of 4 or 5", "Équipes de 4 ou 5")}</span>
+                  <span>
+                    {price} {t("per team", "par équipe")}
+                  </span>
+                </p>
                 <button className="programme-cta" onClick={() => move(1)}>
                   {t("Register your team", "Inscrire votre équipe")}{" "}
                   <ArrowRight size={20} />
