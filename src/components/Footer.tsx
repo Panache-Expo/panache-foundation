@@ -154,10 +154,10 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/78 px-5 py-3 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
                 <MessageCircle className="h-4 w-4 text-[#25D366]" />
-                Register via WhatsApp
+                Get help on WhatsApp
               </a>
               <p className=" font-sans text-sm leading-relaxed text-ink/62">
-                WhatsApp bot for Panache and CYES registration and support:
+                Panache and CIYES registration support
                 <span className="block font-semibold text-ink">
                   {PANACHE_SUPPORT_WHATSAPP_NUMBER}
                 </span>

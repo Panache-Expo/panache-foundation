@@ -1,4 +1,5 @@
-import { summit, tiers, dayOf } from "../../shared/summit.js";
+import { summit, summitLocation, tiers, dayOf } from "../../shared/summit.js";
+import { supportNumber } from "../../shared/support.js";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 export function requireValid(ok, message, statusCode = 409) {
@@ -99,7 +100,8 @@ export async function documentFor(
     title,
     ticket.buyer_name,
     ticket.ticket_code,
-    event.venue || (fr ? "Lieu à confirmer" : "Venue to be confirmed"),
+    event.venue || summitLocation[fr ? "fr" : "en"] +
+      (fr ? " · Lieu à confirmer" : " · Venue to be confirmed"),
     (fr ? "Jour 3 · Ateliers" : "Day 3 · Workshops") +
       "   " +
       (event.event_date || (fr ? "Date à confirmer" : "Date to be confirmed")),
@@ -113,7 +115,7 @@ export async function documentFor(
     fr
       ? "Panache enverra votre visuel et l’invitation à la communauté séparément."
       : "Panache will send your flyer and community invitation separately.",
-    "WhatsApp +237 674 230 406",
+    `WhatsApp ${supportNumber}`,
   ];
   const qr = await QRCode.toBuffer(url, { width: 480 });
   const doc = new PDFDocument({ size: [420, 740], margin: 28 });

@@ -1,8 +1,10 @@
+import { supportNumber } from "../../shared/support";
+
 export type RegistrationPostSubmitAction = "redirect_payment" | "redirect_whatsapp";
 export type RegistrationPaymentMode = "paid" | "free";
 
-export const PANACHE_SUPPORT_WHATSAPP_NUMBER = "+237674230406";
-export const PANACHE_SUPPORT_WHATSAPP_HREF = "https://wa.me/237674230406";
+export const PANACHE_SUPPORT_WHATSAPP_NUMBER = supportNumber;
+export const PANACHE_SUPPORT_WHATSAPP_HREF = `https://wa.me/${supportNumber.slice(1)}`;
 
 export const PANACHE_PARTICIPANT_WHATSAPP_GROUP_URL =
   import.meta.env.VITE_PARTICIPANT_WHATSAPP_GROUP_URL ||

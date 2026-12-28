@@ -9,7 +9,7 @@ import {
 } from "@/lib/registration-links";
 
 const PANACHE_AGENT_WHATSAPP_HREF = `${PANACHE_SUPPORT_WHATSAPP_HREF}?text=${encodeURIComponent(
-  "Hi Panache, I need help from the WhatsApp agent."
+  "Hi Panache, I need some help."
 )}`;
 const DASHBOARD_ACCESS_KEY_STORAGE = "panache-dashboard-access-key";
 const RANKINGS_EMAIL_API_URL =
@@ -100,8 +100,8 @@ export const DeveloperContactCta = () => {
       href={PANACHE_AGENT_WHATSAPP_HREF}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Chat with the Panache WhatsApp agent at ${PANACHE_SUPPORT_WHATSAPP_NUMBER}`}
-      title={`WhatsApp agent ${PANACHE_SUPPORT_WHATSAPP_NUMBER}`}
+      aria-label={`Contact Panache support on WhatsApp at ${PANACHE_SUPPORT_WHATSAPP_NUMBER}`}
+      title={`WhatsApp support ${PANACHE_SUPPORT_WHATSAPP_NUMBER}`}
       onClick={() =>
         trackEvent("panache_agent_whatsapp_clicked", {
           placement: "floating_cta",

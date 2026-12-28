@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { PANACHE_SUPPORT_WHATSAPP_HREF, PANACHE_SUPPORT_WHATSAPP_NUMBER } from "@/lib/registration-links";
 
 export const Contact = () => {
   return (
@@ -27,7 +28,7 @@ export const Contact = () => {
               <span className="text-2xl">📱</span>
             </div>
             <h3 className="font-semibold text-primary-foreground mb-2">WhatsApp Us</h3>
-            <p className="text-primary-foreground/80 text-sm">+237 674 230 406</p>
+            <a href={PANACHE_SUPPORT_WHATSAPP_HREF} className="text-primary-foreground/80 text-sm">{PANACHE_SUPPORT_WHATSAPP_NUMBER}</a>
           </div>
           
           <div className="text-center">

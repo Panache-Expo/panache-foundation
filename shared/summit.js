@@ -1,4 +1,8 @@
 export const summit = "ciyes-summit-2027";
+export const summitLocation = {
+  en: "Douala, Cameroon · April 2027",
+  fr: "Douala, Cameroun · Avril 2027",
+};
 export const prices = {
   regular: { early: 10000, late: 25000 },
   vip: { early: 25000, late: 45000 },
