@@ -1,6 +1,7 @@
 // Text for the CIYES community project donation pages (/donate, /donate/thank-you) and the
 // site navbar. English and French; the French uses the formal "vous" throughout.
 import type { CiyesLang } from "@/lib/ciyes-home-content";
+import { supportNumber } from "../../shared/support";
 
 export const CIYES_DONATE_CAMPAIGN = "borehole-2027";
 export const CIYES_DONATE_URL = "https://panache-foundation.org/donate";
@@ -9,8 +10,7 @@ export const CIYES_DONATE_MAX_XAF = 2_000_000;
 export const CIYES_DONATE_AMOUNTS = [1000, 2500, 5000, 10000, 25000] as const;
 export const CIYES_SPONSOR_EMAIL = "info.ciyesawards@gmail.com";
 export const CIYES_SPONSOR_PHONES = [
-  { label: "+237 6 58 11 91 67", tel: "+237658119167" },
-  { label: "+237 6 73 59 49 31", tel: "+237673594931" },
+  { label: supportNumber, tel: supportNumber },
 ] as const;
 
 // Amounts in the CFA franc: "XAF" in English (as on the homepage), "FCFA" in French.

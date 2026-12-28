@@ -3,9 +3,10 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
+import { PANACHE_SUPPORT_WHATSAPP_HREF } from "@/lib/registration-links";
 import { Header } from "@/components/Header";
 import photo from "@/assets/CYES.jpeg";
-import { tiers, prices, summit, available } from "../../shared/summit";
+import { tiers, prices, summit, summitLocation, available } from "../../shared/summit";
 import "./summit.css";
 
 async function api(body?, key = "") {
@@ -93,6 +94,14 @@ export function Summit({ archive = false, verify = false }) {
     "Panache will send your delegate flyer and community invitation separately.",
     "Panache vous enverra votre visuel et votre invitation à la communauté séparément.",
   );
+  const provisional = (
+    <>
+      {summitLocation[lang]}
+      <small className="block font-normal">
+        {t("Exact dates and venue to be confirmed.", "Dates précises et lieu à confirmer.")}
+      </small>
+    </>
+  );
   const dates = e.event_date
     ? [e.event_date, e.day4]
         .map((d) =>
@@ -103,7 +112,7 @@ export function Summit({ archive = false, verify = false }) {
         .join(" / ") +
       " · " +
       e.venue
-    : t("Dates and venue to be confirmed", "Dates et lieu à confirmer");
+    : provisional;
   const amount = available(e, selected);
   const benefits = [
     [
@@ -237,10 +246,7 @@ export function Summit({ archive = false, verify = false }) {
                 <p>
                   {ticket.event.event_date
                     ? ticket.event.event_date_label + " · " + ticket.event.venue
-                    : t(
-                        "Dates and venue to be confirmed",
-                        "Dates et lieu à confirmer",
-                      )}
+                    : provisional}
                 </p>
                 <img
                   width="210"
@@ -577,7 +583,7 @@ export function Summit({ archive = false, verify = false }) {
           </>
         )}
         <footer>
-          <a className="mr-6" href="https://wa.me/237674230406">
+          <a className="mr-6" href={PANACHE_SUPPORT_WHATSAPP_HREF}>
             WhatsApp
           </a>
           <Link to="/cyes/contact">

@@ -1,4 +1,5 @@
 import { InkText } from "@/components/InkText";
+import { summitLocation } from "../../shared/summit";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
@@ -9,7 +10,7 @@ import { SponsorsMarquee } from "@/components/SponsorsMarquee";
 import { Button } from "@/components/ui/button";
 import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
 import victor from "@/assets/victor.png";
-import sharon from "@/assets/sharon.jpeg";
+import summitSpeaker from "@/assets/speaker3.jpeg";
 import speaker from "@/assets/speaker5.jpeg";
 import nana from "@/assets/nana.jpeg";
 import yannick from "@/assets/yannick.jpeg";
@@ -171,6 +172,9 @@ const CYESPage = () => {
         <div className="bg-[#fcfcf9]">
           <section className="summit-poster">
             <div className="invitation">
+              <strong className="font-medium text-[#11643c]">
+                {summitLocation[lang]}
+              </strong>
               <h1>
                 Cameroon Youth
                 <br />
@@ -203,7 +207,7 @@ const CYESPage = () => {
                 speaker,
                 yannick,
                 nails,
-                sharon,
+                summitSpeaker,
               ].map((src, i) =>
                 src === yannick ? (
                   <Link
@@ -247,9 +251,7 @@ const CYESPage = () => {
             to="/cyes/awards-night/2026"
             className="mt-4 inline-block underline underline-offset-4"
           >
-            {fr
-              ? "Soirée de remise des prix 2026 · Buéa"
-              : "2026 Awards Night · Buea"}
+            {fr ? "Soirée de remise des prix 2026" : "2026 Awards Night"}
           </Link>
         </section>
         <section className="mt-16 w-full px-2 md:px-6">

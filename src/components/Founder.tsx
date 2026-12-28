@@ -11,7 +11,7 @@ import tony from "@/assets/tony.jpeg";
 import ramiims from "@/assets/ramiims.jpg";
 import akwo from "@/assets/akwo.jpeg";
 import prince from "@/assets/prince.jpeg";
-import sharon from "@/assets/sharon.jpeg";
+import enobiInitials from "@/assets/enobi-initials.svg";
 import yannick from "@/assets/yannick.jpeg";
 import victor from "@/assets/victor.png";
 import nana from "@/assets/nana.jpeg";
@@ -45,7 +45,7 @@ const teamMembers = [
     name: "Sharon Enobi",
     title: "Event Planner",
     organization: "Panache Expo",
-    photo: sharon,
+    photo: enobiInitials,
   },
   {
     name: "Tegueboug Yannick Cabrel",

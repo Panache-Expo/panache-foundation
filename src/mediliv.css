@@ -633,6 +633,14 @@
 .editorial-form .web-pill {
   font-weight: 400;
 }
+@media (min-width: 781px) and (max-width: 1160px) {
+  .summit-poster h1 {
+    margin-block: 0.75cqw 1.5cqw;
+  }
+  .summit-poster .actions {
+    margin-top: 1.5cqw;
+  }
+}
 @media (max-width: 1050px) {
   .summit-poster p {
     font-size: 1.82cqw;

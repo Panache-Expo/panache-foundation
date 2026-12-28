@@ -20,7 +20,7 @@ export function CYESRegisterPage() {
               Summit <em>registration</em>
             </>
           }
-          description="Registration for July 2026 has ended. To attend the 2027 Summit, choose a delegate pass."
+          description="Join us in Douala in April 2027. Choose a delegate pass for the CIYES Summit."
         >
           <Link className="programme-cta" to="/cyes/tickets">
             Compare 2027 passes <ArrowRight size={20} />

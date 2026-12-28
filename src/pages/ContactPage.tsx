@@ -1,4 +1,5 @@
 import { InkText } from "@/components/InkText";
+import { summitLocation } from "../../shared/summit";
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Header } from "@/components/Header";
@@ -63,7 +64,7 @@ export const ContactPage = () => {
               : "Ask our team about the Expo, registration or the Panache D’or Awards."}
           </InkText>
           <address className="not-italic flex flex-col items-start gap-3 border-t pt-6 text-base break-all">
-            <span>{t("Buea, Cameroon", "Buéa, Cameroun")}</span>
+            <span>{cyes ? summitLocation[lang] : "Buea, Cameroon"}</span>
             <a className="underline" href={"mailto:" + email}>
               {email}
             </a>
