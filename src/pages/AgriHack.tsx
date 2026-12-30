@@ -8,9 +8,9 @@ import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { tracks, fee } from "../../shared/agrihack";
 import { ArrowRight, Check } from "lucide-react";
 import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
-import pitch from "@/assets/businesscomp.jpeg";
+import produce from "@/assets/ciyes/produce.webp";
 import speaker from "@/assets/speaker2.jpeg";
-import panel from "@/assets/speaker4.jpeg";
+import display from "@/assets/ciyes/display.webp";
 import "./nominations.css";
 import summit from "@/assets/CYES.jpeg";
 
@@ -173,7 +173,7 @@ export default function AgriHack() {
           <>
             <div className="agrihack" hidden={step !== 0}>
               <ProgrammeHero
-                images={[pitch, speaker, panel, summit]}
+                images={[produce, speaker, display, summit]}
                 title={
                   <>
                     <span className="block text-pretty text-[31px] leading-[1.06] tracking-tight min-[900px]:text-[clamp(32px,3.6vw,54px)]">

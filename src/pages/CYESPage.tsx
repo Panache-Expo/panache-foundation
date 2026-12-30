@@ -14,9 +14,9 @@ import summitSpeaker from "@/assets/speaker3.jpeg";
 import speaker from "@/assets/speaker5.jpeg";
 import nana from "@/assets/nana.jpeg";
 import yannick from "@/assets/yannick.jpeg";
-import makeup from "@/assets/mediliv/Makeup.webp";
-import lash from "@/assets/mediliv/Lash.webp";
-import nails from "@/assets/mediliv/NailArt.webp";
+import artist from "@/assets/ciyes/artist.webp";
+import produce from "@/assets/ciyes/produce.webp";
+import exhibitor from "@/assets/ciyes/exhibitor.webp";
 import bulb from "@/assets/mediliv/bulb.svg";
 import sound from "@/assets/mediliv/sound.svg";
 import people from "@/assets/mediliv/people.svg";
@@ -25,8 +25,8 @@ import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import keynote from "@/assets/speaker1.jpeg";
-import conversation from "@/assets/CYES.jpeg";
-import workshop from "@/assets/BraidingWorkshop.jpeg";
+import conversation from "@/assets/ciyes/conversation.webp";
+import workshop from "@/assets/ciyes/demo.webp";
 import awards from "@/assets/CYESCDAwards.jpeg";
 import stageLeft from "@/assets/speaker2.jpeg";
 import stageRight from "@/assets/speaker4.jpeg";
@@ -206,11 +206,11 @@ const CYESPage = () => {
               {[
                 victor,
                 nana,
-                makeup,
-                lash,
+                artist,
+                produce,
                 speaker,
                 yannick,
-                nails,
+                exhibitor,
                 summitSpeaker,
               ].map((src, i) =>
                 src === yannick ? (

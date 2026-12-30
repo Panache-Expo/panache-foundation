@@ -5,9 +5,9 @@ import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import cyesEvent from "@/assets/CYES.jpeg";
-import speaker1 from "@/assets/speaker1.jpeg";
-import speaker2 from "@/assets/speaker2.jpeg";
-import speaker3 from "@/assets/speaker3.jpeg";
+import visitor from "@/assets/ciyes/visitor.webp";
+import speaker from "@/assets/speaker1.jpeg";
+import artist from "@/assets/ciyes/artist.webp";
 import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 export function CYESRegisterPage() {
@@ -18,7 +18,7 @@ export function CYESRegisterPage() {
       <Header onChange={set} />
       <main>
         <ProgrammeHero
-          images={[speaker1, speaker2, speaker3, cyesEvent]}
+          images={[artist, speaker, cyesEvent, visitor]}
           title={
             <>
               {t("Summit", "Inscriptions")}{" "}

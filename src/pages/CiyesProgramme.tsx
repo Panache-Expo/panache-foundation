@@ -3,7 +3,11 @@ import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { ProgrammeGuide } from "./ProgrammeGuide";
-import audience from "@/assets/mediliv/expo.webp";
+import visitor from "@/assets/ciyes/visitor.webp";
+import artist from "@/assets/ciyes/artist.webp";
+import exhibitor from "@/assets/ciyes/exhibitor.webp";
+import produce from "@/assets/ciyes/produce.webp";
+import conversation from "@/assets/ciyes/conversation.webp";
 import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
 import { Link } from "react-router-dom";
 import businessCompBg from "@/assets/businesscomp.jpeg";
@@ -12,6 +16,12 @@ import speaker2 from "@/assets/speaker2.jpeg";
 import speaker5 from "@/assets/speaker5.jpeg";
 import workshop from "@/assets/BraidingWorkshop.jpeg";
 import { forms, visible, valid } from "../../shared/programmes.js";
+const galleries = {
+  workshop: [artist, workshop, "/ciyes/tailor.webp", exhibitor],
+  ambassadors: [visitor, speaker2, conversation, cyesEvent],
+  pitch: [businessCompBg, produce, speaker5, artist],
+};
+
 const api = "/api/ciyes-programmes";
 export default function Programme({
   kind = "pitch",
@@ -128,16 +138,7 @@ export default function Programme({
         {!ref && !done && (
           <>
             <ProgrammeHero
-              images={[
-                kind === "workshop"
-                  ? workshop
-                  : kind === "ambassadors"
-                    ? audience
-                    : businessCompBg,
-                speaker2,
-                kind === "workshop" ? "/ciyes/tailor.webp" : speaker5,
-                cyesEvent,
-              ]}
+              images={galleries[kind]}
               title={
                 <>
                   {title} <em>2027</em>
