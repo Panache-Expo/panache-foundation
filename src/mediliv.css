@@ -218,28 +218,20 @@
   font-family: Matter, sans-serif;
   border-bottom: 1px solid hsl(var(--border));
 }
-@media (max-width: 1040px) {
-  .ciyes-nav nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-  }
-}
-@media (max-width: 620px) {
+@media (max-width: 940px) {
   .ciyes-nav {
     width: 94%;
     padding: 12px 0;
-    gap: 10px;
+    gap: 6px;
   }
-  .ciyes-nav nav {
-    gap: 0;
-    padding: 3px;
-    font-size: clamp(11px, 3.15vw, 14px);
+  .ciyes-nav .liquid-nav__item {
+    padding-inline: 6px;
   }
-  .ciyes-nav nav .liquid-nav__item {
-    padding: 0 clamp(2px, 1vw, 5px);
-    gap: 1px;
+  .ciyes-nav :is(.nav-secondary, .liquid-nav__cta) {
+    padding-inline: 10px;
   }
+}
+@media (max-width: 620px) {
   .nav-secondary {
     padding-inline: 9px;
   }

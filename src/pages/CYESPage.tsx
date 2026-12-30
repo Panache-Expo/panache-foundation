@@ -58,9 +58,9 @@ const highlights = [
     title: "Workshops",
     frTitle: "Ateliers pratiques",
     description:
-      "Practise explaining your offer and explore ways to reach customers online.",
+      "Watch a demonstration, try a skill in a small group and ask what it takes to start a business.",
     frDescription:
-      "Apprenez à présenter votre offre et à trouver des clients en ligne.",
+      "Observez une démonstration, exercez-vous en petit groupe et posez vos questions sur la création d’entreprise.",
   },
   {
     icon: check,
@@ -122,6 +122,10 @@ function SummitHighlights({ fr }: { fr: boolean }) {
           ))}
         </div>
       </div>
+      <Link className="programme-link mt-5" to="/cyes/register">
+        {fr ? "Toutes les façons de participer" : "Explore ways to participate"}
+        <ArrowRight size={18} aria-hidden />
+      </Link>
     </section>
   );
 }

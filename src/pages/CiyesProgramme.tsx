@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ProgrammeGuide } from "./ProgrammeGuide";
+import audience from "@/assets/mediliv/expo.webp";
 import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
 import { Link } from "react-router-dom";
 import businessCompBg from "@/assets/businesscomp.jpeg";
@@ -57,8 +59,8 @@ export default function Programme({
         "Présentez votre idée ou votre entreprise à Douala. Participez seul ou en équipe pour une part des 1 000 000 FCFA en jeu.",
       ),
       t(
-        "Early entry costs 20,000 FCFA. Late entry costs 35,000 FCFA. The jury reviews each paid application and invites finalists to pitch in person. Explain who will buy your product, how you will earn money and what will change for your customers.",
-        "Inscription anticipée à 20 000 FCFA, puis 35 000 FCFA. Le jury étudie les dossiers réglés et invite les finalistes à présenter leur projet sur place. Décrivez votre clientèle, vos revenus et les effets attendus.",
+        "Early entry costs 20,000 FCFA. Late entry costs 35,000 FCFA. Payment covers the application review and does not guarantee a place in the final.",
+        "Inscription anticipée à 20 000 FCFA, puis 35 000 FCFA. Ces frais couvrent l’examen du dossier et ne garantissent pas de place en finale.",
       ),
     ],
     workshop: [
@@ -124,28 +126,49 @@ export default function Programme({
       <Header onChange={set} />
       <main>
         {!ref && !done && (
-          <ProgrammeHero
-            images={[
-              kind === "workshop" ? workshop : businessCompBg,
-              speaker2,
-              speaker5,
-              cyesEvent,
-            ]}
-            title={
-              <>
-                {title} <em>2027</em>
-              </>
-            }
-            description={desc}
-          >
-            <a href="#apply" className="programme-cta">
-              {t("Apply now", "Postuler")}
-            </a>
-          </ProgrammeHero>
+          <>
+            <ProgrammeHero
+              images={[
+                kind === "workshop"
+                  ? workshop
+                  : kind === "ambassadors"
+                    ? audience
+                    : businessCompBg,
+                speaker2,
+                kind === "workshop" ? "/ciyes/tailor.webp" : speaker5,
+                cyesEvent,
+              ]}
+              title={
+                <>
+                  {title} <em>2027</em>
+                </>
+              }
+              description={desc}
+            >
+              <div className="flex flex-wrap items-center gap-x-5">
+                <a href="#apply" className="programme-cta">
+                  {kind === "workshop"
+                    ? t("Apply to facilitate", "Proposer un atelier")
+                    : t("Apply now", "Postuler")}
+                </a>
+                <a
+                  href={pitch ? "#criteria" : "#guide"}
+                  className="programme-link"
+                >
+                  {kind === "pitch"
+                    ? t("Judging criteria", "Critères du jury")
+                    : kind === "workshop"
+                      ? t("How it works", "Déroulement")
+                      : t("Compare roles", "Comparer les rôles")}
+                </a>
+              </div>
+            </ProgrammeHero>
+            <ProgrammeGuide kind={kind} t={t} />
+          </>
         )}
         <section
           id="apply"
-          className="mx-auto max-w-5xl px-6 py-16 scroll-mt-24 grid gap-10 md:grid-cols-[2fr_3fr]"
+          className="programme border-t scroll-mt-6 grid gap-10 md:grid-cols-[2fr_3fr]"
         >
           <aside>
             <h2 className="text-3xl font-semibold">{title}</h2>
