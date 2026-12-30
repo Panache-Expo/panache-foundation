@@ -6,15 +6,7 @@ export type CiyesLang = "en" | "fr";
 export type CiyesWaitlistRole = "entrepreneur" | "organiser" | "ngo" | "customer";
 export type CiyesPhoneOs = "iphone" | "android";
 
-// Pro plan: normally 9,450 XAF a month; early users pay 7,450. 3-month minimum;
-// 6 months = 1 month free, 12 months = 3 months free (so you pay for 3, 5 or 9 months).
-export const CIYES_PRO_NORMAL_MONTHLY_XAF = 9450;
-export const CIYES_PRO_MONTHLY_XAF = 7450;
-export const CIYES_PRO_PLANS = [
-  { months: 3, freeMonths: 0, priceXaf: 22350, normalXaf: 28350 },
-  { months: 6, freeMonths: 1, priceXaf: 37250, normalXaf: 47250 },
-  { months: 12, freeMonths: 3, priceXaf: 67050, normalXaf: 85050 },
-] as const;
+export { CIYES_PRO_NORMAL_MONTHLY_XAF, CIYES_PRO_MONTHLY_XAF, CIYES_PRO_PLANS } from "../../shared/ciyes-pro";
 
 export const formatCiyesPrice = (lang: CiyesLang, amount: number) => {
   const digits = Math.round(amount).toLocaleString("en-US");
@@ -158,7 +150,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     },
     pricing: {
       title: "Free to start. Go Pro when you're ready.",
-      text: "Everyone starts free. Pro helps more customers find you, and early users pay less.",
+      text: "Joining the waitlist is free. Businesses can also prepay for Pro to test CIYES before launch.",
       free: {
         name: "Free",
         price: "0 XAF",
@@ -173,8 +165,8 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       freeMonths: (n) => (n === 1 ? "1 month free" : `${n} months free`),
       perMonth: (amount) => `${amount} / month`,
       bestValue: "Best value",
-      early: { label: "Early-user price", normally: "Normally", earlyPay: "Early users pay" },
-      note: "Join the waitlist for free. We’ll let you know when Pro pre-orders open. You can then pay with MTN MoMo or Orange Money.",
+      early: { label: "Business testers", normally: "At launch, Pro goes up to", earlyPay: "Testers pay" },
+      note: "Choose the business option when you join. You can pay once for a plan or stay on the free waitlist.",
       cta: "Join the waitlist",
     },
     faq: {
@@ -183,7 +175,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
         { q: "When does CIYES launch?", a: "In 2027, on iPhone and Android. Join the waitlist and we'll message you on WhatsApp when it's ready." },
         {
           q: "How much does it cost?",
-          a: "CIYES is free to start. Pro normally costs 9,450 XAF a month. Early users pay 7,450 a month: 22,350 XAF for 3 months, with 1 month free on 6 months and 3 months free on 12 months.",
+          a: "Joining is free. Business testers can prepay for Pro at 7,450 XAF a month, with one month free on the six-month plan and three on the annual plan. At launch, the monthly rate rises to 9,450 XAF. Prepaid plans keep their price.",
         },
         { q: "Is it only for CIYES events?", a: "No. Sell tickets and run voting for your own events, awards and competitions." },
         { q: "How do customers pay?", a: "With MTN Mobile Money or Orange Money, right in the app." },
@@ -207,7 +199,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       },
       role: "I am…",
       roles: {
-        entrepreneur: "An entrepreneur or side hustler",
+        entrepreneur: "I run a business or side hustle",
         organiser: "An event organiser",
         ngo: "An NGO or organisation",
         customer: "A customer",
@@ -215,7 +207,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       phoneOs: "My phone",
       submit: "Join the waitlist",
       sending: "Joining…",
-      privacy: "We only use your details to tell you about CIYES. No spam.",
+      privacy: "We use your details for CIYES updates and any tester plan you choose.",
       successTitle: "You're on the list!",
       successText: "We'll message you on WhatsApp when CIYES opens. Know someone who sells? Send them the link.",
       alreadyTitle: "You're already on the list.",
@@ -325,7 +317,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
     },
     pricing: {
       title: "Gratuit pour commencer. Passe Pro quand tu veux.",
-      text: "Tout le monde commence gratuitement. Pro aide plus de clients à te trouver, et les premiers utilisateurs paient moins.",
+      text: "L’inscription est gratuite. Si tu as une entreprise, tu peux aussi prépayer Pro pour tester CIYES avant le lancement.",
       free: {
         name: "Gratuit",
         price: "0\u00A0FCFA",
@@ -340,8 +332,8 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       freeMonths: (n) => (n === 1 ? "1 mois offert" : `${n} mois offerts`),
       perMonth: (amount) => `${amount} / mois`,
       bestValue: "Meilleure offre",
-      early: { label: "Prix premiers utilisateurs", normally: "Normalement", earlyPay: "Les premiers utilisateurs paient" },
-      note: "L’inscription sur la liste d’attente est gratuite. On te préviendra à l’ouverture des précommandes Pro. Tu pourras alors payer par MTN MoMo ou Orange Money.",
+      early: { label: "Tarif testeur", normally: "Au lancement, Pro passera à", earlyPay: "Le tarif testeur est de" },
+      note: "Choisis le profil entrepreneur à l’inscription. Tu pourras payer en une fois ou rester gratuitement sur la liste d’attente.",
       cta: "Rejoindre la liste d'attente",
     },
     faq: {
@@ -350,7 +342,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
         { q: "Quand CIYES sera-t-il disponible ?", a: "En 2027, sur iPhone et Android. Rejoins la liste d'attente et on t'écrit sur WhatsApp dès que c'est prêt." },
         {
           q: "Combien ça coûte ?",
-          a: "C'est gratuit pour commencer. Pro coûte normalement 9\u00A0450\u00A0FCFA par mois. Les premiers utilisateurs paient 7\u00A0450 par mois : 22\u00A0350\u00A0FCFA pour 3 mois, avec 1 mois offert sur 6 mois et 3 mois offerts sur 12 mois.",
+          a: "L’inscription est gratuite. Le tarif testeur est de 7 450 FCFA par mois, avec un mois offert sur six et trois sur douze. Au lancement, le tarif passera à 9 450 FCFA par mois. Le prix des forfaits déjà payés restera inchangé.",
         },
         { q: "C'est seulement pour les événements CIYES ?", a: "Non. Vends des billets et organise des votes pour tes propres événements, awards et concours." },
         { q: "Comment les clients paient-ils ?", a: "Avec MTN Mobile Money ou Orange Money, directement dans l'appli." },
@@ -382,7 +374,7 @@ export const CIYES_HOME_CONTENT: Record<CiyesLang, CiyesHomeContent> = {
       phoneOs: "Mon téléphone",
       submit: "Rejoindre la liste d'attente",
       sending: "Envoi…",
-      privacy: "On utilise tes infos seulement pour te parler de CIYES. Pas de spam.",
+      privacy: "Tes coordonnées servent aux nouvelles de CIYES et au suivi du forfait testeur que tu choisis.",
       successTitle: "Tu es sur la liste !",
       successText: "On t'écrit sur WhatsApp dès l'ouverture de CIYES. Tu connais quelqu'un qui vend ? Envoie-lui le lien.",
       alreadyTitle: "Tu es déjà sur la liste.",

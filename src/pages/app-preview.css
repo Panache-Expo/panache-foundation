@@ -228,6 +228,9 @@
   }
 }
 @media (max-width: 767px) {
+  #root:has(#waitlist[data-tester]) > a.fixed[href^="https://wa.me/"] {
+    display: none;
+  }
   .app-launch {
     display: block;
   }

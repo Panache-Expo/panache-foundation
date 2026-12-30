@@ -354,7 +354,7 @@ const getCampayToken = async () => {
   return payload.token;
 };
 
-const campayRequest = async (endpoint, options = {}, retry = true) => {
+export const campayRequest = async (endpoint, options = {}, retry = true) => {
   const token = await getCampayToken();
   const response = await fetch(`${CAMPAY_BASE_URL}${endpoint}`, {
     ...options,

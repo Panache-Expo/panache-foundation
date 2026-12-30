@@ -1,4 +1,5 @@
 import { PhonePreview } from "@/components/PhonePreview";
+import { BusinessTester, TesterReceipt } from "@/components/BusinessTester";
 import "./app-preview.css";
 import { InkText } from "@/components/InkText";
 import { useEffect, useRef, useState, type FormEvent } from "react";
@@ -215,6 +216,10 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
         throw new Error(payload?.message || "Waitlist request failed");
       }
       setStatus(payload.already ? "already" : "success");
+      requestAnimationFrame(() => {
+        scrollToId("waitlist", "instant");
+        document.getElementById("waitlist-title")?.focus({ preventScroll: true });
+      });
       trackEvent("ciyes_waitlist_join", { role, lang, already: Boolean(payload.already), source: readSource() });
     } catch {
       setErrors({ form: t.waitlist.errors.generic });
@@ -225,6 +230,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
   const shareText = `${t.waitlist.shareMessage} ${CIYES_WAITLIST_URL}`;
   const shareHref = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
   const done = status === "success" || status === "already";
+  const testerId = new URLSearchParams(window.location.search).get("tester");
 
   const copyShareMessage = async () => {
     trackEvent("ciyes_waitlist_share", { method: "copy", lang, already: status === "already" });
@@ -325,23 +331,30 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
 
                 <section
                   id="waitlist"
+                  data-tester={testerId || (done && role === "entrepreneur") ? "" : undefined}
                   aria-labelledby="waitlist-title"
                   className={`scroll-mt-24 rounded-2xl border border-black/15 p-5 md:p-9 ${done ? "bg-ink text-white" : "bg-white text-ink"}`}
                 >
-                  {done ? (
-                    <div className="flex min-h-[26rem] flex-col justify-center" role="status">
+                  {testerId ? (
+                    <TesterReceipt id={testerId} lang={lang} />
+                  ) : done ? (
+                    <div className="flex min-h-[26rem] flex-col justify-center">
                       <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#25D366]">
                         <Check className="h-6 w-6 text-ink" aria-hidden="true" />
                       </span>
                       <h2
                         id="waitlist-title"
+                        tabIndex={-1}
                         className="mt-5 font-display text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.025em]"
                       >
                         {status === "already" ? t.waitlist.alreadyTitle : t.waitlist.successTitle}
                       </h2>
                       <p className="mt-3 max-w-[28rem] font-sans text-base leading-relaxed text-white/72">
-                        {status === "already" ? t.waitlist.alreadyText : t.waitlist.successText}
+                        {role === "entrepreneur"
+                          ? (lang === "fr" ? "Ta place est gratuite. Tu peux aussi choisir de tester CIYES Pro." : "Your place is free. Testing CIYES Pro is optional.")
+                          : status === "already" ? t.waitlist.alreadyText : t.waitlist.successText}
                       </p>
+                      {role === "entrepreneur" && <BusinessTester lang={lang} phone={phone} />}
 
                       <ol className="mt-6 divide-y divide-white/12 border-t border-white/12">
                         <li className="py-5">
@@ -892,7 +905,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
       </main>
 
       {/* Phone-only sticky button, hidden while the hero is on screen or once it's done. */}
-      {!heroInView && !done ? (
+      {!heroInView && !done && !testerId ? (
         <div className="fixed bottom-5 left-4 right-[5.25rem] z-40 lg:hidden">
           <Button
             onClick={goToWaitlist}

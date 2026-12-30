@@ -67,6 +67,9 @@ import {
 import { useEffect, useState } from "react";
 
 const competitionTabs = [
+  {slug:"ciyes-2027-pitch",title:"CIYES 2027 Business pitch",shortTitle:"Pitch 2027"},
+  {slug:"ciyes-2027-workshop",title:"CIYES 2027 Workshop facilitators",shortTitle:"Facilitators"},
+  {slug:"ciyes-2027-ambassadors",title:"CIYES 2027 Volunteer ambassadors",shortTitle:"Ambassadors"},
   {
     slug: competitionRegistrationLinks.cyesSummit.competitionSlug,
     title: competitionRegistrationLinks.cyesSummit.title,

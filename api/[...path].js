@@ -36,8 +36,10 @@ const removeRouteParamFromQuery = (req) => {
 
 const publicRoutes = new Set([
   "agrihack",
+  "ciyes-programmes",
   "ciyes-donations",
   "ciyes-waitlist",
+  "ciyes-testers",
   "miss-panache-voting",
   "panache-360-public-counts",
   "panache-360-voting",

@@ -1,7 +1,9 @@
+import programmes from "./ciyes-programmes.js";
 import agrihack from "./agrihack.js";
 import nominations from "./ciyes-nominations.js";
 import ciyesDonations from "./ciyes-donations.js";
 import ciyesWaitlist from "./ciyes-waitlist.js";
+import ciyesTesters from "./ciyes-testers.js";
 import competitionApplications from "./competition-applications.js";
 import contestantAccessPass from "./contestant-access-pass.js";
 import contestantPassProfile from "./contestant-access-pass-verification.js";
@@ -24,9 +26,11 @@ import sendRegistrationEmail from "./send-registration-email.js";
 
 export const apiHandlers = Object.freeze({
   agrihack,
+  "ciyes-programmes": programmes,
   "ciyes-nominations": nominations,
   "ciyes-donations": ciyesDonations,
   "ciyes-waitlist": ciyesWaitlist,
+  "ciyes-testers": ciyesTesters,
   "competition-applications": competitionApplications,
   "contestant-access-pass": contestantAccessPass,
   "contestant-pass-profile": contestantPassProfile,

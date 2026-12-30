@@ -48,6 +48,8 @@ export function SummitNav({
           label={t("More", "Plus")}
           links={[
             ["AgriHack 2027", "/cyes/hackathon"],
+            [t("Workshop facilitators", "Animer un atelier"), "/cyes/workshop"],
+            [t("Volunteer ambassadors", "Ambassadeurs bénévoles"), "/cyes/ambassadors"],
             [t("2026 voting", "Votes 2026"), "/cyes/vote"],
             [t("Nominations", "Candidatures"), "/cyes/nominations"],
             [
