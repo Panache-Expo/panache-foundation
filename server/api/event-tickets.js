@@ -1,3 +1,5 @@
+import { ciyesEmail } from "../../shared/support.js";
+import { mailConfig } from "../mail-config.js";
 import {summit,available} from '../../shared/summit.js';
 import {staff,manage,requireValid,documentFor,checked} from './summit.js';
 import crypto from "node:crypto";
@@ -40,13 +42,7 @@ const EVENT_TICKETS_BASE_URL = (
   ""
 ).replace(/\/+$/, "");
 
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
-const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
-const SMTP_SECURE =
-  String(process.env.SMTP_SECURE || "true").toLowerCase() !== "false";
-const SMTP_USER = process.env.SMTP_USER || "";
-const SMTP_PASS = process.env.SMTP_PASS || "";
-const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER || "";
+const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_FROM } = mailConfig();
 
 const getErrorMessage = (error, fallback) =>
   error instanceof Error ? error.message : fallback;
@@ -1222,7 +1218,7 @@ const sendTicketEmail = async ({ req, ticket, order, event, ticketPackage }) => 
   if(event.slug===summit){
     const {pdf,lines}=await documentFor({ticket,event,order,ticketPackage},buildCheckInUrl(req,ticket));
     const transporter=await createVerifiedTransporter();
-    await transporter.sendMail({from:SMTP_FROM,to:order.buyer_email,subject:event.title+' · '+lines[1],text:lines.join('\n')+'\n'+buildDownloadUrl(req,ticket),attachments:[{filename:ticket.ticket_code+'.pdf',content:pdf}]});
+    await transporter.sendMail({from:SMTP_FROM,replyTo:ciyesEmail,to:order.buyer_email,subject:event.title+' · '+lines[1],text:lines.join('\n')+'\n'+buildDownloadUrl(req,ticket),attachments:[{filename:ticket.ticket_code+'.pdf',content:pdf}]});
     return {attempted:true,ok:true};
   }
   const pdfBuffer = await buildTicketPdfBuffer({
@@ -1659,7 +1655,7 @@ const createLocalTestTicket = async (req, supabase, body) => {
     "Local Test Guest";
   const buyerEmail =
     normalizeEmail(body.buyerEmail || body.buyer_email || body.email) ||
-    normalizeEmail(SMTP_USER);
+    normalizeEmail(process.env.SMTP_USER);
   const buyerWhatsapp = normalizePhone(
     body.buyerWhatsapp || body.buyer_whatsapp || body.whatsapp
   );

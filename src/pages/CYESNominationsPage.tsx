@@ -13,7 +13,7 @@ import {
   Info,
   Search,
 } from "lucide-react";
-import { PANACHE_SUPPORT_WHATSAPP_HREF } from "@/lib/registration-links";
+import { ciyesWhatsApp } from "../../shared/support.js";
 import "./nominations.css";
 import {
   groups,
@@ -31,7 +31,7 @@ import {
   AccordionTrigger,
   AccordionContent,
 } from "@/components/ui/accordion";
-import photo from "@/assets/speaker3.jpeg";
+import photo from "@/assets/ciyes/trophy.webp";
 
 const api = "/api/ciyes-nominations";
 const primary =
@@ -504,7 +504,7 @@ export default function Nominations() {
                   </p>
                 )}
               </div>
-              <img data-rise="" src={photo} alt="" />
+              <img data-rise="" src={photo} alt={t("CIYES award trophy", "Trophée des prix CIYES")} />
             </section>
             <section className="mt-16 grid gap-8 border-t py-12 md:grid-cols-[2fr_3fr] md:gap-16">
               <div>
@@ -593,7 +593,7 @@ export default function Nominations() {
               </ol>
               <a
                 className="hidden font-medium text-cyes-green underline underline-offset-4 lg:inline"
-                href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                href={ciyesWhatsApp}
               >
                 {t("Get help on WhatsApp", "Aide sur WhatsApp")}
               </a>
@@ -874,7 +874,7 @@ export default function Nominations() {
                 </div>
                 <a
                   className="block text-sm text-cyes-green underline lg:hidden"
-                  href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                  href={ciyesWhatsApp}
                 >
                   {t("Get help on WhatsApp", "Aide sur WhatsApp")}
                 </a>

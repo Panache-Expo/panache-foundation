@@ -10,10 +10,9 @@ import { tracks, fee } from "../../shared/agrihack";
 import { ArrowRight, Check } from "lucide-react";
 import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
 import produce from "@/assets/ciyes/produce.webp";
-import speaker from "@/assets/speaker2.jpeg";
+import table from "@/assets/ciyes/table.webp";
 import display from "@/assets/ciyes/display.webp";
 import "./nominations.css";
-import summit from "@/assets/CYES.jpeg";
 
 async function payment(body: object) {
   const r = await fetch("/api/agrihack", {
@@ -174,7 +173,7 @@ export default function AgriHack() {
           <>
             <div className="agrihack" hidden={step !== 0}>
               <ProgrammeHero
-                images={[produce, speaker, display, summit]}
+                images={[produce, "/ciyes/team/26.webp", display, table]}
                 title={
                   <>
                     <span className="block text-pretty text-[31px] leading-[1.06] tracking-tight min-[900px]:text-[clamp(32px,3.6vw,54px)]">

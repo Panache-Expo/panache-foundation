@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import { getStoredDashboardAccessKey } from "@/lib/dashboard-admin";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -12,30 +11,14 @@ const isParticipantsDashboardPath = (pathname: string) =>
   pathname === "/panache-expo/participants-dashboard" ||
   pathname === "/admin/participants";
 
-export const Panache360VoteCountVisibilityControl = () => {
+export const Panache360VoteCountVisibilityControl = ({ accessKey }: { accessKey: string }) => {
   const { pathname } = useLocation();
   const { toast } = useToast();
-  const [accessKey, setAccessKey] = useState("");
   const [visible, setVisible] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isUpdating, setIsUpdating] = useState(false);
 
   const dashboardOpen = isParticipantsDashboardPath(pathname);
-
-  useEffect(() => {
-    if (!dashboardOpen) {
-      setAccessKey("");
-      return;
-    }
-
-    const syncAccessKey = () => {
-      setAccessKey(getStoredDashboardAccessKey());
-    };
-
-    syncAccessKey();
-    const interval = window.setInterval(syncAccessKey, 1000);
-    return () => window.clearInterval(interval);
-  }, [dashboardOpen]);
 
   const loadVisibility = useCallback(async () => {
     if (!dashboardOpen || !accessKey) {

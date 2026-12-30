@@ -48,8 +48,6 @@ import { useToast } from "@/hooks/use-toast";
 import {
   clearStoredDashboardAccessKey,
   fetchDashboardApplications,
-  getStoredDashboardAccessKey,
-  storeDashboardAccessKey,
   updateDashboardApplication,
 } from "@/lib/dashboard-admin";
 import { competitionRegistrationLinks } from "@/lib/registration-links";
@@ -64,12 +62,13 @@ import {
   Search,
   Users,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const competitionTabs = [
   {slug:"ciyes-2027-pitch",title:"CIYES 2027 Business pitch",shortTitle:"Pitch 2027"},
   {slug:"ciyes-2027-workshop",title:"CIYES 2027 Workshop facilitators",shortTitle:"Facilitators"},
-  {slug:"ciyes-2027-ambassadors",title:"CIYES 2027 Volunteer ambassadors",shortTitle:"Ambassadors"},
+  {slug:"ciyes-2027-ambassadors",title:"CIYES 2027 Ambassadors",shortTitle:"Ambassadors"},
+  {slug:"ciyes-2027-volunteers",title:"CIYES 2027 Volunteers",shortTitle:"Volunteers"},
   {
     slug: competitionRegistrationLinks.cyesSummit.competitionSlug,
     title: competitionRegistrationLinks.cyesSummit.title,
@@ -138,7 +137,7 @@ const formatStatusLabel = (value: string) =>
     .join(" ");
 
 const formatJsonKeyLabel = (value: string) =>
-  value
+  value.replace(/([a-z])([A-Z])/g, "$1_$2")
     .split("_")
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join(" ");
@@ -168,6 +167,7 @@ const getApplicantName = (application: CompetitionApplication) => {
 
 const ParticipantsDashboardPage = () => {
   const { toast } = useToast();
+  const session = useRef(0);
   const [accessKeyInput, setAccessKeyInput] = useState("");
   const [dashboardAccessKey, setDashboardAccessKey] = useState("");
   const [applications, setApplications] = useState<CompetitionApplication[]>([]);
@@ -193,10 +193,12 @@ const ParticipantsDashboardPage = () => {
       return false;
     }
 
+    const activeSession = session.current;
     setIsLoading(true);
 
     try {
       const nextApplications = await fetchDashboardApplications(accessKey);
+      if (session.current !== activeSession) return false;
       setApplications(nextApplications);
       return true;
     } catch (error) {
@@ -206,9 +208,7 @@ const ParticipantsDashboardPage = () => {
           : "Could not load dashboard applications.";
 
       if (message.toLowerCase().includes("access code")) {
-        clearStoredDashboardAccessKey();
-        setDashboardAccessKey("");
-        setAccessKeyInput("");
+        handleLogout();
       }
 
       toast({
@@ -222,30 +222,49 @@ const ParticipantsDashboardPage = () => {
     }
   };
 
+  useEffect(() => { clearStoredDashboardAccessKey(); }, []);
+
   useEffect(() => {
-    const storedAccessKey = getStoredDashboardAccessKey();
-
-    if (!storedAccessKey) {
-      return;
-    }
-
-    setAccessKeyInput(storedAccessKey);
-    setDashboardAccessKey(storedAccessKey);
-    void loadApplications(storedAccessKey);
-  }, []);
+    if (!dashboardAccessKey) return;
+    let timer: number;
+    const reset = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(handleLogout, 15 * 60_000);
+    };
+    reset();
+    window.addEventListener("pointerdown", reset);
+    window.addEventListener("keydown", reset);
+    window.addEventListener("pagehide", handleLogout);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("pointerdown", reset);
+      window.removeEventListener("keydown", reset);
+      window.removeEventListener("pagehide", handleLogout);
+    };
+  }, [dashboardAccessKey]);
 
   useEffect(() => {
     setCategoryFilter("all");
+    setPaymentFilter("all");
   }, [selectedCompetition]);
 
+  const volunteers = selectedCompetition === "ciyes-2027-volunteers";
+  const freeProgramme = ["ciyes-2027-volunteers", "ciyes-2027-ambassadors", "ciyes-2027-workshop"].includes(selectedCompetition);
   const selectedCompetitionApplications = applications.filter(
     (application) => application.competition_slug === selectedCompetition
   );
 
+  const groupsFor = (application: CompetitionApplication): string[] => {
+    const payload = application.form_payload;
+    if (volunteers && isRecord(payload) && Array.isArray(payload.skills)) return payload.skills.filter((skill): skill is string => typeof skill === "string");
+    return [application.category || "Unspecified"];
+  };
+
   const categoryCounts = selectedCompetitionApplications.reduce<Record<string, number>>(
     (accumulator, application) => {
-      const categoryKey = application.category || "Unspecified";
-      accumulator[categoryKey] = (accumulator[categoryKey] || 0) + 1;
+      for (const group of groupsFor(application)) {
+        accumulator[group] = (accumulator[group] || 0) + 1;
+      }
       return accumulator;
     },
     {}
@@ -256,7 +275,7 @@ const ParticipantsDashboardPage = () => {
       paymentFilter === "all" || application.payment_status === paymentFilter;
     const matchesCategory =
       categoryFilter === "all" ||
-      (application.category || "Unspecified") === categoryFilter;
+      groupsFor(application).includes(categoryFilter);
     const haystack = [
       application.application_code,
       application.first_name,
@@ -318,19 +337,19 @@ const ParticipantsDashboardPage = () => {
         return;
       }
 
-      storeDashboardAccessKey(accessKeyInput.trim());
+      setAccessKeyInput("");
       setDashboardAccessKey(accessKeyInput.trim());
-
-      toast({
-        title: "Dashboard unlocked",
-        description: "Participant data is ready to review.",
-      });
     } finally {
       setIsUnlocking(false);
     }
   };
 
   const handleLogout = () => {
+    session.current++;
+    setSearchQuery("");
+    setReviewNotesDraft("");
+    setPaymentReferenceDraft("");
+    setPaymentAmountDraft("");
     clearStoredDashboardAccessKey();
     setDashboardAccessKey("");
     setAccessKeyInput("");
@@ -343,6 +362,7 @@ const ParticipantsDashboardPage = () => {
       return;
     }
 
+    const activeSession = session.current;
     setIsSaving(true);
 
     try {
@@ -350,14 +370,17 @@ const ParticipantsDashboardPage = () => {
         dashboardAccessKey,
         selectedApplication.id,
         {
-          payment_status: paymentStatusDraft,
-          payment_reference: paymentReferenceDraft || null,
-          payment_amount: paymentAmountDraft ? Number(paymentAmountDraft) : null,
+          ...(!selectedApplication.competition_slug.startsWith("ciyes-2027-") && {
+            payment_status: paymentStatusDraft,
+            payment_reference: paymentReferenceDraft || null,
+            payment_amount: paymentAmountDraft ? Number(paymentAmountDraft) : null,
+          }),
           review_status: reviewStatusDraft,
           review_notes: reviewNotesDraft || null,
         }
       );
 
+      if (session.current !== activeSession) return;
       setApplications((currentApplications) =>
         currentApplications.map((application) =>
           application.id === updatedApplication.id ? updatedApplication : application
@@ -367,7 +390,7 @@ const ParticipantsDashboardPage = () => {
 
       toast({
         title: "Participant updated",
-        description: "Payment and review details were saved.",
+        description: "Your changes were saved.",
       });
     } catch (error) {
       toast({
@@ -384,6 +407,7 @@ const ParticipantsDashboardPage = () => {
   };
 
   const handleQuickMarkPaid = async (application: CompetitionApplication) => {
+    const activeSession = session.current;
     if (!dashboardAccessKey) {
       return;
     }
@@ -397,6 +421,7 @@ const ParticipantsDashboardPage = () => {
         }
       );
 
+      if (session.current !== activeSession) return;
       setApplications((currentApplications) =>
         currentApplications.map((currentApplication) =>
           currentApplication.id === updatedApplication.id
@@ -426,7 +451,7 @@ const ParticipantsDashboardPage = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Header />
+      {!dashboardAccessKey && <Header />}
 
       <main className={dashboardAccessKey ? "px-6 py-12" : "programme-hero"}>
         {!dashboardAccessKey ? (
@@ -436,7 +461,7 @@ const ParticipantsDashboardPage = () => {
                 Participant <em>dashboard</em>
               </h1>
               <p className="programme-copy">
-                Review applications, confirm payments and manage CIYES 2027 nominations.
+                Staff access only. The dashboard locks after 15 minutes of inactivity.
               </p>
             </div>
             <Card className="pt-6">
@@ -450,6 +475,7 @@ const ParticipantsDashboardPage = () => {
                       className="mt-2"
                       value={accessKeyInput}
                       onChange={(event) => setAccessKeyInput(event.target.value)}
+                      autoComplete="off"
                       placeholder="Enter access code"
                     />
                   </div>
@@ -472,8 +498,8 @@ const ParticipantsDashboardPage = () => {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <h1 className="text-3xl font-medium">Participant dashboard</h1>
               <div className="flex flex-wrap items-center gap-3 [&>div]:static [&>div]:p-0 [&>div]:border-0 [&>div]:shadow-none">
-                <Panache360VoteCountVisibilityControl />
-                <EmailRankingsButton />
+                <Panache360VoteCountVisibilityControl accessKey={dashboardAccessKey} />
+                <EmailRankingsButton accessKey={dashboardAccessKey} />
                 <Button
                   variant="outline"
                   onClick={() => void loadApplications(dashboardAccessKey)}
@@ -498,7 +524,7 @@ const ParticipantsDashboardPage = () => {
                 >
                   Applications
                 </TabsTrigger>
-                <TabsTrigger value="ciyes-nominations" className="rounded-full border px-4 py-2">CIYES 2027</TabsTrigger>
+                <TabsTrigger value="ciyes-nominations" className="rounded-full border px-4 py-2">CIYES 2027 nominations</TabsTrigger>
                 <TabsTrigger
                   value="cyes-voting"
                   className="rounded-full border border-border/60 bg-card px-4 py-2 data-[state=active]:border-primary data-[state=active]:text-primary"
@@ -545,9 +571,9 @@ const ParticipantsDashboardPage = () => {
                       <div className="flex items-center gap-3">
                         <CheckCircle2 className="w-5 h-5 text-emerald-600" />
                         <div>
-                          <p className="text-sm text-muted-foreground">Paid</p>
+                          <p className="text-sm text-muted-foreground">{freeProgramme ? "Shortlisted" : "Paid"}</p>
                           <p className="text-2xl font-semibold text-primary">
-                            {paidForCompetition}
+                            {freeProgramme ? selectedCompetitionApplications.filter(row => row.review_status === "shortlisted").length : paidForCompetition}
                           </p>
                         </div>
                       </div>
@@ -558,9 +584,9 @@ const ParticipantsDashboardPage = () => {
                       <div className="flex items-center gap-3">
                         <CreditCard className="w-5 h-5 text-amber-600" />
                         <div>
-                          <p className="text-sm text-muted-foreground">Pending</p>
+                          <p className="text-sm text-muted-foreground">{freeProgramme ? "Awaiting review" : "Pending"}</p>
                           <p className="text-2xl font-semibold text-primary">
-                            {pendingForCompetition}
+                            {freeProgramme ? selectedCompetitionApplications.filter(row => row.review_status === "submitted").length : pendingForCompetition}
                           </p>
                         </div>
                       </div>
@@ -571,7 +597,7 @@ const ParticipantsDashboardPage = () => {
                       <div className="flex items-center gap-3">
                         <LayoutGrid className="w-5 h-5 text-primary" />
                         <div>
-                          <p className="text-sm text-muted-foreground">Categories</p>
+                          <p className="text-sm text-muted-foreground">{volunteers ? "Skills" : "Categories"}</p>
                           <p className="text-2xl font-semibold text-primary">
                             {Object.keys(categoryCounts).length}
                           </p>
@@ -610,7 +636,7 @@ const ParticipantsDashboardPage = () => {
                         {competition.title}
                       </CardTitle>
                       <CardDescription>
-                        Category overview for {competition.shortTitle}.
+                        {volunteers ? "Volunteers can offer more than one skill." : "Category overview for " + competition.shortTitle + "."}
                       </CardDescription>
                     </CardHeader>
                     <CardContent>
@@ -631,12 +657,12 @@ const ParticipantsDashboardPage = () => {
                                   className="rounded-2xl border border-border/60 bg-muted/20 p-4"
                                 >
                                   <p className="text-xs uppercase tracking-[0.24em] text-rose-gold mb-2">
-                                    Category
+                                    {volunteers ? "Skill" : "Category"}
                                   </p>
                                   <h3 className="font-semibold text-primary mb-2">{category}</h3>
                                   <p className="text-3xl font-bold text-primary">{count}</p>
                                   <p className="text-sm text-muted-foreground mt-1">
-                                    {paidCount} paid
+                                    {freeProgramme ? "Applications" : paidCount + " paid"}
                                   </p>
                                 </div>
                               );
@@ -657,7 +683,7 @@ const ParticipantsDashboardPage = () => {
                           Participant list
                         </CardTitle>
                         <CardDescription>
-                          Review applicants, track payment, and update notes.
+                          {freeProgramme ? "Review applications, shortlist candidates and add notes." : "Review applicants, track payment, and update notes."}
                         </CardDescription>
                       </div>
                       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -670,7 +696,7 @@ const ParticipantsDashboardPage = () => {
                             onChange={(event) => setSearchQuery(event.target.value)}
                           />
                         </div>
-                        <Select value={paymentFilter} onValueChange={setPaymentFilter}>
+                        {!freeProgramme && <Select value={paymentFilter} onValueChange={setPaymentFilter}>
                           <SelectTrigger>
                             <SelectValue placeholder="Payment status" />
                           </SelectTrigger>
@@ -682,13 +708,13 @@ const ParticipantsDashboardPage = () => {
                               </SelectItem>
                             ))}
                           </SelectContent>
-                        </Select>
+                        </Select>}
                         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
                           <SelectTrigger>
                             <SelectValue placeholder="Category" />
                           </SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="all">All categories</SelectItem>
+                            <SelectItem value="all">{volunteers ? "All skills" : "All categories"}</SelectItem>
                             {Object.keys(categoryCounts)
                               .sort((left, right) => left.localeCompare(right))
                               .map((category) => (
@@ -705,9 +731,9 @@ const ParticipantsDashboardPage = () => {
                         <TableHeader>
                           <TableRow>
                             <TableHead>Applicant</TableHead>
-                            <TableHead>Category</TableHead>
+                            <TableHead>{volunteers ? "Skills" : "Category"}</TableHead>
                             <TableHead>Contact</TableHead>
-                            <TableHead>Payment</TableHead>
+                            {!freeProgramme && <TableHead>Payment</TableHead>}
                             <TableHead>Review</TableHead>
                             <TableHead>Submitted</TableHead>
                             <TableHead className="text-right">Actions</TableHead>
@@ -732,7 +758,7 @@ const ParticipantsDashboardPage = () => {
                                     </p>
                                   </div>
                                 </TableCell>
-                                <TableCell>{application.category || "Unspecified"}</TableCell>
+                                <TableCell>{groupsFor(application).join(", ")}</TableCell>
                                 <TableCell>
                                   <div className="space-y-1 text-sm">
                                     <p>{application.email}</p>
@@ -741,7 +767,7 @@ const ParticipantsDashboardPage = () => {
                                     </p>
                                   </div>
                                 </TableCell>
-                                <TableCell>
+                                {!freeProgramme && <TableCell>
                                   <div className="space-y-2">
                                     <Badge variant={getBadgeVariant(application.payment_status)}>
                                       {formatStatusLabel(application.payment_status)}
@@ -752,7 +778,7 @@ const ParticipantsDashboardPage = () => {
                                       </p>
                                     ) : null}
                                   </div>
-                                </TableCell>
+                                </TableCell>}
                                 <TableCell>
                                   <Badge variant={getBadgeVariant(application.review_status)}>
                                     {formatStatusLabel(application.review_status)}
@@ -771,7 +797,7 @@ const ParticipantsDashboardPage = () => {
                                       <Eye className="w-4 h-4 mr-2" />
                                       Review
                                     </Button>
-                                    <Button
+                                    {!application.competition_slug.startsWith("ciyes-2027-") && <Button
                                       size="sm"
                                       variant={
                                         application.payment_status === "paid"
@@ -783,7 +809,7 @@ const ParticipantsDashboardPage = () => {
                                       {application.payment_status === "paid"
                                         ? "Set Pending"
                                         : "Mark Paid"}
-                                    </Button>
+                                    </Button>}
                                   </div>
                                 </TableCell>
                               </TableRow>
@@ -791,7 +817,7 @@ const ParticipantsDashboardPage = () => {
                           ) : (
                             <TableRow>
                               <TableCell
-                                colSpan={7}
+                                colSpan={freeProgramme ? 6 : 7}
                                 className="py-12 text-center text-muted-foreground"
                               >
                                 No participants match the current filters.
@@ -829,7 +855,7 @@ const ParticipantsDashboardPage = () => {
       </main>
 
       <Dialog
-        open={!!selectedApplication}
+        open={!!dashboardAccessKey && !!selectedApplication}
         onOpenChange={(open) => {
           if (!open) {
             setSelectedApplication(null);
@@ -837,7 +863,7 @@ const ParticipantsDashboardPage = () => {
         }}
       >
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          {selectedApplication ? (
+          {dashboardAccessKey && selectedApplication ? (
             <>
               <DialogHeader>
                 <DialogTitle className="font-display text-2xl text-primary">
@@ -921,7 +947,7 @@ const ParticipantsDashboardPage = () => {
                                   : "No"
                                 : value === null || value === ""
                                   ? "Not provided"
-                                  : String(value)}
+                                  : Array.isArray(value) ? value.join(", ") : String(value)}
                             </p>
                           </div>
                         ))}
@@ -935,6 +961,7 @@ const ParticipantsDashboardPage = () => {
                 </div>
 
                 <div className="space-y-5 rounded-3xl border border-border/60 bg-card p-5 shadow-soft">
+                  {!selectedApplication.competition_slug.startsWith("ciyes-2027-") && <>
                   <div>
                     <Label htmlFor="dashboardPaymentStatus">Payment status</Label>
                     <Select value={paymentStatusDraft} onValueChange={setPaymentStatusDraft}>
@@ -974,6 +1001,7 @@ const ParticipantsDashboardPage = () => {
                     />
                   </div>
 
+                  </>}
                   <div>
                     <Label htmlFor="dashboardReviewStatus">Review status</Label>
                     <Select value={reviewStatusDraft} onValueChange={setReviewStatusDraft}>
@@ -1031,7 +1059,7 @@ const ParticipantsDashboardPage = () => {
         </DialogContent>
       </Dialog>
 
-      <Footer />
+      {!dashboardAccessKey && <Footer />}
     </div>
   );
 };

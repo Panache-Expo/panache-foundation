@@ -4,10 +4,7 @@ import { Header } from "@/components/Header";
 import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import cyesEvent from "@/assets/CYES.jpeg";
-import visitor from "@/assets/ciyes/visitor.webp";
-import speaker from "@/assets/speaker1.jpeg";
-import artist from "@/assets/ciyes/artist.webp";
+import arrival from "@/assets/ciyes/arrival.webp";
 import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 export function CYESRegisterPage() {
@@ -18,7 +15,12 @@ export function CYESRegisterPage() {
       <Header onChange={set} />
       <main>
         <ProgrammeHero
-          images={[artist, speaker, cyesEvent, visitor]}
+          images={[
+            "/ciyes/team/11.webp",
+            "/ciyes/team/24.webp",
+            "/ciyes/team/8.webp",
+            arrival,
+          ]}
           title={
             <>
               {t("Summit", "Inscriptions")}{" "}
@@ -75,11 +77,19 @@ export function CYESRegisterPage() {
                 ),
               ],
               [
-                "ambassadors",
-                t("Volunteer as an ambassador", "Devenir ambassadeur bénévole"),
+                "exhibition-stands",
+                t("Reserve an exhibition stand", "Réserver un stand"),
                 t(
-                  "Help people on campus or in your region register.",
-                  "Aidez les jeunes de votre campus ou région à s’inscrire.",
+                  "Show your products in Douala. Early bird stands cost 50,000 FCFA.",
+                  "Exposez à Douala. Tarif préférentiel de 50 000 FCFA.",
+                ),
+              ],
+              [
+                "ambassadors",
+                t("Ambassadors and volunteers", "Ambassadeurs et bénévoles"),
+                t(
+                  "Represent CIYES in your community or help run the Summit.",
+                  "Représentez le CIYES dans votre communauté ou participez à l’organisation du sommet.",
                 ),
               ],
               [

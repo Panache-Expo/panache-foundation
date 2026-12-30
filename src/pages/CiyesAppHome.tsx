@@ -18,7 +18,8 @@ import { Footer } from "@/components/Footer";
 import { SiteNav } from "@/components/SiteNav";
 import { WhatsAppLogo } from "@/components/WhatsAppLogo";
 import { trackEvent } from "@/lib/analytics";
-import { CYES_WHATSAPP_CHANNEL_URL, PANACHE_SUPPORT_WHATSAPP_HREF } from "@/lib/registration-links";
+import { ciyesWhatsApp } from "../../shared/support.js";
+import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
 import {
   CIYES_HOME_CONTENT,
   CIYES_PRO_MONTHLY_XAF,
@@ -612,7 +613,7 @@ const CiyesAppHome = ({ focusWaitlist = false }: { focusWaitlist?: boolean }) =>
                                 <p className="mt-4 rounded-[1rem] bg-white/[0.06] px-4 py-3 font-sans text-sm text-red-800">
                                   {errors.form}{" "}
                                   <a
-                                    href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                                    href={ciyesWhatsApp}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="font-semibold text-ink underline underline-offset-2"

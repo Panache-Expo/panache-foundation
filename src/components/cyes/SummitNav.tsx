@@ -36,9 +36,10 @@ export function SummitNav({
         [t("Registration guide", "Guide d’inscription"), "/cyes/register"],
         ["AgriHack 2027", "/cyes/hackathon"],
         [t("Business pitch", "Concours de pitch"), "/cyes/pitch-competition"],
+        [t("Exhibition stands", "Stands d’exposition"), "/cyes/exhibition-stands"],
         [t("Lead a workshop", "Animer un atelier"), "/cyes/workshop"],
         [
-          t("Volunteer ambassadors", "Ambassadeurs bénévoles"),
+          t("Ambassadors & volunteers", "Ambassadeurs et bénévoles"),
           "/cyes/ambassadors",
         ],
       ],

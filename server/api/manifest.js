@@ -22,7 +22,6 @@ import panacheDorRevenue from "./panache-dor-revenue.js";
 import panacheDorVoting from "./panache-dor-voting-visible.js";
 import panacheRankingsEmail from "./panache-rankings-email.js";
 import panacheRevenue from "./panache-revenue-account-ledger.js";
-import sendRegistrationEmail from "./send-registration-email.js";
 
 export const apiHandlers = Object.freeze({
   agrihack,
@@ -49,5 +48,4 @@ export const apiHandlers = Object.freeze({
   "panache-dor-voting": panacheDorVoting,
   "panache-rankings-email": panacheRankingsEmail,
   "panache-revenue": panacheRevenue,
-  "send-registration-email": sendRegistrationEmail,
 });

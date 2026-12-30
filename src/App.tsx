@@ -20,7 +20,8 @@ import CYESVotingPage from "./pages/CYESVotingPage";
 import CYESLeaderboardPage from "./pages/CYESLeaderboardPage";
 import CYESContestantVotesPage from "./pages/CYESContestantVotesPage";
 import CYESRegisterPage from "./pages/CYESRegisterPage";
-import CiyesProgramme from "./pages/CiyesProgramme";
+import CiyesStands from "./pages/CiyesStands";
+import CiyesProgramme, { TeamApplications } from "./pages/CiyesProgramme";
 import CharityNightPage from "./pages/CharityNightPage";
 import ExhibitionStandsPage from "./pages/ExhibitionStandsPage";
 import Panache360Page from "./pages/Panache360Page";
@@ -79,19 +80,20 @@ const LoadingFallback = () => (
 );
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, search } = useLocation();
+  const page = pathname === "/cyes/ambassadors" ? pathname + search : pathname;
   // Theme the document so menus rendered in portals inherit the page brand.
   React.useLayoutEffect(() => {
     const panache = pathname.startsWith("/panache-expo") || pathname === "/foundation" || pathname === "/admin/panache-dor-revenue";
     document.documentElement.dataset.brand = panache ? "panache" : "ciyes";
   }, [pathname]);
-  usePageMotion(pathname);
+  usePageMotion(page);
 
   useEffect(() => {
     const section = document.getElementById(hash.slice(1));
     if (section) section.scrollIntoView({ block: "start", behavior: "instant" });
     else window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-  }, [pathname, hash]);
+  }, [page, hash]);
 
   useEffect(() => {
     initGoogleAnalytics();
@@ -209,7 +211,10 @@ const App = () => (
               <Route path="/cyes/contestants/:slug/access-pass/*" element={<CYESContestantVotesPage />} />
               <Route path="/cyes/register" element={<CYESRegisterPage />} />
               <Route path="/cyes/workshop" element={<CiyesProgramme key="workshop" kind="workshop" />} />
-              <Route path="/cyes/ambassadors" element={<CiyesProgramme key="ambassadors" kind="ambassadors" />} />
+              <Route path="/cyes/exhibition-stands" element={<CiyesStands />} />
+              <Route path="/cyeslambassadors" element={<Navigate replace to="/cyes/ambassadors" />} />
+              <Route path="/cyes|ambassadors" element={<Navigate replace to="/cyes/ambassadors" />} />
+              <Route path="/cyes/ambassadors" element={<TeamApplications />} />
               <Route path="/cyes/hackathon" element={<AgriHack />} />
               <Route path="/cyes/pitch-competition" element={<CiyesProgramme />} />
               <Route path="/cyes/tickets" element={<Summit />} />

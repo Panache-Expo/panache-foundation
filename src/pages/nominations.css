@@ -37,9 +37,9 @@
 }
 .nom-start > img {
   width: 100%;
-  height: clamp(560px, 49vw, 660px);
-  object-fit: cover;
-  object-position: 54% 50%;
+  height: auto;
+  align-self: center;
+  object-fit: contain;
   border-radius: 16px;
 }
 .nom-start button {
@@ -281,8 +281,7 @@
     padding: 10px;
   }
   .nom-start > img {
-    height: auto;
-    aspect-ratio: 1.45;
+    aspect-ratio: 4 / 3;
     border-radius: 10px;
   }
   #root:has(.nominations, .entry-form) > a.fixed {

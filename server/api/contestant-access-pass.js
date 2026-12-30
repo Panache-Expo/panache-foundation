@@ -1,3 +1,4 @@
+import { mailConfig } from "../mail-config.js";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -15,13 +16,7 @@ const EVENT_TICKETS_BASE_URL = (
   process.env.PANACHE_FRONTEND_BASE_URL ||
   ""
 ).replace(/\/+$/, "");
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
-const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
-const SMTP_SECURE =
-  String(process.env.SMTP_SECURE || "true").toLowerCase() !== "false";
-const SMTP_USER = process.env.SMTP_USER || "";
-const SMTP_PASS = process.env.SMTP_PASS || "";
-const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER || "";
+const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_FROM } = mailConfig();
 
 const EVENT_COLUMNS =
   "id, slug, title, short_title, event_date, event_date_label, venue, brand, status, sort_order, created_at, updated_at";

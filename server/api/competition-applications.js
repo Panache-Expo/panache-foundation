@@ -1,10 +1,11 @@
+import { sendRegistrationEmail } from "./send-registration-email.js";
+import { dashboardStatus } from "../dashboard-access.js";
 import { createClient } from "@supabase/supabase-js";
 
 const SUPABASE_URL =
   process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || "";
 const SUPABASE_SERVICE_ROLE_KEY =
   process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_ANON_KEY || "";
-const DASHBOARD_ACCESS_KEY = process.env.DASHBOARD_ACCESS_KEY || "";
 const envValue = (...names) => {
   for (const name of names) {
     const value = process.env[name];
@@ -21,8 +22,6 @@ const ADMIN_NOTIFICATION_EMAILS =
   "glenmue2020@gmail.com";
 const PARTICIPANTS_DASHBOARD_PATH =
   envValue("PARTICIPANTS_DASHBOARD_PATH") || "/panache-expo/participants-dashboard";
-const REGISTRATION_EMAIL_ENDPOINT = "/api/send-registration-email";
-
 const ALLOWED_COMPETITION_SLUGS = new Set([
   "cyes-summit-registration",
   "cyes-pitch-competition",
@@ -91,30 +90,15 @@ const parseBody = (req) => {
   return {};
 };
 
-const resolveHostname = (req) => normalizeText(req.headers.host) || "localhost";
-
-const resolveProtocol = (req) => {
-  const headerValue = normalizeText(req.headers["x-forwarded-proto"]);
-  return headerValue.startsWith("http") ? headerValue : headerValue.includes("https") ? "https" : "http";
-};
-
-const resolveDashboardUrl = (req, overrideUrl) => {
-  if (overrideUrl) {
-    return overrideUrl;
-  }
-  return `${resolveProtocol(req)}://${resolveHostname(req)}${PARTICIPANTS_DASHBOARD_PATH}`;
-};
-
-const sendRegistrationNotification = async (req, record, body, isFree) => {
+const sendRegistrationNotification = async (record, body, isFree) => {
   const applicantEmail = normalizeText(record.email);
   const competitionTitle =
     normalizeText(body.competitionTitle) || normalizeText(body.competition_title) || record.competition_slug;
   const applicationCode = normalizeText(record.application_code);
   const notificationEmails = normalizeAdminEmails(
-    body.notificationEmails ||
-      body.notification_emails ||
-      body.notificationRecipientEmails ||
-      body.adminEmails
+    record.competition_slug.startsWith("cyes-")
+      ? process.env.VITE_CYES_NOTIFICATION_EMAILS
+      : process.env.VITE_REGISTRATION_NOTIFICATION_EMAILS || process.env.VITE_PANACHE_NOTIFICATION_EMAILS
   );
 
   const postSubmitHref = normalizeText(
@@ -143,15 +127,6 @@ const sendRegistrationNotification = async (req, record, body, isFree) => {
     };
   }
 
-  const host = resolveHostname(req);
-  if (!host) {
-    return {
-      attempted: true,
-      skipped: true,
-      reason: "Host information is unavailable for notification API call.",
-    };
-  }
-
   const emailPayload = {
     applicantEmail: applicantEmail || "",
     applicantFirstName: normalizeText(record.first_name),
@@ -167,7 +142,7 @@ const sendRegistrationNotification = async (req, record, body, isFree) => {
     city: normalizeText(record.city),
     country: normalizeText(record.country),
     submittedAt: normalizeText(record.created_at),
-    dashboardUrl: resolveDashboardUrl(req, normalizeText(body.dashboardUrl)),
+    dashboardUrl: "https://panache-foundation.org" + PARTICIPANTS_DASHBOARD_PATH,
     adminEmails: notificationEmails.length
       ? notificationEmails
       : defaultAdminEmails,
@@ -183,15 +158,8 @@ const sendRegistrationNotification = async (req, record, body, isFree) => {
     };
   }
 
-  const requestUrl = `${resolveProtocol(req)}://${host}${REGISTRATION_EMAIL_ENDPOINT}`;
-
-  const response = await fetch(requestUrl, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(emailPayload),
-  });
-
-  const emailResponse = (await response.json().catch(() => null)) || {};
+  const response = await sendRegistrationEmail(emailPayload);
+  const emailResponse = response.payload;
   if (!response.ok) {
     return {
       attempted: true,
@@ -342,7 +310,6 @@ export default async function handler(req, res) {
     const isFreeSubmission = normalizeText(record.payment_platform) === "free";
     try {
       emailResult = await sendRegistrationNotification(
-        req,
         data,
         body,
         isFreeSubmission
@@ -364,6 +331,12 @@ export default async function handler(req, res) {
     });
   }
 
+  if (req.method === "GET" || req.method === "PATCH") {
+    res.setHeader("Cache-Control", "no-store");
+    const status = dashboardStatus(req);
+    if (status !== 200) return sendJson(res, status, { message: "Dashboard access required." });
+  }
+
   if (req.method === "GET") {
     const applicationCode = normalizeText(req.query?.application_code);
     if (!applicationCode) {
@@ -375,6 +348,7 @@ export default async function handler(req, res) {
     const { data, error } = await supabase
       .from("competition_applications")
       .select(selectColumns)
+      .in("competition_slug", [...ALLOWED_COMPETITION_SLUGS])
       .eq("application_code", applicationCode)
       .maybeSingle();
 
@@ -396,13 +370,6 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "PATCH") {
-    const accessKey = req.headers["x-dashboard-key"];
-    if (!DASHBOARD_ACCESS_KEY || accessKey !== DASHBOARD_ACCESS_KEY) {
-      return sendJson(res, 401, {
-        message: "Invalid dashboard access code.",
-      });
-    }
-
     const body = parseBody(req);
     const id = normalizeText(body.id);
     const updates = body.updates && typeof body.updates === "object" ? body.updates : {};
@@ -434,6 +401,7 @@ export default async function handler(req, res) {
     const { data, error } = await supabase
       .from("competition_applications")
       .update(normalizedUpdates)
+      .in("competition_slug", [...ALLOWED_COMPETITION_SLUGS])
       .eq("id", id)
       .select(selectColumns)
       .single();

@@ -1,5 +1,5 @@
 import { summit, summitLocation, tiers, dayOf } from "../../shared/summit.js";
-import { supportNumber } from "../../shared/support.js";
+import { ciyesNumber } from "../../shared/support.js";
 import PDFDocument from "pdfkit";
 import QRCode from "qrcode";
 export function requireValid(ok, message, statusCode = 409) {
@@ -118,7 +118,7 @@ export async function documentFor(
     fr
       ? "Rejoindre le groupe WhatsApp. Votre visuel suivra."
       : "Join your WhatsApp group. Your flyer will follow.",
-    `WhatsApp ${supportNumber}`,
+    `WhatsApp ${ciyesNumber}`,
   ];
   const qr = await QRCode.toBuffer(url, { width: 480 });
   const doc = new PDFDocument({ size: [420, 740], margin: 28 });

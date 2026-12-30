@@ -1,3 +1,4 @@
+import { dashboardStatus } from "../dashboard-access.js";
 import { createClient } from "@supabase/supabase-js";
 
 const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
@@ -29,11 +30,6 @@ const createAdminClient = () =>
     },
   });
 
-const getDashboardKeyFromRequest = (req) =>
-  req.headers["x-dashboard-key"] ||
-  req.headers["X-Dashboard-Key"] ||
-  req.headers["x-dashboard-access-key"];
-
 const assertServerConfiguration = (res) => {
   if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY || !DASHBOARD_ACCESS_KEY) {
     res.status(500).json({
@@ -46,14 +42,17 @@ const assertServerConfiguration = (res) => {
 };
 
 const assertAuthorized = (req, res) => {
-  const providedKey = getDashboardKeyFromRequest(req);
-
-  if (!providedKey || providedKey !== DASHBOARD_ACCESS_KEY) {
-    res.status(401).json({ message: "Invalid dashboard access code." });
+  const status = dashboardStatus(req);
+  if (status !== 200) {
+    res.status(status).json({ message: status === 429 ? "Too many attempts. Try again in a minute." : "Invalid dashboard access code." });
     return false;
   }
-
   return true;
+};
+
+const forReview = (row) => {
+  if (row.competition_slug === "ciyes-2027-pitch" && row.form_payload) delete row.form_payload.checkout;
+  return row;
 };
 
 const sanitizeUpdatePayload = (updates) => {
@@ -140,7 +139,7 @@ export default async function handler(req, res) {
       return res.status(500).json({ message: "Could not load applications." });
     }
 
-    return res.status(200).json({ applications: data });
+    return res.status(200).json({ applications: data.map(forReview) });
   }
 
   if (req.method === "PATCH") {
@@ -187,19 +186,18 @@ export default async function handler(req, res) {
 
     const safeUpdates = sanitizeUpdatePayload(updates);
 
-    const { data, error } = await admin
-      .from("competition_applications")
-      .update(safeUpdates)
-      .eq("id", id)
-      .select("*")
-      .single();
+    const query = admin.from("competition_applications").update(safeUpdates).eq("id", id);
+    if (Object.keys(safeUpdates).some((key) => key.startsWith("payment_"))) {
+      query.not("competition_slug", "like", "ciyes-2027-%");
+    }
+    const { data, error } = await query.select("*").single();
 
     if (error) {
       console.error("Failed to update competition application", error);
       return res.status(500).json({ message: "Could not update application." });
     }
 
-    return res.status(200).json({ application: data });
+    return res.status(200).json({ application: forReview(data) });
   }
 
   res.setHeader("Allow", "GET, PATCH");

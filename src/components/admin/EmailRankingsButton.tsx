@@ -4,7 +4,6 @@ import { Loader2, Mail } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
 
-const DASHBOARD_ACCESS_KEY_STORAGE = "panache-dashboard-access-key";
 const RANKINGS_EMAIL_API_URL =
   import.meta.env.VITE_RANKINGS_EMAIL_API_URL || "/api/email-rankings";
 
@@ -13,7 +12,7 @@ const dashboardPaths = new Set([
   "/admin/participants",
 ]);
 
-export const EmailRankingsButton = () => {
+export const EmailRankingsButton = ({ accessKey }: { accessKey: string }) => {
   const { pathname } = useLocation();
   const { toast } = useToast();
   const [isSending, setIsSending] = useState(false);
@@ -23,11 +22,6 @@ export const EmailRankingsButton = () => {
   }
 
   const handleEmailRankings = async () => {
-    const accessKey =
-      typeof window === "undefined"
-        ? ""
-        : window.sessionStorage.getItem(DASHBOARD_ACCESS_KEY_STORAGE) || "";
-
     if (!accessKey) {
       toast({
         title: "Unlock dashboard first",

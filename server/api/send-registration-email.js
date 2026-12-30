@@ -1,3 +1,5 @@
+import { ciyesEmail } from "../../shared/support.js";
+import { mailConfig } from "../mail-config.js";
 import nodemailer from "nodemailer";
 import addressparser from "nodemailer/lib/addressparser/index.js";
 
@@ -11,44 +13,12 @@ const envValue = (...names) => {
   return "";
 };
 
-const SMTP_HOST = envValue("SMTP_HOST", "PANACHE_SMTP_HOST") || "smtp.gmail.com";
-const SMTP_PORT = Number(envValue("SMTP_PORT", "PANACHE_SMTP_PORT") || 465);
-const SMTP_SECURE_SETTING = envValue("SMTP_SECURE", "PANACHE_SMTP_SECURE");
-const SMTP_SECURE =
-  SMTP_SECURE_SETTING
-    ? String(SMTP_SECURE_SETTING).toLowerCase() !== "false"
-    : SMTP_PORT === 465;
-const SMTP_USER = envValue("SMTP_USER", "SMTP_USERNAME", "PANACHE_SMTP_USER", "PANACHE_SMTP_USERNAME");
-const SMTP_PASS = envValue("SMTP_PASS", "SMTP_PASSWORD", "PANACHE_SMTP_PASS", "PANACHE_SMTP_PASSWORD");
-const SMTP_FROM = envValue("SMTP_FROM", "PANACHE_SMTP_FROM", "PANACHE_SMTP_FROM_EMAIL") || SMTP_USER || "";
+const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_FROM } = mailConfig();
 const REGISTRATION_SUPPORT_EMAIL =
-  envValue("REGISTRATION_SUPPORT_EMAIL", "PANACHE_SUPPORT_EMAIL") || SMTP_USER || "";
+  envValue("REGISTRATION_SUPPORT_EMAIL", "PANACHE_SUPPORT_EMAIL") || process.env.SMTP_USER || addressparser(SMTP_FROM)[0]?.address || "";
 const ADMIN_NOTIFICATION_EMAILS =
   envValue("ADMIN_NOTIFICATION_EMAILS", "PANACHE_NOTIFICATION_EMAILS") ||
   "glenmue2020@gmail.com";
-const PARTICIPANTS_DASHBOARD_PATH =
-  envValue("PARTICIPANTS_DASHBOARD_PATH") || "/panache-expo/participants-dashboard";
-
-const sendJson = (res, statusCode, payload) => {
-  res.statusCode = statusCode;
-  res.setHeader("Content-Type", "application/json; charset=utf-8");
-  res.end(JSON.stringify(payload));
-};
-
-const parseBody = (req) => {
-  if (req.body && typeof req.body === "object") {
-    return req.body;
-  }
-  if (typeof req.body === "string") {
-    try {
-      return JSON.parse(req.body);
-    } catch {
-      return {};
-    }
-  }
-  return {};
-};
-
 const normalizeText = (value) => {
   if (value === undefined || value === null) {
     return "";
@@ -137,23 +107,6 @@ const createVerifiedTransporter = async () => {
   throw lastError || new Error("Could not connect to the SMTP server.");
 };
 
-const resolveDashboardUrl = (req, dashboardUrlFromBody) => {
-  if (dashboardUrlFromBody) {
-    return dashboardUrlFromBody;
-  }
-
-  const host = normalizeText(req.headers.host);
-  if (!host) {
-    return `https://panache-expo.com${PARTICIPANTS_DASHBOARD_PATH}`;
-  }
-
-  const protocol =
-    normalizeText(req.headers["x-forwarded-proto"]).includes("https")
-      ? "https"
-      : "http";
-  return `${protocol}://${host}${PARTICIPANTS_DASHBOARD_PATH}`;
-};
-
 const buildApplicantText = ({
   applicantFirstName,
   competitionTitle,
@@ -201,6 +154,10 @@ Submitted at: ${submittedAt || "N/A"}
 
 Open dashboard: ${dashboardUrl}
 `.trim();
+
+const safeHtml = (fields) => Object.fromEntries(Object.entries(fields).map(([key, value]) => [
+  key, typeof value === "string" ? value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;") : value,
+]));
 
 const buildApplicantHtml = ({
   applicantFirstName,
@@ -273,24 +230,15 @@ const buildAdminHtml = ({
   `;
 };
 
-export default async function handler(req, res) {
-  if (req.method === "OPTIONS") {
-    res.setHeader("Allow", "POST,OPTIONS");
-    return sendJson(res, 200, { ok: true });
-  }
-
-  if (req.method !== "POST") {
-    res.setHeader("Allow", "POST,OPTIONS");
-    return sendJson(res, 405, { message: "Method not allowed." });
-  }
-
+// Only the server may send a receipt, after successfully storing a registration.
+export async function sendRegistrationEmail(body) {
+  const result = (ok, payload) => ({ ok, payload });
   if (!SMTP_USER || !SMTP_PASS || !SMTP_FROM) {
-    return sendJson(res, 500, {
+    return result(false, {
       message: "SMTP is not configured on the server.",
     });
   }
 
-  const body = parseBody(req);
   const applicantEmail = normalizeText(body.applicantEmail);
   const applicantFirstName = normalizeText(body.applicantFirstName);
   const competitionTitle = normalizeText(body.competitionTitle);
@@ -306,22 +254,23 @@ export default async function handler(req, res) {
   const email = normalizeText(body.email);
   const phone = normalizeText(body.phone);
   const submittedAt = normalizeText(body.submittedAt);
-  const dashboardUrl = resolveDashboardUrl(req, normalizeText(body.dashboardUrl));
+  const dashboardUrl = body.dashboardUrl;
   const adminEmails = normalizeAdminEmails(body.adminEmails);
   const defaultAdminEmails = normalizeAdminEmails(
     ADMIN_NOTIFICATION_EMAILS || REGISTRATION_SUPPORT_EMAIL
   );
 
   if (!applicantEmail || !competitionTitle || !applicationCode) {
-    return sendJson(res, 400, {
+    return result(false, {
       message:
         "applicantEmail, competitionTitle, and applicationCode are required.",
     });
   }
 
   const actionHref = isFree ? postSubmitHref || paymentHref : paymentHref || postSubmitHref;
-  if (!actionHref) {
-    return sendJson(res, 400, {
+  if (!/^https:\/\/(?:chat\.whatsapp\.com|whatsapp\.com|ayati\.me)\/[A-Za-z0-9/_?=&%-]+$/.test(actionHref) ||
+      !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(applicantEmail)) {
+    return result(false, {
       message: "postSubmitHref/paymentHref is required.",
     });
   }
@@ -332,7 +281,7 @@ export default async function handler(req, res) {
   try {
     transporter = await createVerifiedTransporter();
   } catch (error) {
-    return sendJson(res, 500, {
+    return result(false, {
       message: getErrorMessage(
         error,
         "Could not connect to the registration email server."
@@ -357,7 +306,7 @@ export default async function handler(req, res) {
           actionLabel,
           isFree,
         }),
-        html: buildApplicantHtml({
+        html: buildApplicantHtml(safeHtml({
           applicantFirstName,
           competitionTitle,
           applicationCode,
@@ -365,7 +314,7 @@ export default async function handler(req, res) {
           actionHref,
           actionLabel,
           isFree,
-        }),
+        })),
       })
     );
   }
@@ -394,7 +343,7 @@ export default async function handler(req, res) {
               dashboardUrl,
               submittedAt,
             }),
-            html: buildAdminHtml({
+            html: buildAdminHtml(safeHtml({
               applicantFirstName,
               competitionTitle,
               competitionSlug,
@@ -406,7 +355,7 @@ export default async function handler(req, res) {
               country,
               dashboardUrl,
               submittedAt,
-            }),
+            })),
           })
         )
       )
@@ -416,7 +365,7 @@ export default async function handler(req, res) {
   try {
     await Promise.all(mailTasks);
   } catch (error) {
-    return sendJson(res, 500, {
+    return result(false, {
       message: getErrorMessage(
         error,
         "Could not send the registration notification email."
@@ -424,7 +373,7 @@ export default async function handler(req, res) {
     });
   }
 
-  return sendJson(res, 200, {
+  return result(true, {
     ok: true,
     message:
       recipientType === "both"
@@ -448,6 +397,7 @@ export async function notifyNomination(id, { lang, email }) {
   const results = await Promise.allSettled([
     mail.sendMail({
       from,
+      replyTo: ciyesEmail,
       to: email,
       subject,
       text: text + "\n\n" + (fr ? "Référence" : "Reference") + " · " + id,
@@ -461,4 +411,25 @@ export async function notifyNomination(id, { lang, email }) {
   ]);
   if (results[1].status === "rejected") console.error("Committee notification failed", id);
   return results[0].status === "fulfilled";
+}
+
+export async function notifyTeamApplicant({ email, application_code, competition_slug, form_payload }) {
+  const fr = form_payload.language === "fr";
+  const volunteer = competition_slug === "ciyes-2027-volunteers";
+  const address = addressparser(SMTP_FROM)[0]?.address;
+  if (!address || !SMTP_PASS || !SMTP_USER) return false;
+  const role = volunteer ? (fr ? "Bénévoles" : "Volunteers") : (fr ? "Ambassadeurs" : "Ambassadors");
+  const notice = volunteer
+    ? (fr ? "Nous contacterons les bénévoles présélectionnés sur WhatsApp." : "We’ll contact shortlisted volunteers on WhatsApp.")
+    : (fr ? "Notre équipe vous contactera sur WhatsApp sous 48 heures." : "Our team will contact you on WhatsApp within 48 hours.");
+  const mail = await createVerifiedTransporter();
+  await mail.sendMail({
+    from: { name: "CIYES 2027", address },
+    to: { address: email, name: "" },
+    replyTo: ciyesEmail,
+    subject: "CIYES 2027 · " + role + (fr ? " · Candidature reçue" : " · Application received"),
+    text: (fr ? "Merci pour votre candidature !" : "Thank you for applying!") + "\n\n" + notice +
+      "\n\n" + (fr ? "Référence" : "Reference") + " · " + application_code,
+  });
+  return true;
 }

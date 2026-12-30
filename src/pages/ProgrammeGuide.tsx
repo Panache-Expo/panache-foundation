@@ -3,10 +3,10 @@ import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { InkText } from "@/components/InkText";
 import type { forms } from "../../shared/programmes";
-import discussion from "@/assets/ciyes/conversation.webp";
-import demonstration from "@/assets/ciyes/demo.webp";
-import produce from "@/assets/ciyes/produce.webp";
-import campus from "@/assets/CYESBackground.jpeg";
+import meeting from "@/assets/ciyes/meeting.webp";
+import demo from "@/assets/ciyes/demo.webp";
+import canvases from "@/assets/ciyes/canvases.webp";
+import delegation from "@/assets/ciyes/delegation.webp";
 import team from "@/assets/ciyes/team.webp";
 
 type Translate = (en: string, fr: string) => string;
@@ -35,7 +35,7 @@ export function ProgrammeGuide({
           <ol data-sequence="" className="grid gap-8 md:grid-cols-3 md:gap-5">
             {[
               [
-                produce,
+                canvases,
                 t("Show your work", "Montrez votre travail"),
                 t(
                   "Bring a finished piece, your tools or a product sample. Walk visitors through one step they can see up close.",
@@ -43,7 +43,7 @@ export function ProgrammeGuide({
                 ),
               ],
               [
-                demonstration,
+                demo,
                 t("Hand over the tools", "Passez à la pratique"),
                 t(
                   "Visitors pick a small group. Give each person a task, watch their first attempt and offer one thing to try differently.",
@@ -51,7 +51,7 @@ export function ProgrammeGuide({
                 ),
               ],
               [
-                discussion,
+                meeting,
                 t("Keep in touch", "Gardez le contact"),
                 t(
                   "Explain what it costs to get started. Share a way to reach you for training, mentoring or an apprenticeship.",
@@ -273,7 +273,7 @@ export function ProgrammeGuide({
           className="relative aspect-[4/3] overflow-hidden rounded-2xl"
           data-rise=""
         >
-          {[campus, team].map((src, i) => (
+          {[delegation, team].map((src, i) => (
             <img
               key={src}
               src={src}

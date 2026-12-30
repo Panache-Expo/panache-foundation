@@ -1,5 +1,6 @@
+import { notifyTeamApplicant } from "./send-registration-email.js";
 import { createClient } from "@supabase/supabase-js";
-import { forms, visible, valid } from "../../shared/programmes.js";
+import { forms, visible, valid, isTeamRole, recruitmentClosed } from "../../shared/programmes.js";
 export function application({ kind, answers: a, id, lang }) {
   if (
     !Object.hasOwn(forms, kind) ||
@@ -22,7 +23,7 @@ export function application({ kind, answers: a, id, lang }) {
   return {
     application_code: "CIYES27-" + kind + "-" + id,
     competition_slug: "ciyes-2027-" + kind,
-    category: data.role || data.sector,
+    category: kind === "volunteers" ? "Volunteer" : data.role || data.sector,
     first_name: first,
     last_name: rest.join(" "),
     email: a.email.trim(),
@@ -85,6 +86,7 @@ export default async function handler(req, res) {
         .eq("payment_reference", r.payment_reference);
       return result.error ? send(503) : send(200, { paid: true });
     }
+    if (isTeamRole(b.kind) && recruitmentClosed()) return send(410);
     const record = application(b);
     if (!record) return send(400);
     const pitch = b.kind === "pitch";
@@ -97,6 +99,14 @@ export default async function handler(req, res) {
     }
     const { error, data } = await table().insert(record).select("id").single();
     if (error && error.code !== "23505") return send(503);
+    if (!error && isTeamRole(b.kind)) {
+      // A failed receipt must never cause an applicant to resubmit.
+      try {
+        if (!await notifyTeamApplicant(record)) console.warn("CIYES receipt not configured", data.id);
+      } catch {
+        console.error("CIYES receipt failed", data.id);
+      }
+    }
     if (!pitch) return send(200, { reference: record.application_code });
     if (error) {
       const { data: old } = await table()

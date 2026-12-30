@@ -12,18 +12,19 @@ import {
 } from "@/lib/registration-links";
 import { ArrowUpRight } from "lucide-react";
 
-const email = "thepanacheexpo@gmail.com";
+import { ciyesEmail, ciyesNumber, ciyesWhatsApp } from "../../shared/support.js";
 
 export const ContactPage = () => {
   const { toast } = useToast();
   const cyes = useLocation().pathname.startsWith("/cyes");
+  const email = cyes ? ciyesEmail : "thepanacheexpo@gmail.com";
   const [lang, setLang] = useState(detectCiyesLang);
   const t = (en: string, fr: string) => (cyes && lang === "fr" ? fr : en);
   function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const subject = encodeURIComponent(
-      `${cyes ? "CYES" : "Panache Expo"} Contact Form: ${data.get("subject")}`,
+      `${cyes ? "CIYES" : "Panache Expo"} Contact Form: ${data.get("subject")}`,
     );
     const body = encodeURIComponent(
       `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`,
@@ -69,8 +70,8 @@ export const ContactPage = () => {
               <a className="underline" href={"mailto:" + email}>
                 {email}
               </a>
-              <a href={PANACHE_SUPPORT_WHATSAPP_HREF}>
-                WhatsApp {PANACHE_SUPPORT_WHATSAPP_NUMBER}
+              <a href={cyes ? ciyesWhatsApp : PANACHE_SUPPORT_WHATSAPP_HREF}>
+                WhatsApp {cyes ? ciyesNumber : PANACHE_SUPPORT_WHATSAPP_NUMBER}
               </a>
               <Link
                 className="font-medium text-primary hover:underline"
@@ -163,7 +164,7 @@ export const ContactPage = () => {
                   )}
                 </p>
                 <a
-                  href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                  href={cyes ? ciyesWhatsApp : PANACHE_SUPPORT_WHATSAPP_HREF}
                   className="programme-link"
                 >
                   {t("Get help on WhatsApp", "Obtenir de l’aide sur WhatsApp")}{" "}
