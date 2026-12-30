@@ -94,6 +94,9 @@ export async function documentFor(
 ) {
   const fr = order.provider_payload.lang === "fr",
     vip = ticketPackage.slug === "vip";
+  const invite = vip
+    ? "https://chat.whatsapp.com/CiCZsUH6L4n5LRhgM6y1jz?s=cl&p=a&iam=2"
+    : "https://chat.whatsapp.com/BcvelS51XSZ623PLrb1Ov0?s=cl&p=a&iam=2";
   const title = fr ? (vip ? "Pass VIP" : "Pass standard") : ticketPackage.name;
   const lines = [
     event.title,
@@ -113,8 +116,8 @@ export async function documentFor(
       ? "Présentez ce code une fois par jour."
       : "Show this code once each day.",
     fr
-      ? "Panache enverra votre visuel et l’invitation à la communauté séparément."
-      : "Panache will send your flyer and community invitation separately.",
+      ? "Rejoindre le groupe WhatsApp. Votre visuel suivra."
+      : "Join your WhatsApp group. Your flyer will follow.",
     `WhatsApp ${supportNumber}`,
   ];
   const qr = await QRCode.toBuffer(url, { width: 480 });
@@ -136,9 +139,10 @@ export async function documentFor(
       .fillColor(i < 2 ? "white" : "#171411")
       .font(i < 3 ? "Helvetica-Bold" : "Helvetica")
       .fontSize(i < 2 ? 23 : i < 4 ? 17 : 13)
-      .text(line, { align: "center" })
+      .text(line, { align: "center", ...(i === 9 ? { link: invite, underline: true } : {}) })
       .moveDown(0.5);
   });
   doc.end();
+  lines[9] += " " + invite;
   return { pdf: await pdf, lines };
 }

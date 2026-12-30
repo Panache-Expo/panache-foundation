@@ -6,6 +6,8 @@
     { "source": "/foundation", "destination": "/share/foundation.html" },
     { "source": "/privacy-policy", "destination": "/share/privacy-policy.html" },
     { "source": "/cyes", "destination": "/share/cyes.html" },
+    { "source": "/cyes/workshop", "destination": "/share/cyes-workshop.html" },
+    { "source": "/cyes/ambassadors", "destination": "/share/cyes-ambassadors.html" },
     { "source": "/cyes/hackathon", "destination": "/share/cyes-hackathon.html" },
     { "source": "/cyes/tickets", "destination": "/share/cyes-tickets.html" },
     { "source": "/cyes/pitch-competition", "destination": "/share/cyes-pitch-competition.html" },

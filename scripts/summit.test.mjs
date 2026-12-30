@@ -19,7 +19,7 @@ test("pending dates allow early registration but no admission", () => {
 test("rates, missing venue, closure", () => {
   for (const [phase, r, v] of [
     ["early", 10000, 25000],
-    ["late", 15000, 35000],
+    ["late", 25000, 45000],
     ["closed", 0, 0],
     ["upcoming", 0, 0],
   ]) {
@@ -57,17 +57,19 @@ test("Cameroon midnight and duplicate scans", async (t) => {
 test("manager requires authentication", () =>
   assert.rejects(manage(null, { headers: {} }, {}), /Manager/));
 test("English and French QR PDFs", async () => {
-  for (const lang of ["en", "fr"]) {
-    const { pdf, lines } = await documentFor(
-      {
-        event,
-        ticket: { buyer_name: "Test Person", ticket_code: "TEST" },
-        ticketPackage: { slug: "vip", name: "VIP Delegate Pass" },
-        order: { provider_payload: { lang }, amount_xaf: 25000 },
-      },
-      "https://example.org/test",
-    );
-    assert.equal(pdf.slice(0, 4).toString(), "%PDF");
-    assert.match(lines[5], lang === "fr" ? /Ateliers/ : /Workshops/);
-  }
+  for (const lang of ["en", "fr"])
+    for (const slug of ["vip", "regular"]) {
+      const { pdf, lines } = await documentFor(
+        {
+          event,
+          ticket: { buyer_name: "Test Person", ticket_code: "TEST" },
+          ticketPackage: { slug, name: slug + " Delegate Pass" },
+          order: { provider_payload: { lang }, amount_xaf: 25000 },
+        },
+        "https://example.org/test",
+      );
+      assert.equal(pdf.slice(0, 4).toString(), "%PDF");
+      assert.match(lines[5], lang === "fr" ? /Ateliers/ : /Workshops/);
+      assert.ok(lines[9].includes(slug === "vip" ? "CiCZsUH6" : "BcvelS51"));
+    }
 });

@@ -20,7 +20,7 @@ import CYESVotingPage from "./pages/CYESVotingPage";
 import CYESLeaderboardPage from "./pages/CYESLeaderboardPage";
 import CYESContestantVotesPage from "./pages/CYESContestantVotesPage";
 import CYESRegisterPage from "./pages/CYESRegisterPage";
-import CYESPitchCompetitionPage from "./pages/CYESPitchCompetitionPage";
+import CiyesProgramme from "./pages/CiyesProgramme";
 import CharityNightPage from "./pages/CharityNightPage";
 import ExhibitionStandsPage from "./pages/ExhibitionStandsPage";
 import Panache360Page from "./pages/Panache360Page";
@@ -208,8 +208,10 @@ const App = () => (
               <Route path="/cyes/contestants/:slug/access-pass" element={<CYESContestantVotesPage />} />
               <Route path="/cyes/contestants/:slug/access-pass/*" element={<CYESContestantVotesPage />} />
               <Route path="/cyes/register" element={<CYESRegisterPage />} />
+              <Route path="/cyes/workshop" element={<CiyesProgramme key="workshop" kind="workshop" />} />
+              <Route path="/cyes/ambassadors" element={<CiyesProgramme key="ambassadors" kind="ambassadors" />} />
               <Route path="/cyes/hackathon" element={<AgriHack />} />
-              <Route path="/cyes/pitch-competition" element={<CYESPitchCompetitionPage />} />
+              <Route path="/cyes/pitch-competition" element={<CiyesProgramme />} />
               <Route path="/cyes/tickets" element={<Summit />} />
               <Route path="/cyes/tickets/summit/verify" element={<Summit verify />} />
               <Route path="/admin/ciyes-tickets" element={<Manager />} />
