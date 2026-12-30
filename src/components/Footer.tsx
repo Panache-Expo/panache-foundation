@@ -1,3 +1,4 @@
+import { ciyesWhatsApp, ciyesNumber } from "../../shared/support.js";
 import { Button } from "@/components/ui/button";
 import { WhatsAppLogo } from "@/components/WhatsAppLogo";
 import {
@@ -148,7 +149,7 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                 </a>
               ) : null}
               <a
-                href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                href={isCyesVariant ? ciyesWhatsApp : PANACHE_SUPPORT_WHATSAPP_HREF}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/78 px-5 py-3 font-sans text-sm font-semibold text-ink transition-colors hover:bg-white"
@@ -157,9 +158,9 @@ export const Footer = ({ variant = "panache" }: FooterProps) => {
                 Get help on WhatsApp
               </a>
               <p className=" font-sans text-sm leading-relaxed text-ink/62">
-                Panache and CIYES registration support
+                {isCyesVariant ? "CIYES" : "Panache"} registration support
                 <span className="block font-semibold text-ink">
-                  {PANACHE_SUPPORT_WHATSAPP_NUMBER}
+                  {isCyesVariant ? ciyesNumber : PANACHE_SUPPORT_WHATSAPP_NUMBER}
                 </span>
               </p>
             </div>

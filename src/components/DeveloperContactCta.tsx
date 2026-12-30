@@ -1,3 +1,4 @@
+import { ciyesWhatsApp, ciyesNumber } from "../../shared/support.js";
 import { Loader2, Mail } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "react-router-dom";
@@ -20,8 +21,10 @@ export const DeveloperContactCta = () => {
   const location = useLocation();
   const [isSendingRankings, setIsSendingRankings] = useState(false);
   const [rankingsMessage, setRankingsMessage] = useState("");
+  const cyes = location.pathname.startsWith("/cyes") || ["/", "/waitlist"].includes(location.pathname);
+  const phone = cyes ? ciyesNumber : PANACHE_SUPPORT_WHATSAPP_NUMBER;
   const isRevenueDashboard = location.pathname === "/admin/panache-dor-revenue";
-  if (["/foundation", "/admin/participants", "/panache-expo/participants-dashboard", "/cyes/tickets", "/cyes/tickets/summit/verify", "/admin/ciyes-tickets", "/cyes/awards-night/2026"].includes(location.pathname)) return null;
+  if (["/cyes/ambassadors", "/cyes/exhibition-stands", "/foundation", "/admin/participants", "/panache-expo/participants-dashboard", "/cyes/tickets", "/cyes/tickets/summit/verify", "/admin/ciyes-tickets", "/cyes/awards-night/2026"].includes(location.pathname)) return null;
 
   const emailRankings = async () => {
     const accessKey = window.sessionStorage.getItem(DASHBOARD_ACCESS_KEY_STORAGE) || "";
@@ -97,11 +100,11 @@ export const DeveloperContactCta = () => {
 
   return (
     <a
-      href={PANACHE_AGENT_WHATSAPP_HREF}
+      href={cyes ? ciyesWhatsApp : PANACHE_AGENT_WHATSAPP_HREF}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Contact Panache support on WhatsApp at ${PANACHE_SUPPORT_WHATSAPP_NUMBER}`}
-      title={`WhatsApp support ${PANACHE_SUPPORT_WHATSAPP_NUMBER}`}
+      aria-label={`Contact ${cyes ? "CIYES" : "Panache"} support on WhatsApp at ${phone}`}
+      title={`WhatsApp support ${phone}`}
       onClick={() =>
         trackEvent("panache_agent_whatsapp_clicked", {
           placement: "floating_cta",

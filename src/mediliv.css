@@ -218,28 +218,20 @@
   font-family: Matter, sans-serif;
   border-bottom: 1px solid hsl(var(--border));
 }
-@media (max-width: 1040px) {
-  .ciyes-nav nav {
-    order: 3;
-    width: 100%;
-    justify-content: space-between;
-  }
-}
-@media (max-width: 620px) {
+@media (max-width: 940px) {
   .ciyes-nav {
     width: 94%;
     padding: 12px 0;
-    gap: 10px;
+    gap: 6px;
   }
-  .ciyes-nav nav {
-    gap: 0;
-    padding: 3px;
-    font-size: clamp(11px, 3.15vw, 14px);
+  .ciyes-nav .liquid-nav__item {
+    padding-inline: 6px;
   }
-  .ciyes-nav nav .liquid-nav__item {
-    padding: 0 clamp(2px, 1vw, 5px);
-    gap: 1px;
+  .ciyes-nav :is(.nav-secondary, .liquid-nav__cta) {
+    padding-inline: 10px;
   }
+}
+@media (max-width: 620px) {
   .nav-secondary {
     padding-inline: 9px;
   }
@@ -528,13 +520,13 @@
   border-radius: 1.35cqw;
   aspect-ratio: 0.88;
 }
-.summit-collage img:nth-child(1) {
+.summit-collage > img:nth-child(1) {
   width: 19%;
   left: 66%;
   top: 4%;
   transform: rotate(-5deg);
 }
-.summit-collage img:nth-child(2) {
+.summit-collage > img:nth-child(2) {
   top: 25%;
   left: 75%;
   width: 19%;
@@ -542,21 +534,21 @@
   object-position: center 25%;
   transform: rotate(4deg);
 }
-.summit-collage img:nth-child(3) {
+.summit-collage > img:nth-child(3) {
   top: 37%;
   left: 51.5%;
   width: 19.5%;
   transform: rotate(-3deg);
-  object-position: 65%;
+  object-position: 50%;
 }
-.summit-collage img:nth-child(4) {
+.summit-collage > img:nth-child(4) {
   top: 54%;
   left: 25%;
   width: 18%;
   transform: rotate(-9deg);
-  object-position: 66%;
+  object-position: 39%;
 }
-.summit-collage img:nth-child(5) {
+.summit-collage > img:nth-child(5) {
   width: 14%;
   left: 7%;
   top: 58%;
@@ -568,15 +560,15 @@
   width: 13%;
   transform: rotate(6deg);
 }
-.summit-collage img:nth-child(7) {
+.summit-collage > img:nth-child(7) {
   top: 68%;
   left: 41%;
   width: 17%;
   transform: rotate(-5deg);
-  object-position: 73%;
+  object-position: 46%;
   aspect-ratio: 0.76;
 }
-.summit-collage img:nth-child(8) {
+.summit-collage > img:nth-child(8) {
   top: 61%;
   left: 73%;
   width: 19%;
@@ -649,7 +641,7 @@
   .summit-poster .invitation {
     top: 3%;
   }
-  .summit-collage img:nth-child(4) {
+  .summit-collage > img:nth-child(4) {
     top: 51%;
   }
 }
@@ -682,26 +674,26 @@
   .summit-collage > :is(img, a) {
     border-radius: 2vw;
   }
-  .summit-collage img:nth-child(1) {
+  .summit-collage > img:nth-child(1) {
     top: 4%;
     left: 55%;
     width: 22%;
   }
-  .summit-collage img:nth-child(2) {
+  .summit-collage > img:nth-child(2) {
     top: 22%;
     left: 74%;
   }
-  .summit-collage img:nth-child(3) {
+  .summit-collage > img:nth-child(3) {
     top: 12%;
     left: 33%;
     width: 19%;
   }
-  .summit-collage img:nth-child(4) {
+  .summit-collage > img:nth-child(4) {
     top: 19%;
     left: 10%;
     width: 21%;
   }
-  .summit-collage img:nth-child(5) {
+  .summit-collage > img:nth-child(5) {
     top: 50%;
   }
   .summit-collage > a {
@@ -709,12 +701,12 @@
     left: 17%;
     width: 20%;
   }
-  .summit-collage img:nth-child(7) {
+  .summit-collage > img:nth-child(7) {
     top: 46%;
     left: 39%;
     width: 25%;
   }
-  .summit-collage img:nth-child(8) {
+  .summit-collage > img:nth-child(8) {
     top: 60%;
     width: 20%;
   }
@@ -1265,22 +1257,22 @@ a.programme-row:hover {
   }
 }
 
-.agrihack .programme-hero {
+:is(.agrihack, .prize-programme) .programme-hero {
   min-height: 0;
   padding-block: 36px;
   font-variant-numeric: normal;
 }
-.agrihack .programme-hero .programme-copy {
+:is(.agrihack, .prize-programme) .programme-hero .programme-copy {
   font-size: 20px;
   line-height: 1.35;
   margin: 21px 0 24px;
 }
 @media (max-width: 899px) {
-  .agrihack .programme-hero {
+  :is(.agrihack, .prize-programme) .programme-hero {
     padding-top: 24px;
     gap: 24px;
   }
-  .agrihack .programme-hero .programme-copy {
+  :is(.agrihack, .prize-programme) .programme-hero .programme-copy {
     font-size: 17px;
     margin: 16px 0 20px;
   }
@@ -1301,4 +1293,10 @@ a.programme-row:hover {
 }
 .entry-form [hidden] {
   display: none;
+}
+
+.prize-programme .programme-hero h1 {
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }

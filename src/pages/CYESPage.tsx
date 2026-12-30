@@ -9,14 +9,11 @@ import { SponsorsMarquee } from "@/components/SponsorsMarquee";
 
 import { Button } from "@/components/ui/button";
 import { CYES_WHATSAPP_CHANNEL_URL } from "@/lib/registration-links";
-import victor from "@/assets/victor.png";
-import summitSpeaker from "@/assets/speaker3.jpeg";
-import speaker from "@/assets/speaker5.jpeg";
-import nana from "@/assets/nana.jpeg";
-import yannick from "@/assets/yannick.jpeg";
-import makeup from "@/assets/mediliv/Makeup.webp";
-import lash from "@/assets/mediliv/Lash.webp";
-import nails from "@/assets/mediliv/NailArt.webp";
+import guest from "@/assets/ciyes/guest.webp";
+import visitor from "@/assets/ciyes/visitor.webp";
+import tour from "@/assets/ciyes/tour.webp";
+import conversation from "@/assets/ciyes/conversation.webp";
+import cosmetics from "@/assets/ciyes/cosmetics.webp";
 import bulb from "@/assets/mediliv/bulb.svg";
 import sound from "@/assets/mediliv/sound.svg";
 import people from "@/assets/mediliv/people.svg";
@@ -24,17 +21,10 @@ import check from "@/assets/mediliv/check.svg";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 
-import keynote from "@/assets/speaker1.jpeg";
-import conversation from "@/assets/CYES.jpeg";
-import workshop from "@/assets/BraidingWorkshop.jpeg";
-import awards from "@/assets/CYESCDAwards.jpeg";
-import stageLeft from "@/assets/speaker2.jpeg";
-import stageRight from "@/assets/speaker4.jpeg";
-
 const highlights = [
   {
     icon: sound,
-    photo: keynote,
+    photo: guest,
     title: "Keynotes",
     frTitle: "Conférences",
     description:
@@ -54,17 +44,17 @@ const highlights = [
   },
   {
     icon: bulb,
-    photo: workshop,
+    photo: cosmetics,
     title: "Workshops",
     frTitle: "Ateliers pratiques",
     description:
-      "Practise explaining your offer and explore ways to reach customers online.",
+      "Watch a demonstration, try a skill in a small group and ask what it takes to start a business.",
     frDescription:
-      "Apprenez à présenter votre offre et à trouver des clients en ligne.",
+      "Observez une démonstration, exercez-vous en petit groupe et posez vos questions sur la création d’entreprise.",
   },
   {
     icon: check,
-    photo: awards,
+    photo: "/ciyes/team/22.webp",
     title: "Awards night",
     frTitle: "Remise des prix",
     description:
@@ -122,6 +112,10 @@ function SummitHighlights({ fr }: { fr: boolean }) {
           ))}
         </div>
       </div>
+      <Link className="programme-link mt-5" to="/cyes/register">
+        {fr ? "Toutes les façons de participer" : "Explore ways to participate"}
+        <ArrowRight size={18} aria-hidden />
+      </Link>
     </section>
   );
 }
@@ -200,16 +194,16 @@ const CYESPage = () => {
             </div>
             <div className="summit-collage">
               {[
-                victor,
-                nana,
-                makeup,
-                lash,
-                speaker,
-                yannick,
-                nails,
-                summitSpeaker,
+                "/ciyes/team/26.webp",
+                "/ciyes/team/25.webp",
+                visitor,
+                "/ciyes/team/8.webp",
+                "/ciyes/team/24.webp",
+                "/ciyes/team/33.webp",
+                tour,
+                "/ciyes/team/11.webp",
               ].map((src, i) =>
-                src === yannick ? (
+                src === "/ciyes/team/33.webp" ? (
                   <Link
                     key={i}
                     to="/panache-expo/blog/yannick-cabrel"
@@ -325,7 +319,11 @@ const CYESPage = () => {
           </div>
           <figure>
             <div data-portraits="" className="speaker-strip">
-              {[stageLeft, stageRight, speaker].map((src) => (
+              {[
+                "/ciyes/team/31.webp",
+                "/ciyes/team/30.webp",
+                "/ciyes/team/15.webp",
+              ].map((src) => (
                 <div key={src} data-photo="">
                   <img src={src} loading="lazy" alt="" />
                 </div>
@@ -333,8 +331,8 @@ const CYESPage = () => {
             </div>
             <figcaption className="mt-3 text-sm text-ink/70">
               {fr
-                ? "Photos des éditions précédentes."
-                : "Photos from past events."}
+                ? "Membres du comité d’organisation du CIYES."
+                : "Members of the CIYES organising team."}
             </figcaption>
           </figure>
         </section>

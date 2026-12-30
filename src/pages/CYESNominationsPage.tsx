@@ -13,7 +13,7 @@ import {
   Info,
   Search,
 } from "lucide-react";
-import { PANACHE_SUPPORT_WHATSAPP_HREF } from "@/lib/registration-links";
+import { ciyesWhatsApp } from "../../shared/support.js";
 import "./nominations.css";
 import {
   groups,
@@ -25,7 +25,13 @@ import {
   types,
   validFiles,
 } from "../../shared/nominations.js";
-import photo from "@/assets/speaker3.jpeg";
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@/components/ui/accordion";
+import photo from "@/assets/ciyes/trophy.webp";
 
 const api = "/api/ciyes-nominations";
 const primary =
@@ -413,92 +419,150 @@ export default function Nominations() {
             </Link>
           </section>
         ) : !step ? (
-          <section className="nom-start">
-            <div>
-              <h1>
-                {t("CIYES 2027", "Prix CIYES 2027")}
-                <br />
-                <em>{t("Award nominations", "Candidatures")}</em>
-              </h1>
-              <InkText intro>
-                {t(
-                  "Whose work has made a difference in your community? Choose from 30 awards in 13 categories.",
-                  "Qui a fait la différence dans votre communauté ? Choisissez parmi 30 prix dans 13 catégories.",
-                )}
-              </InkText>
-              {open ? (
-                <>
-                  {["self", "other"].map((path, i) => (
-                    <button
-                      type="button"
-                      key={path}
-                      onClick={() => {
-                        if (path !== a.path) {
-                          set({ path });
-                          attach([]);
-                          agree(false);
-                          pending.current = "";
-                        }
-                        move(1);
-                      }}
-                    >
-                      <span>
-                        <strong>
-                          {i
-                            ? t(
-                                "Nominate someone else",
-                                "Proposer une autre personne",
-                              )
-                            : t(
-                                "Nominate yourself",
-                                "Présenter ma candidature",
-                              )}
-                        </strong>
-                        <small>
-                          {i
-                            ? t(
-                                "Evidence is optional. We’ll contact you to reach the nominee.",
-                                "Les justificatifs sont facultatifs. Nous passerons par vous pour la joindre.",
-                              )
-                            : t(
-                                "You’ll need a portrait and a PDF portfolio.",
-                                "Préparez un portrait et un portfolio PDF.",
-                              )}
-                        </small>
-                      </span>
-                      <ArrowRight aria-hidden />
-                    </button>
-                  ))}
-                  <p className="mt-6 flex gap-2 text-pretty text-[15px] text-ink/75">
-                    <Info
-                      className="mt-0.5 shrink-0 text-cyes-green"
-                      size={18}
-                      aria-hidden
-                    />
-                    {t(
-                      "Only shortlisted nominees need to send a 30–60 second video.",
-                      "Seules les personnes présélectionnées devront fournir une vidéo de 30 à 60 secondes.",
-                    )}
-                  </p>
-                </>
-              ) : (
-                <p role="status">
-                  {error
-                    ? t(
-                        "Unable to load nominations. Please reload.",
-                        "Chargement impossible. Actualisez la page.",
-                      )
-                    : open === false
+          <>
+            <section id="nominate" className="nom-start">
+              <div>
+                <h1>
+                  {t("CIYES 2027", "Prix CIYES 2027")}
+                  <br />
+                  <em>{t("Award nominations", "Candidatures")}</em>
+                </h1>
+                <InkText intro>
+                  {t(
+                    "Whose work has made a difference in your community? Choose from 30 awards in 13 categories.",
+                    "Qui a fait la différence dans votre communauté ? Choisissez parmi 30 prix dans 13 catégories.",
+                  )}
+                </InkText>
+                {open ? (
+                  <>
+                    {["self", "other"].map((path, i) => (
+                      <button
+                        type="button"
+                        key={path}
+                        onClick={() => {
+                          if (path !== a.path) {
+                            set({ path });
+                            attach([]);
+                            agree(false);
+                            pending.current = "";
+                          }
+                          move(1);
+                        }}
+                      >
+                        <span>
+                          <strong>
+                            {i
+                              ? t(
+                                  "Nominate someone else",
+                                  "Proposer une autre personne",
+                                )
+                              : t(
+                                  "Nominate yourself",
+                                  "Présenter ma candidature",
+                                )}
+                          </strong>
+                          <small>
+                            {i
+                              ? t(
+                                  "Evidence is optional. We’ll contact you to reach the nominee.",
+                                  "Les justificatifs sont facultatifs. Nous passerons par vous pour la joindre.",
+                                )
+                              : t(
+                                  "You’ll need a portrait and a PDF portfolio.",
+                                  "Préparez un portrait et un portfolio PDF.",
+                                )}
+                          </small>
+                        </span>
+                        <ArrowRight aria-hidden />
+                      </button>
+                    ))}
+                    <p className="mt-6 flex gap-2 text-pretty text-[15px] text-ink/75">
+                      <Info
+                        className="mt-0.5 shrink-0 text-cyes-green"
+                        size={18}
+                        aria-hidden
+                      />
+                      {t(
+                        "Only shortlisted nominees need to send a 30–60 second video.",
+                        "Seules les personnes présélectionnées devront fournir une vidéo de 30 à 60 secondes.",
+                      )}
+                    </p>
+                  </>
+                ) : (
+                  <p role="status">
+                    {error
                       ? t(
-                          "Nominations are closed.",
-                          "Les candidatures sont closes.",
+                          "Unable to load nominations. Please reload.",
+                          "Chargement impossible. Actualisez la page.",
                         )
-                      : t("Checking availability…", "Vérification en cours…")}
+                      : open === false
+                        ? t(
+                            "Nominations are closed.",
+                            "Les candidatures sont closes.",
+                          )
+                        : t("Checking availability…", "Vérification en cours…")}
+                  </p>
+                )}
+              </div>
+              <img data-rise="" src={photo} alt={t("CIYES award trophy", "Trophée des prix CIYES")} />
+            </section>
+            <section className="mt-16 grid gap-8 border-t py-12 md:grid-cols-[2fr_3fr] md:gap-16">
+              <div>
+                <h2 className="web-heading">
+                  {t("Explore the", "Découvrir les")}{" "}
+                  <em className="font-display text-primary">
+                    {t("awards", "prix")}
+                  </em>
+                </h2>
+                <p className="programme-copy">
+                  {t(
+                    "Open a category to see its awards. Pick the one that best reflects the work you can describe and document.",
+                    "Ouvrez une catégorie pour voir ses prix. Choisissez celui qui correspond le mieux aux réalisations que vous pouvez décrire et documenter.",
+                  )}
                 </p>
-              )}
-            </div>
-            <img data-rise="" src={photo} alt="" />
-          </section>
+              </div>
+              <Accordion type="single" collapsible>
+                {groups.map(([en, french, awards]) => (
+                  <AccordionItem value={en} key={en}>
+                    <AccordionTrigger className="gap-3 text-left text-lg">
+                      {fr ? french : en}
+                    </AccordionTrigger>
+                    <AccordionContent>
+                      <ul className="space-y-1 pl-4 text-base text-primary">
+                        {awards.map(([name, nom]) => (
+                          <li key={name}>{fr ? nom : name}</li>
+                        ))}
+                      </ul>
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </section>
+            <section className="grid gap-6 border-t pt-12 md:grid-cols-[2fr_3fr] md:gap-16">
+              <h2 className="web-heading">
+                {t("After you submit", "Après l’envoi")}
+              </h2>
+              <div className="space-y-4 text-lg">
+                <p>
+                  {t(
+                    "Save your reference number. The committee reviews each nomination before drawing up the shortlist. A receipt confirms submission only.",
+                    "Conservez votre référence. Le comité examine les candidatures avant la présélection. L’accusé de réception confirme uniquement le dépôt du dossier.",
+                  )}
+                </p>
+                <p>
+                  {t(
+                    "If you nominate someone else, the team will contact you for an introduction. Only shortlisted candidates need a 30–60 second video.",
+                    "Si vous proposez une autre personne, l’équipe passera par vous pour la contacter. Seuls les candidats présélectionnés devront envoyer une vidéo de 30 à 60 secondes.",
+                  )}
+                </p>
+                {open && (
+                  <a className="programme-link" href="#nominate">
+                    {t("Start a nomination", "Déposer une candidature")} ↑
+                  </a>
+                )}
+              </div>
+            </section>
+          </>
         ) : !open ? (
           <p>
             {t("Nominations have closed.", "Les candidatures sont closes.")}
@@ -529,7 +593,7 @@ export default function Nominations() {
               </ol>
               <a
                 className="hidden font-medium text-cyes-green underline underline-offset-4 lg:inline"
-                href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                href={ciyesWhatsApp}
               >
                 {t("Get help on WhatsApp", "Aide sur WhatsApp")}
               </a>
@@ -810,7 +874,7 @@ export default function Nominations() {
                 </div>
                 <a
                   className="block text-sm text-cyes-green underline lg:hidden"
-                  href={PANACHE_SUPPORT_WHATSAPP_HREF}
+                  href={ciyesWhatsApp}
                 >
                   {t("Get help on WhatsApp", "Aide sur WhatsApp")}
                 </a>

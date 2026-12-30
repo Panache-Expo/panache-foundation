@@ -1,16 +1,133 @@
+import { PrizePool } from "@/components/registration/PrizePool";
 import { useState, useEffect } from "react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { ProgrammeGuide } from "./ProgrammeGuide";
+import artist from "@/assets/ciyes/artist.webp";
+import gallery from "@/assets/ciyes/gallery.webp";
+import exchange from "@/assets/ciyes/exchange.webp";
+import founder from "@/assets/ciyes/founder.webp";
 import { ProgrammeHero } from "@/components/registration/ProgrammeHero";
-import { Link } from "react-router-dom";
-import businessCompBg from "@/assets/businesscomp.jpeg";
-import cyesEvent from "@/assets/CYES.jpeg";
-import speaker2 from "@/assets/speaker2.jpeg";
-import speaker5 from "@/assets/speaker5.jpeg";
-import workshop from "@/assets/BraidingWorkshop.jpeg";
-import { forms, visible, valid } from "../../shared/programmes.js";
+import { Link, useSearchParams } from "react-router-dom";
+import {
+  forms,
+  visible,
+  valid,
+  isTeamRole,
+  recruitmentClosed,
+  multiChoice,
+} from "../../shared/programmes.js";
+const galleries = {
+  workshop: [artist, "/ciyes/team/34.webp", "/ciyes/team/33.webp", gallery],
+  ambassadors: [
+    "/ciyes/team/8.webp",
+    "/ciyes/team/30.webp",
+    "/ciyes/team/26.webp",
+    "/ciyes/team/25.webp",
+  ],
+  volunteers: [
+    "/ciyes/team/11.webp",
+    "/ciyes/team/23.webp",
+    "/ciyes/team/21.webp",
+    "/ciyes/team/24.webp",
+  ],
+  pitch: [exchange, "/ciyes/team/15.webp", "/ciyes/team/31.webp", founder],
+};
+
 const api = "/api/ciyes-programmes";
+export function TeamApplications() {
+  const [params] = useSearchParams();
+  const [lang, set] = useState(detectCiyesLang);
+  const t = (en: string, fr: string) => (lang === "fr" ? fr : en);
+  const role = params.get("role");
+  useEffect(() => {
+    set(detectCiyesLang());
+  }, [role]);
+  const closed = recruitmentClosed();
+  if (!closed && (role === "ambassadors" || role === "volunteers"))
+    return <Programme key={role} kind={role} />;
+  return (
+    <>
+      <Header onChange={set} />
+      <main>
+        <section className="programme">
+          <h1 className="review-title text-balance">
+            {t("Join the", "Rejoignez l’équipe")} <em>CIYES 2027</em>{" "}
+            {t("team", "")}
+          </h1>
+          <p className="programme-copy">
+            {t(
+              "Douala, Cameroon · 13–17 April 2027",
+              "Douala, Cameroun · Du 13 au 17 avril 2027",
+            )}
+          </p>
+          <p className="font-semibold text-cyes-green">
+            {closed
+              ? t(
+                  "Applications closed on 15 January 2027.",
+                  "Les candidatures sont closes depuis le 15 janvier 2027.",
+                )
+              : t(
+                  "Choose a role and apply by 15 January 2027.",
+                  "Choisissez un rôle et postulez au plus tard le 15 janvier 2027.",
+                )}
+          </p>
+          <div className="mt-6 grid gap-6 md:grid-cols-2 md:gap-10">
+            {[
+              [
+                "ambassadors",
+                t("Ambassador", "Ambassadeur"),
+                t(
+                  "Share CIYES on campus or in your region and help delegates register.",
+                  "Présentez le CIYES sur votre campus ou dans votre région et aidez les délégués à s’inscrire.",
+                ),
+                t(
+                  "Lead a local campaign and earn a certificate of recognition.",
+                  "Développez votre réseau, mobilisez votre communauté et recevez un certificat de reconnaissance.",
+                ),
+              ],
+              [
+                "volunteers",
+                t("Volunteer", "Bénévole"),
+                t(
+                  "Welcome delegates or help with media and logistics. You must be 21+ and available for training and all five days.",
+                  "Aidez à l’accueil, à la communication ou à la logistique. Ayez au moins 21 ans et soyez disponible pour la formation et les cinq jours.",
+                ),
+                t(
+                  "Get event experience and a certificate of participation.",
+                  "Formez-vous à l’événementiel et recevez un certificat de participation.",
+                ),
+              ],
+            ].map(([kind, title, details, benefits]) => (
+              <article
+                key={kind}
+                className="flex flex-col items-start border-t border-stone-300 pt-5"
+              >
+                <h2 className="web-heading">{title}</h2>
+                <p className="my-3 max-w-lg text-base md:text-lg">{details}</p>
+                <p className="mb-4 max-w-lg text-sm text-ink/75 md:text-base">{benefits}</p>
+                {!closed && (
+                  <Link
+                    className="programme-cta mt-auto"
+                    to={"?role=" + kind + "&lang=" + lang}
+                  >
+                    {kind === "ambassadors"
+                      ? t("Apply as an ambassador", "Devenir ambassadeur")
+                      : t("Apply as a volunteer", "Devenir bénévole")}{" "}
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                )}
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer variant="cyes" />
+    </>
+  );
+}
+
 export default function Programme({
   kind = "pitch",
 }: {
@@ -53,12 +170,12 @@ export default function Programme({
     pitch: [
       t("Business pitch competition", "Concours de pitch"),
       t(
-        "Pitch your idea or growing business in Douala. Apply on your own or as a team for a share of the 1,000,000 FCFA prize pool.",
-        "Présentez votre idée ou votre entreprise à Douala. Participez seul ou en équipe pour une part des 1 000 000 FCFA en jeu.",
+        "Pitch your idea or growing business in Douala. Apply on your own or as a team.",
+        "Présentez votre idée ou votre entreprise à Douala. Participez seul ou en équipe.",
       ),
       t(
-        "Early entry costs 20,000 FCFA. Late entry costs 35,000 FCFA. The jury reviews each paid application and invites finalists to pitch in person. Explain who will buy your product, how you will earn money and what will change for your customers.",
-        "Inscription anticipée à 20 000 FCFA, puis 35 000 FCFA. Le jury étudie les dossiers réglés et invite les finalistes à présenter leur projet sur place. Décrivez votre clientèle, vos revenus et les effets attendus.",
+        "Early entry costs 20,000 FCFA. Late entry costs 35,000 FCFA. Payment covers the application review and does not guarantee a place in the final.",
+        "Inscription anticipée à 20 000 FCFA, puis 35 000 FCFA. Ces frais couvrent l’examen du dossier et ne garantissent pas de place en finale.",
       ),
     ],
     workshop: [
@@ -72,15 +189,26 @@ export default function Programme({
         "Les formateurs et exposants peuvent proposer une démonstration, un exercice pratique et un accompagnement après le sommet.",
       ),
     ],
+    volunteers: [
+      t("Volunteer with CIYES", "Devenez bénévole"),
+      t(
+        "Join the team in Douala from 13 to 17 April. Help with registration, logistics, technical support or media.",
+        "Rejoignez l’équipe à Douala du 13 au 17 avril. Aidez aux inscriptions, à la logistique, à la technique ou à la communication.",
+      ),
+      t(
+        "You must be at least 21 and available for the training and all five Summit days. Apply by 15 January 2027.",
+        "Vous devez avoir au moins 21 ans et être disponible pour la formation et les cinq jours du sommet. Postulez au plus tard le 15 janvier 2027.",
+      ),
+    ],
     ambassadors: [
-      t("Volunteer as an ambassador", "Devenez ambassadeur bénévole"),
+      t("Become an ambassador", "Devenez ambassadeur"),
       t(
         "Represent CIYES on campus or in your region. Help students and entrepreneurs join the Summit in Douala in April 2027.",
         "Représentez le CIYES sur votre campus ou dans votre région. Aidez les étudiants et entrepreneurs à participer au sommet à Douala en avril 2027.",
       ),
       t(
-        "Tell us which communities you can reach, how you will share the programme and what support you need to attend.",
-        "Indiquez les communautés que vous pouvez mobiliser, votre plan de communication et vos besoins pour participer.",
+        "Apply by 15 January 2027. Tell us who you can reach and how you’ll help them register.",
+        "Postulez au plus tard le 15 janvier 2027. Qui pouvez-vous mobiliser et comment allez-vous faciliter les inscriptions ?",
       ),
     ],
   }[kind];
@@ -122,30 +250,76 @@ export default function Programme({
   return (
     <>
       <Header onChange={set} />
-      <main>
+      <main className={pitch ? "prize-programme" : undefined}>
         {!ref && !done && (
-          <ProgrammeHero
-            images={[
-              kind === "workshop" ? workshop : businessCompBg,
-              speaker2,
-              speaker5,
-              cyesEvent,
-            ]}
-            title={
-              <>
-                {title} <em>2027</em>
-              </>
-            }
-            description={desc}
-          >
-            <a href="#apply" className="programme-cta">
-              {t("Apply now", "Postuler")}
-            </a>
-          </ProgrammeHero>
+          <>
+            <ProgrammeHero
+              images={galleries[kind]}
+              title={
+                <>
+                  {title} <em>2027</em>
+                </>
+              }
+              description={desc}
+            >
+              {pitch && (
+                <>
+                  <PrizePool fr={lang === "fr"} />
+                  <p className="my-[17px] min-[900px]:my-[22px] min-[900px]:text-[17px]">
+                    {amount == null
+                      ? t(
+                          "Entry fee shown on the form",
+                          "Tarif indiqué sur le formulaire",
+                        )
+                      : amount
+                        ? t("Entry fee · ", "Frais d’inscription · ") +
+                          amount.toLocaleString(lang) +
+                          " FCFA"
+                        : t("Applications closed", "Inscriptions closes")}
+                  </p>
+                </>
+              )}
+              <div className="flex flex-wrap items-center gap-x-5">
+                <a href="#apply" className="programme-cta">
+                  {kind === "workshop"
+                    ? t("Apply to facilitate", "Proposer un atelier")
+                    : t("Apply now", "Postuler")}
+                </a>
+                {kind === "volunteers" ? (
+                  <Link
+                    className="programme-link"
+                    to={"/cyes/ambassadors?lang=" + lang}
+                  >
+                    {t("Change role", "Changer de rôle")}
+                  </Link>
+                ) : (
+                  <a
+                    href={pitch ? "#criteria" : "#guide"}
+                    className="programme-link"
+                  >
+                    {kind === "pitch"
+                      ? t("Judging criteria", "Critères du jury")
+                      : kind === "workshop"
+                        ? t("How it works", "Déroulement")
+                        : t("Compare roles", "Comparer les rôles")}
+                  </a>
+                )}
+                {kind === "ambassadors" && (
+                  <Link
+                    className="programme-link"
+                    to={"/cyes/ambassadors?lang=" + lang}
+                  >
+                    {t("Change role", "Changer de rôle")}
+                  </Link>
+                )}
+              </div>
+            </ProgrammeHero>
+            {kind !== "volunteers" && <ProgrammeGuide kind={kind} t={t} />}
+          </>
         )}
         <section
           id="apply"
-          className="mx-auto max-w-5xl px-6 py-16 scroll-mt-24 grid gap-10 md:grid-cols-[2fr_3fr]"
+          className="programme border-t scroll-mt-6 grid gap-10 md:grid-cols-[2fr_3fr]"
         >
           <aside>
             <h2 className="text-3xl font-semibold">{title}</h2>
@@ -177,15 +351,20 @@ export default function Programme({
                     : t("Application received", "Candidature reçue")}
                 </h2>
                 <p>
-                  {kind === "ambassadors"
+                  {kind === "volunteers"
                     ? t(
-                        "The team will contact you on WhatsApp within 48 hours.",
-                        "L’équipe vous contactera sur WhatsApp sous 48 heures.",
+                        "We’ll contact shortlisted volunteers on WhatsApp.",
+                        "Nous contacterons les bénévoles présélectionnés sur WhatsApp.",
                       )
-                    : t(
-                        "The team will review your application.",
-                        "L’équipe examinera votre candidature.",
-                      )}
+                    : kind === "ambassadors"
+                      ? t(
+                          "The team will contact you on WhatsApp within 48 hours.",
+                          "L’équipe vous contactera sur WhatsApp sous 48 heures.",
+                        )
+                      : t(
+                          "The team will review your application.",
+                          "L’équipe examinera votre candidature.",
+                        )}
                 </p>
               </>
             ) : ref ? (
@@ -203,6 +382,13 @@ export default function Programme({
                 </button>
                 <p>{ref}</p>
               </>
+            ) : isTeamRole(kind) && recruitmentClosed() ? (
+              <p>
+                {t(
+                  "Applications closed on 15 January 2027.",
+                  "Les candidatures sont closes depuis le 15 janvier 2027.",
+                )}
+              </p>
             ) : (
               <form noValidate onSubmit={submit} className="grid gap-5">
                 <h2 className="text-2xl font-semibold">
@@ -220,7 +406,7 @@ export default function Programme({
                     (f.optional ? t(" (optional)", " (facultatif)") : "");
                   return (
                     <div key={k}>
-                      {k === "channels" ? (
+                      {multiChoice(k) ? (
                         <fieldset>
                           <legend>{label}</legend>
                           {f.type.map(([en, fr]) => (

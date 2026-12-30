@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
-import { PANACHE_SUPPORT_WHATSAPP_HREF } from "@/lib/registration-links";
+import { ciyesWhatsApp } from "../../shared/support.js";
 import { Header } from "@/components/Header";
 import photo from "@/assets/CYES.jpeg";
 import { tiers, prices, summit, summitLocation, available } from "../../shared/summit";
@@ -583,7 +583,7 @@ export function Summit({ archive = false, verify = false }) {
           </>
         )}
         <footer>
-          <a className="mr-6" href={PANACHE_SUPPORT_WHATSAPP_HREF}>
+          <a className="mr-6" href={ciyesWhatsApp}>
             WhatsApp
           </a>
           <Link to="/cyes/contact">

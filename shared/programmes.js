@@ -39,7 +39,101 @@ const consent = section(
     "check",
   ),
 );
+export const isTeamRole = (kind) =>
+  kind === "ambassadors" || kind === "volunteers";
+export const recruitmentClosed = (now = Date.now()) =>
+  now >= Date.parse("2027-01-16T00:00:00+01:00");
+export const multiChoice = (key) =>
+  ["channels", "skills", "languages"].includes(key);
 export const forms = {
+  volunteers: [
+    section(
+      contact.en,
+      contact.fr,
+      ...contact.fields,
+      field("adult", "I am 21 or older.", "J’ai au moins 21 ans.", "check"),
+      field("languages", "Languages you speak", "Langues parlées", [
+        ["English", "Anglais"],
+        ["French", "Français"],
+        ["Other", "Autre"],
+      ]),
+      field(
+        "otherLanguage",
+        "Which other languages?",
+        "Quelles autres langues ?",
+      ),
+    ),
+    section(
+      "How you can help",
+      "Votre contribution",
+      field(
+        "skills",
+        "Where can you contribute?",
+        "Dans quels domaines pouvez-vous aider ?",
+        [
+          [
+            "Registration and event coordination",
+            "Inscriptions et coordination",
+          ],
+          [
+            "Communication and public relations",
+            "Communication et relations publiques",
+          ],
+          [
+            "Photography, video and content creation",
+            "Photo, vidéo et création de contenu",
+          ],
+          ["IT and technical support", "Informatique et assistance technique"],
+          [
+            "Logistics, protocol and hospitality",
+            "Logistique, protocole et accueil",
+          ],
+          ["Other", "Autre"],
+        ],
+      ),
+      field(
+        "otherSkill",
+        "How else could you help?",
+        "Quelle autre aide pouvez-vous apporter ?",
+      ),
+      field(
+        "smartphone",
+        "Do you have a smartphone for scanning tickets?",
+        "Avez-vous un smartphone pour scanner les billets ?",
+        [
+          ["Yes", "Oui"],
+          ["No", "Non"],
+        ],
+      ),
+      field(
+        "volunteerExperience",
+        "Describe your volunteering or customer service experience in up to 100 words. If this is your first time, tell us how you’d help.",
+        "En 100 mots maximum, décrivez votre expérience du bénévolat ou de l’accueil. Si vous débutez, expliquez comment vous pourriez aider.",
+        "textarea",
+      ),
+    ),
+    section(
+      "Your availability",
+      "Vos disponibilités",
+      field(
+        "funding",
+        "Can you cover your transport and accommodation in Douala from 13 to 17 April 2027?",
+        "Pouvez-vous couvrir vos frais de transport et d’hébergement à Douala du 13 au 17 avril 2027 ?",
+        [
+          ["Fully", "En totalité"],
+          ["Partly", "En partie"],
+          ["No", "Non"],
+        ],
+      ),
+      field(
+        "commit",
+        "I can attend the mandatory training and all five Summit days. I’ll be punctual and professional.",
+        "Je suis disponible pour la formation obligatoire et les cinq jours du sommet. Je m’engage à faire preuve de ponctualité et de professionnalisme.",
+        "check",
+      ),
+      ...consent.fields,
+    ),
+  ],
   ambassadors: [
     section(
       contact.en,
@@ -129,8 +223,8 @@ export const forms = {
       "Votre engagement",
       field(
         "funding",
-        "Can you cover travel, accommodation and personal costs in Douala?",
-        "Pouvez-vous couvrir vos frais de transport, de séjour et vos dépenses à Douala ?",
+        "Can you cover travel, accommodation and personal costs in Douala from 13 to 17 April 2027?",
+        "Pouvez-vous couvrir vos frais de transport, de séjour et vos dépenses à Douala du 13 au 17 avril 2027 ?",
         [
           ["Fully", "Oui, en totalité"],
           ["Partly, with support", "En partie, avec un soutien"],
@@ -298,6 +392,10 @@ export const forms = {
   ],
 };
 export function visible(key, a) {
+  if (key === "otherLanguage")
+    return Array.isArray(a.languages) && a.languages.includes("Other");
+  if (key === "otherSkill")
+    return Array.isArray(a.skills) && a.skills.includes("Other");
   return key === "school"
     ? a.role !== "Regional"
     : key === "experience"
@@ -306,7 +404,7 @@ export function visible(key, a) {
 }
 export function valid(f, v) {
   if (f.type === "check") return v === true;
-  if (f.key === "channels")
+  if (multiChoice(f.key))
     return (
       Array.isArray(v) &&
       v.length > 0 &&
@@ -320,8 +418,10 @@ export function valid(f, v) {
     v.length > (f.type === "textarea" ? 2500 : 500)
   )
     return false;
+  if (f.key === "volunteerExperience")
+    return v.trim().split(/\s+/).length <= 100;
   if (Array.isArray(f.type)) return f.type.some(([value]) => value === v);
-  if (f.type === "email") return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+  if (f.type === "email") return /^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$/.test(v);
   if (f.type === "tel")
     return /^\+?[\d ()-]+$/.test(v) && /^\d{8,15}$/.test(v.replace(/\D/g, ""));
   if (f.type === "number") return /^\d{1,3}$/.test(v) && +v > 0 && +v < 121;

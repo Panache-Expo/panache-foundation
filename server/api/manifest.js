@@ -1,4 +1,5 @@
 import programmes from "./ciyes-programmes.js";
+import stands from "./ciyes-stands.js";
 import agrihack from "./agrihack.js";
 import nominations from "./ciyes-nominations.js";
 import ciyesDonations from "./ciyes-donations.js";
@@ -22,10 +23,10 @@ import panacheDorRevenue from "./panache-dor-revenue.js";
 import panacheDorVoting from "./panache-dor-voting-visible.js";
 import panacheRankingsEmail from "./panache-rankings-email.js";
 import panacheRevenue from "./panache-revenue-account-ledger.js";
-import sendRegistrationEmail from "./send-registration-email.js";
 
 export const apiHandlers = Object.freeze({
   agrihack,
+  "ciyes-stands": stands,
   "ciyes-programmes": programmes,
   "ciyes-nominations": nominations,
   "ciyes-donations": ciyesDonations,
@@ -49,5 +50,4 @@ export const apiHandlers = Object.freeze({
   "panache-dor-voting": panacheDorVoting,
   "panache-rankings-email": panacheRankingsEmail,
   "panache-revenue": panacheRevenue,
-  "send-registration-email": sendRegistrationEmail,
 });

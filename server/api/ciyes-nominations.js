@@ -1,3 +1,4 @@
+import { dashboardStatus } from "../dashboard-access.js";
 import { createClient } from "@supabase/supabase-js";
 import { createHash } from "node:crypto";
 import {
@@ -18,12 +19,10 @@ export default async function handler(req, res) {
   try {
     const b = req.body || {};
     const staff = ["list", "file", "review", "toggle"].includes(b.action);
-    if (
-      staff &&
-      (!process.env.DASHBOARD_ACCESS_KEY ||
-        req.headers["x-dashboard-key"] !== process.env.DASHBOARD_ACCESS_KEY)
-    )
-      return send(401);
+    if (staff) {
+      const status = dashboardStatus(req);
+      if (status !== 200) return send(status);
+    }
     if (!["POST", "GET"].includes(req.method)) return send(405);
     const db = createClient(
       process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL,

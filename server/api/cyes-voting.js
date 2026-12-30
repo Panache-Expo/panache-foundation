@@ -1,3 +1,5 @@
+import { ciyesEmail } from "../../shared/support.js";
+import { mailConfig } from "../mail-config.js";
 import crypto from "node:crypto";
 import nodemailer from "nodemailer";
 import { createClient } from "@supabase/supabase-js";
@@ -29,13 +31,7 @@ const CYES_NOMINEE_PHOTO_MAX_BYTES = Number.parseInt(
   process.env.CYES_NOMINEE_PHOTO_MAX_BYTES || String(3 * 1024 * 1024),
   10
 );
-const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
-const SMTP_PORT = Number(process.env.SMTP_PORT || 465);
-const SMTP_SECURE =
-  String(process.env.SMTP_SECURE || "true").toLowerCase() !== "false";
-const SMTP_USER = process.env.SMTP_USER || "";
-const SMTP_PASS = process.env.SMTP_PASS || "";
-const SMTP_FROM = process.env.SMTP_FROM || SMTP_USER || "";
+const { SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, SMTP_FROM } = mailConfig();
 const ADMIN_NOTIFICATION_EMAILS =
   process.env.ADMIN_NOTIFICATION_EMAILS ||
   process.env.PANACHE_NOTIFICATION_EMAILS ||
@@ -45,7 +41,7 @@ const CYES_VOTE_NOTIFICATION_EMAILS =
   process.env.CYES_VOTING_NOTIFICATION_EMAILS ||
   ADMIN_NOTIFICATION_EMAILS ||
   process.env.REGISTRATION_SUPPORT_EMAIL ||
-  SMTP_USER ||
+  process.env.SMTP_USER ||
   "";
 const CYES_VOTE_ALERT_EMAILS =
   process.env.CYES_VOTE_ALERT_EMAILS ||
@@ -53,7 +49,7 @@ const CYES_VOTE_ALERT_EMAILS =
   CYES_VOTE_NOTIFICATION_EMAILS ||
   ADMIN_NOTIFICATION_EMAILS ||
   process.env.REGISTRATION_SUPPORT_EMAIL ||
-  SMTP_USER ||
+  process.env.SMTP_USER ||
   "";
 const PARTICIPANTS_DASHBOARD_PATH =
   process.env.PARTICIPANTS_DASHBOARD_PATH || "/panache-expo/participants-dashboard";
@@ -212,19 +208,6 @@ const normalizeEmail = (value) => {
 
   const email = raw.toLowerCase();
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : null;
-};
-
-const normalizeEmailList = (value) => {
-  if (Array.isArray(value)) {
-    return value.map(normalizeEmail).filter(Boolean);
-  }
-  if (typeof value === "string") {
-    return value
-      .split(",")
-      .map((item) => normalizeEmail(item))
-      .filter(Boolean);
-  }
-  return [];
 };
 
 const escapeHtml = (value) =>
@@ -1039,7 +1022,7 @@ const sendVoteOtpEmail = async ({ voter, category, nominee, otp, ttlMinutes }) =
   await transporter.sendMail({
     from: SMTP_FROM,
     to: voter.voterEmail,
-    replyTo: normalizeEmailList(ADMIN_NOTIFICATION_EMAILS)[0] || undefined,
+    replyTo: ciyesEmail,
     subject: `Your CYES Awards voting code: ${otp}`,
     text: buildVoteOtpText({ voter, category, nominee, otp, ttlMinutes }),
     html: buildVoteOtpHtml({ category, nominee, otp, ttlMinutes }),

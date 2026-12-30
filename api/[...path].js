@@ -36,6 +36,7 @@ const removeRouteParamFromQuery = (req) => {
 
 const publicRoutes = new Set([
   "agrihack",
+  "ciyes-stands",
   "ciyes-programmes",
   "ciyes-donations",
   "ciyes-waitlist",
@@ -49,7 +50,6 @@ const publicRoutes = new Set([
   "event-tickets",
   "competition-applications",
   "miss-panache-contestant-votes",
-  "send-registration-email",
 ]);
 
 const selfAuthenticatedRoutes = new Set([
