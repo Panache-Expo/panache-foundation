@@ -51,7 +51,7 @@ const assertAuthorized = (req, res) => {
 };
 
 const forReview = (row) => {
-  if (row.competition_slug === "ciyes-2027-pitch" && row.form_payload) delete row.form_payload.checkout;
+  if (["ciyes-2027-pitch", "ciyes-2027-stands"].includes(row.competition_slug) && row.form_payload) delete row.form_payload.checkout;
   return row;
 };
 

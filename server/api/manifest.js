@@ -1,4 +1,5 @@
 import programmes from "./ciyes-programmes.js";
+import stands from "./ciyes-stands.js";
 import agrihack from "./agrihack.js";
 import nominations from "./ciyes-nominations.js";
 import ciyesDonations from "./ciyes-donations.js";
@@ -25,6 +26,7 @@ import panacheRevenue from "./panache-revenue-account-ledger.js";
 
 export const apiHandlers = Object.freeze({
   agrihack,
+  "ciyes-stands": stands,
   "ciyes-programmes": programmes,
   "ciyes-nominations": nominations,
   "ciyes-donations": ciyesDonations,

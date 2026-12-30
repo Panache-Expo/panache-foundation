@@ -433,3 +433,26 @@ export async function notifyTeamApplicant({ email, application_code, competition
   });
   return true;
 }
+
+export async function notifyStandPayment(row) {
+  const { receipt, language, description } = row.form_payload;
+  const address = addressparser(SMTP_FROM)[0]?.address;
+  if (!address || !SMTP_PASS || !SMTP_USER) throw Error("Missing mail configuration");
+  const mail = await createVerifiedTransporter();
+  const from = { name: "CIYES 2027", address };
+  const fr = language === "fr";
+  const subject = fr ? "Stand CIYES 2027 · Paiement confirmé" : "CIYES 2027 exhibition stand · Payment confirmed";
+  const text = fr
+    ? "Votre stand à Douala est réservé. Conservez cette référence pour vos échanges avec l’équipe."
+    : "Your exhibition stand in Douala is reserved. Keep this reference for the exhibition team.";
+  await Promise.all([
+    mail.sendMail({
+      from, replyTo: ciyesEmail, to: { address: row.email, name: "" }, subject,
+      text: [text, receipt, Number(row.payment_amount).toLocaleString(language) + " FCFA", "CamPay · " + row.payment_reference].join("\n"),
+    }),
+    mail.sendMail({
+      from, to: ciyesEmail, subject: "CIYES 2027 · Stand paid · " + receipt,
+      text: description + "\nCamPay · " + row.payment_reference + "\nhttps://panache-foundation.org/admin/participants",
+    }),
+  ]);
+}

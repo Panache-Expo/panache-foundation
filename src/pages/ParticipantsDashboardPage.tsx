@@ -65,6 +65,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 const competitionTabs = [
+  {slug:"ciyes-2027-stands",title:"CIYES 2027 Exhibition stands",shortTitle:"CIYES stands"},
   {slug:"ciyes-2027-pitch",title:"CIYES 2027 Business pitch",shortTitle:"Pitch 2027"},
   {slug:"ciyes-2027-workshop",title:"CIYES 2027 Workshop facilitators",shortTitle:"Facilitators"},
   {slug:"ciyes-2027-ambassadors",title:"CIYES 2027 Ambassadors",shortTitle:"Ambassadors"},
@@ -82,7 +83,7 @@ const competitionTabs = [
   {
     slug: competitionRegistrationLinks.exhibitionStands.competitionSlug,
     title: competitionRegistrationLinks.exhibitionStands.title,
-    shortTitle: "Exhibition Stands",
+    shortTitle: "Expo stands",
   },
   {
     slug: competitionRegistrationLinks.panache360.competitionSlug,
@@ -144,6 +145,12 @@ const formatJsonKeyLabel = (value: string) =>
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
+
+const getReceipt = (application: CompetitionApplication) => {
+  const payload = application.form_payload;
+  return application.competition_slug === "ciyes-2027-stands" && isRecord(payload) && typeof payload.receipt === "string"
+    ? payload.receipt : application.application_code;
+};
 
 const getBusinessName = (application: CompetitionApplication) => {
   if (!isRecord(application.form_payload)) {
@@ -277,7 +284,8 @@ const ParticipantsDashboardPage = () => {
       categoryFilter === "all" ||
       groupsFor(application).includes(categoryFilter);
     const haystack = [
-      application.application_code,
+      getReceipt(application),
+      application.payment_reference,
       application.first_name,
       application.last_name,
       getBusinessName(application),
@@ -355,6 +363,28 @@ const ParticipantsDashboardPage = () => {
     setAccessKeyInput("");
     setApplications([]);
     setSelectedApplication(null);
+  };
+
+  const [checkingStand, setCheckingStand] = useState(false);
+  const checkStand = async (application: CompetitionApplication) => {
+    const activeSession = session.current;
+    setCheckingStand(true);
+    try {
+      const response = await fetch("/api/ciyes-stands", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({action: "verify", id: application.application_code.slice("CIYES27-stands-".length)}),
+      });
+      if (!response.ok) throw Error();
+      const {status} = await response.json();
+      if (activeSession !== session.current) return;
+      toast({title: status === "review" ? "Check the payment details with CamPay" : "CamPay · " + formatStatusLabel(status)});
+      await loadApplications(dashboardAccessKey);
+    } catch {
+      if (activeSession === session.current) toast({title: "Could not confirm payment", variant: "destructive"});
+    } finally {
+      setCheckingStand(false);
+    }
   };
 
   const handleSaveApplication = async () => {
@@ -754,7 +784,7 @@ const ParticipantsDashboardPage = () => {
                                       </p>
                                     ) : null}
                                     <p className="text-xs text-muted-foreground">
-                                      {application.application_code}
+                                      {getReceipt(application)}
                                     </p>
                                   </div>
                                 </TableCell>
@@ -772,6 +802,9 @@ const ParticipantsDashboardPage = () => {
                                     <Badge variant={getBadgeVariant(application.payment_status)}>
                                       {formatStatusLabel(application.payment_status)}
                                     </Badge>
+                                    {application.competition_slug === "ciyes-2027-stands" && (
+                                      <p>{Number(application.payment_amount).toLocaleString("en")} FCFA</p>
+                                    )}
                                     {application.payment_reference ? (
                                       <p className="text-xs text-muted-foreground">
                                         Ref: {application.payment_reference}
@@ -797,6 +830,11 @@ const ParticipantsDashboardPage = () => {
                                       <Eye className="w-4 h-4 mr-2" />
                                       Review
                                     </Button>
+                                    {application.competition_slug === "ciyes-2027-stands" && application.payment_status === "pending" && (
+                                      <Button size="sm" variant="outline" disabled={checkingStand} onClick={() => checkStand(application)}>
+                                        Check CamPay
+                                      </Button>
+                                    )}
                                     {!application.competition_slug.startsWith("ciyes-2027-") && <Button
                                       size="sm"
                                       variant={
@@ -871,7 +909,7 @@ const ParticipantsDashboardPage = () => {
                 </DialogTitle>
                 <DialogDescription>
                   {getCompetitionTitle(selectedApplication.competition_slug)} ·{" "}
-                  {selectedApplication.application_code}
+                  {getReceipt(selectedApplication)}
                 </DialogDescription>
               </DialogHeader>
 

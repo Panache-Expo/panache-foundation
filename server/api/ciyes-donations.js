@@ -1,3 +1,4 @@
+import { ledgerLine } from "../ciyes-ledger.js";
 // CIYES community project donations (2027: a borehole).
 //   POST {action:"start", amount, campaign?, donorName?, whatsappPhone?, email?, message?, language?, source?, website?}
 //        -> saves a pending row, asks Campay for a payment link, returns { paymentLink, txRef }
@@ -282,7 +283,7 @@ const startDonation = async (req, body) => {
   const paymentLinkRequest = {
     amount: String(record.amount_xaf),
     currency: CURRENCY,
-    description: "CIYES community borehole donation",
+    description: ledgerLine("GIFT-" + txRef.slice(-10), "CIYES community borehole donation", record.amount_xaf, "", record.whatsapp_phone || ""),
     payment_options: CAMPAY_PAYMENT_OPTIONS,
     external_reference: txRef,
     redirect_url: redirectUrl,

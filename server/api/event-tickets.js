@@ -1,3 +1,4 @@
+import { ledgerLine } from "../ciyes-ledger.js";
 import { ciyesEmail } from "../../shared/support.js";
 import { mailConfig } from "../mail-config.js";
 import {summit,available} from '../../shared/summit.js';
@@ -1354,7 +1355,9 @@ const initializeTicketPayment = async (req, supabase, body) => {
     .toString("hex")}`;
   const verifyPath = eventVerifyPaths[event.slug] || "/tickets/payment/verify";
   const redirectUrl = `${resolveBaseUrl(req)}${verifyPath}?tx_ref=${encodeURIComponent(txRef)}` + (eventSlug===summit ? (body.lang==="fr" ? "&lang=fr" : "&lang=en") : "");
-  const description = `${event.short_title} ${ticketPackage.name} ticket`;
+  const description = eventSlug === summit
+    ? ledgerLine("TICKET27-" + txRef.slice(-10), "CIYES 2027 " + ticketPackage.name + " / " + event.phase, amount, "", buyerWhatsapp || "")
+    : event.short_title + " " + ticketPackage.name + " ticket";
   const paymentLinkRequest = {
     amount: String(amount),
     currency: CURRENCY,

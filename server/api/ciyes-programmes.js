@@ -1,8 +1,10 @@
+import { ledgerLine } from "../ciyes-ledger.js";
 import { notifyTeamApplicant } from "./send-registration-email.js";
 import { createClient } from "@supabase/supabase-js";
 import { forms, visible, valid, isTeamRole, recruitmentClosed } from "../../shared/programmes.js";
 export function application({ kind, answers: a, id, lang }) {
   if (
+    typeof kind !== "string" ||
     !Object.hasOwn(forms, kind) ||
     !a ||
     typeof a !== "object" ||
@@ -126,13 +128,7 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         amount: String(amount),
         currency: "XAF",
-        description:
-          "CIYES 2027 Business Pitch | " +
-          phase +
-          " | " +
-          amount +
-          " XAF | " +
-          record.application_code,
+        description: ledgerLine(record.application_code.slice(0, 22), "CIYES 2027 Business Pitch / " + phase, amount, record.form_payload.business || "", record.phone),
         external_reference: "pitch-" + data.id,
         payment_options: CAMPAY_PAYMENT_OPTIONS,
         redirect_url: url,

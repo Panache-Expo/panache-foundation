@@ -1,3 +1,4 @@
+import { ledgerLine } from "../ciyes-ledger.js";
 import { createClient } from "@supabase/supabase-js";
 import {
   campayRequest,
@@ -88,7 +89,7 @@ export default async function handler(req, res) {
           body: JSON.stringify({
             amount: String(fee),
             currency: "XAF",
-            description: "AgriHack CIYES 2027 team registration",
+            description: ledgerLine("AGRI27-" + id.slice(0, 8), "AgriHack CIYES 2027 team of " + members.length, fee, team, phone),
             external_reference: "agrihack-" + id,
             payment_options: CAMPAY_PAYMENT_OPTIONS,
             redirect_url: url,
