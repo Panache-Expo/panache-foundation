@@ -11,15 +11,18 @@ import {
 export function MoreLinks({
   links,
   label = "More",
+  tabIndex,
 }: {
   links: string[][];
   label?: string;
+  tabIndex?: number;
 }) {
   const { pathname } = useLocation();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
         className="liquid-nav__item"
+        tabIndex={tabIndex}
         data-active={links.some(([, to]) => to === pathname)}
       >
         {label} <ChevronDown size={15} />
