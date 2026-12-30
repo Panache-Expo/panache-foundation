@@ -1,3 +1,4 @@
+import { PrizePool } from "@/components/registration/PrizePool";
 import { useState, useEffect } from "react";
 import { detectCiyesLang } from "@/lib/ciyes-home-content";
 import { Footer } from "@/components/Footer";
@@ -65,8 +66,8 @@ export default function Programme({
     pitch: [
       t("Business pitch competition", "Concours de pitch"),
       t(
-        "Pitch your idea or growing business in Douala. Apply on your own or as a team for a share of the 1,000,000 FCFA prize pool.",
-        "Présentez votre idée ou votre entreprise à Douala. Participez seul ou en équipe pour une part des 1 000 000 FCFA en jeu.",
+        "Pitch your idea or growing business in Douala. Apply on your own or as a team.",
+        "Présentez votre idée ou votre entreprise à Douala. Participez seul ou en équipe.",
       ),
       t(
         "Early entry costs 20,000 FCFA. Late entry costs 35,000 FCFA. Payment covers the application review and does not guarantee a place in the final.",
@@ -134,7 +135,7 @@ export default function Programme({
   return (
     <>
       <Header onChange={set} />
-      <main>
+      <main className={pitch ? "prize-programme" : undefined}>
         {!ref && !done && (
           <>
             <ProgrammeHero
@@ -146,6 +147,23 @@ export default function Programme({
               }
               description={desc}
             >
+              {pitch && (
+                <>
+                  <PrizePool fr={lang === "fr"} />
+                  <p className="my-[17px] min-[900px]:my-[22px] min-[900px]:text-[17px]">
+                    {amount == null
+                      ? t(
+                          "Entry fee shown on the form",
+                          "Tarif indiqué sur le formulaire",
+                        )
+                      : amount
+                        ? t("Entry fee · ", "Frais d’inscription · ") +
+                          amount.toLocaleString(lang) +
+                          " FCFA"
+                        : t("Applications closed", "Inscriptions closes")}
+                  </p>
+                </>
+              )}
               <div className="flex flex-wrap items-center gap-x-5">
                 <a href="#apply" className="programme-cta">
                   {kind === "workshop"

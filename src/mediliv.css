@@ -1257,22 +1257,22 @@ a.programme-row:hover {
   }
 }
 
-.agrihack .programme-hero {
+:is(.agrihack, .prize-programme) .programme-hero {
   min-height: 0;
   padding-block: 36px;
   font-variant-numeric: normal;
 }
-.agrihack .programme-hero .programme-copy {
+:is(.agrihack, .prize-programme) .programme-hero .programme-copy {
   font-size: 20px;
   line-height: 1.35;
   margin: 21px 0 24px;
 }
 @media (max-width: 899px) {
-  .agrihack .programme-hero {
+  :is(.agrihack, .prize-programme) .programme-hero {
     padding-top: 24px;
     gap: 24px;
   }
-  .agrihack .programme-hero .programme-copy {
+  :is(.agrihack, .prize-programme) .programme-hero .programme-copy {
     font-size: 17px;
     margin: 16px 0 20px;
   }
@@ -1293,4 +1293,10 @@ a.programme-row:hover {
 }
 .entry-form [hidden] {
   display: none;
+}
+
+.prize-programme .programme-hero h1 {
+  font-size: clamp(32px, 4vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
